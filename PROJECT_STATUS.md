@@ -1,12 +1,12 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-01T13:14:08.981Z · branch `claude/tender-wright-9hlwzp` (7 commit(s) ahead of main)
+Generated: 2026-12-01T13:18:30.072Z · branch `claude/adb-developer-options-iwlihh` (7 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 327 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 336 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -748,14 +748,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- c917ecc Merge remote-tracking branch 'origin/main' into pr103 (27 seconds ago)
-- dec5d2e Merge pull request #104 from occylthailand-ai/ccr-406d1035-hjyndo (3 minutes ago)
-- c7e0862 chore: sync PROJECT_STATUS.md [skip ci] (5 minutes ago)
-- 121b109 Merge main into PR #103 branch (take main's auto-generated PROJECT_STATUS.md / already-fixed credits.js) (6 minutes ago)
-- bae03d0 Merge main into PR #104 branch (take main's auto-generated PROJECT_STATUS.md / already-fixed credits.js) (6 minutes ago)
-- 38aa582 Merge pull request #110 from occylthailand-ai/fix/learning-feedback-persistence-2026-12 (28 minutes ago)
-- e011f26 Merge main into fix/learning-feedback-persistence-2026-12 (take main's auto-generated PROJECT_STATUS.md) (30 minutes ago)
-- 9671232 Merge pull request #109 from occylthailand-ai/fix/stability-security-2026-12 (32 minutes ago)
+- 461129b Merge remote-tracking branch 'origin/main' into pr93 (20 seconds ago)
+- 8e41f8e Merge pull request #103 from occylthailand-ai/claude/tender-wright-9hlwzp (3 minutes ago)
+- 4cb3d5c chore: sync PROJECT_STATUS.md [skip ci] (4 minutes ago)
+- c917ecc Merge remote-tracking branch 'origin/main' into pr103 (5 minutes ago)
+- dec5d2e Merge pull request #104 from occylthailand-ai/ccr-406d1035-hjyndo (7 minutes ago)
+- c7e0862 chore: sync PROJECT_STATUS.md [skip ci] (9 minutes ago)
+- 9f2704f Merge main into PR #93 branch (take main's auto-generated PROJECT_STATUS.md / already-fixed credits.js) (10 minutes ago)
+- 121b109 Merge main into PR #103 branch (take main's auto-generated PROJECT_STATUS.md / already-fixed credits.js) (10 minutes ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -779,8 +779,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 2,
-  "uptime_sec": 99,
-  "memory_mb": "20.5",
+  "uptime_sec": 76,
+  "memory_mb": "20.7",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
