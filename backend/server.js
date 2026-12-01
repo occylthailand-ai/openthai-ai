@@ -12,7 +12,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import cron from 'node-cron';
 import https from 'https';
-import { createHmac } from 'node:crypto';
+import { checkLineWebhook } from './middleware/line-signature.js';
 import { openapiSpec } from './openapi.js';
 import { handleMcp } from './mcp-handler.js';
 import { createMemorySystem } from './vector-memory.js';
@@ -28,6 +28,7 @@ import {
 import { createCorporateSystem, DEPARTMENTS } from './corporate-system.js';
 import { createPRSystem } from './pr-communications.js';
 import { createCredits } from './credits.js';
+import { createLearningStore } from './learning-store.js';
 import { createProducers } from './producers.js';
 import { createOrders } from './orders.js';
 import { createDisputes } from './disputes.js';
@@ -2224,39 +2225,25 @@ ${output_format ? `รูปแบบผลลัพธ์: ${output_format}` : 
 });
 
 // S9 · Learning Layer — feedback loop + content pattern memory
-const LEARNING_FILE = () => {
-  const dir = WRITE_DATA_DIR;
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  return join(dir, 'learning-patterns.json');
-};
-function loadPatterns() {
-  const f = LEARNING_FILE();
-  if (!existsSync(f)) return { ratings: [], patterns: {}, total: 0 };
-  try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return { ratings: [], patterns: {}, total: 0 }; }
-}
-function savePatterns(data) {
-  writeFileSync(LEARNING_FILE(), JSON.stringify(data, null, 2));
-}
+// Persisted in Supabase table feedback_events when configured; JSON file fallback
+// (on Vercel that file is in /tmp and does not survive cold starts).
+const learningStore = createLearningStore({ dataDir: WRITE_DATA_DIR });
+console.log(`[learning] feedback store mode: ${learningStore.mode}`);
 
-app.post('/api/skills/learning/rate', generateLimiter, (req, res) => {
+app.post('/api/skills/learning/rate', generateLimiter, async (req, res) => {
   const { content_type, platform, tone, rating, output_snippet = '' } = req.body || {};
   if (!content_type || !rating || rating < 1 || rating > 5) return res.status(400).json({ error: 'content_type and rating (1-5) required' });
-  const data = loadPatterns();
-  const entry = { content_type, platform: platform || 'ทั่วไป', tone: tone || 'ทั่วไป', rating: Number(rating), snippet: output_snippet.slice(0, 200), ts: Date.now() };
-  data.ratings.push(entry);
-  data.total = (data.total || 0) + 1;
-  const key = `${content_type}|${platform || 'ทั่วไป'}`;
-  if (!data.patterns[key]) data.patterns[key] = { count: 0, sum: 0, avg: 0, top_tones: {} };
-  const p = data.patterns[key];
-  p.count++; p.sum += entry.rating; p.avg = +(p.sum / p.count).toFixed(2);
-  p.top_tones[entry.tone] = (p.top_tones[entry.tone] || 0) + 1;
-  if (data.ratings.length > 500) data.ratings = data.ratings.slice(-500);
-  savePatterns(data);
-  res.json({ success: true, total_ratings: data.total, pattern_avg: p.avg });
+  try {
+    const r = await learningStore.rate({ content_type, platform, tone, rating, output_snippet });
+    res.json({ success: true, total_ratings: r.total, pattern_avg: r.pattern_avg });
+  } catch (e) {
+    addLog('warn', 'Learning/Rate', e.message);
+    res.status(500).json({ success: false, error: 'learning store error' });
+  }
 });
 
-app.get('/api/skills/learning/patterns', (req, res) => {
-  const data = loadPatterns();
+app.get('/api/skills/learning/patterns', async (req, res) => {
+  const data = await learningStore.load();
   const summary = Object.entries(data.patterns).map(([key, p]) => {
     const [content_type, platform] = key.split('|');
     const top_tone = Object.entries(p.top_tones).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
@@ -2269,7 +2256,7 @@ app.get('/api/skills/learning/patterns', (req, res) => {
 app.post('/api/skills/learning/enhance', generateLimiter, async (req, res) => {
   const { content, content_type = 'ทั่วไป', platform = 'ทั่วไป' } = req.body || {};
   if (!content?.trim()) return res.status(400).json({ error: 'content required' });
-  const data = loadPatterns();
+  const data = await learningStore.load();
   const key = `${content_type}|${platform}`;
   const pattern = data.patterns[key];
   const context = pattern ? `pattern ที่ดีที่สุดสำหรับ ${content_type} บน ${platform}: avg rating ${pattern.avg}/5, top tone: ${Object.entries(pattern.top_tones).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-'}` : '';
@@ -5674,7 +5661,11 @@ app.use('/api/consent', createConsentRouter(WRITE_DATA_DIR));
 
 // ─── Health check (v2) ────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => {
-  const charter = getSystemCharter();
+  // Health must never 500: each probe is isolated so one broken subsystem
+  // degrades the report instead of failing the endpoint. Only booleans /
+  // counts are returned — never key values.
+  const safe = (fn, fallback = null) => { try { return fn(); } catch { return fallback; } };
+  const charter = safe(() => getSystemCharter(), {}) || {};
   const aiEngine = anthropic ? 'claude-haiku-4-5-20251001' : gemini ? 'gemini-flash-latest' : 'mock';
   res.json({
     status:        'ok',
@@ -5685,15 +5676,17 @@ app.get('/api/health', (req, res) => {
     ai_fallback:   gemini    ? '✅ Gemini Flash Latest' : '⚠️ No GEMINI_API_KEY',
     ai_active:     aiEngine,
     google_oauth:  !!process.env.GOOGLE_CLIENT_ID,
-    affiliates:    affiliates.length,
-    waitlist:      waitlist.length,
-    agents:        agents.length,
-    active_agents: agents.filter(a => a.active).length,
+    affiliates:    safe(() => affiliates.length, 0),
+    waitlist:      safe(() => waitlist.length, 0),
+    agents:        safe(() => agents.length, 0),
+    active_agents: safe(() => agents.filter(a => a.active).length, 0),
     line_oa:       !!process.env.LINE_CHANNEL_TOKEN,
+    line_webhook_secret: !!process.env.LINE_CHANNEL_SECRET,
+    supabase:      !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY),
     elevenlabs:    !!process.env.ELEVENLABS_API_KEY,
-    watchdog:      watchdogStats.status,
-    last_watchdog: watchdogStats.lastRun,
-    system_logs:   sysLogs.length,
+    watchdog:      safe(() => watchdogStats.status),
+    last_watchdog: safe(() => watchdogStats.lastRun),
+    system_logs:   safe(() => sysLogs.length, 0),
     uptime_sec:    Math.floor(process.uptime()),
     memory_mb:     (process.memoryUsage().heapUsed / 1048576).toFixed(1),
     services: {
@@ -5708,8 +5701,8 @@ app.get('/api/health', (req, res) => {
       diagnostics:        '✅ Active',
       persistence:        '✅ system_log + agents.json + agent_checkpoint',
       vector_memory:      '✅ Active (semantic long-term memory)',
-      webhook_system:     `✅ Active (${webhooks.list().length} registered)`,
-      multi_tenant:       `✅ Active (${tenants.listAll().length} tenants)`,
+      webhook_system:     `✅ Active (${safe(() => webhooks.list().length, 0)} registered)`,
+      multi_tenant:       `✅ Active (${safe(() => tenants.listAll().length, 0)} tenants)`,
     },
   });
 });
@@ -7401,38 +7394,25 @@ async function saveLINEUserId(userId, displayName, pictureUrl) {
 }
 
 // POST /api/line/webhook — LINE OA incoming events
-app.post('/api/line/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
-  // LINE always expects 200 OK immediately
-  res.status(200).json({ received: true });
+app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
+  // Always verify X-Line-Signature on the raw body BEFORE acknowledging or
+  // processing anything. No secret → 503, missing/invalid signature → 401.
+  const check = checkLineWebhook({
+    body:      req.body,
+    signature: req.headers['x-line-signature'],
+    secret:    process.env.LINE_CHANNEL_SECRET,
+  });
+  if (!check.ok) {
+    addLog('warn', 'LINE', `Webhook rejected: ${check.error}`);
+    return res.status(check.status).json({ success: false, error: check.error });
+  }
 
-  const signature = req.headers['x-line-signature'] || '';
-  const rawBody   = req.body;
-
-  // ── Normalise rawBody → Buffer (Vercel may pre-parse as Object) ──────────────
-  let rawBodyBuf;
   let body;
-  if (Buffer.isBuffer(rawBody)) {
-    rawBodyBuf = rawBody;
-    try { body = JSON.parse(rawBody.toString()); } catch { return; }
-  } else if (typeof rawBody === 'string') {
-    rawBodyBuf = Buffer.from(rawBody, 'utf8');
-    try { body = JSON.parse(rawBody); } catch { return; }
-  } else if (rawBody && typeof rawBody === 'object') {
-    // Vercel already parsed — convert back for HMAC, body is ready
-    rawBodyBuf = Buffer.from(JSON.stringify(rawBody), 'utf8');
-    body = rawBody;
-  } else {
-    return;
-  }
+  try { body = JSON.parse(check.rawBody.toString('utf8')); }
+  catch { return res.status(400).json({ success: false, error: 'invalid_json' }); }
 
-  // Signature check (skip if no secret configured — dev mode)
-  if (process.env.LINE_CHANNEL_SECRET && signature) {
-    const expected = createHmac('sha256', process.env.LINE_CHANNEL_SECRET).update(rawBodyBuf).digest('base64');
-    if (signature !== expected) {
-      addLog('warn', 'LINE', 'Webhook signature mismatch — ignored');
-      return;
-    }
-  }
+  // Verified — LINE expects a fast 200, then events are processed.
+  res.status(200).json({ received: true });
 
   const token = process.env.LINE_CHANNEL_TOKEN;
 
