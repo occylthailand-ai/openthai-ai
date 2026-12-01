@@ -1,12 +1,12 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-07-03T10:18:44.149Z · branch `claude/ai-coalition-protocol-hp3rga` (3 commit(s) ahead of main)
+Generated: 2026-12-01T12:15:20.927Z · branch `fix/stability-security-2026-12` (3 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 212 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 307 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -26,56 +26,99 @@ rejected once is worth remembering so it doesn't get silently re-proposed.
 
 ---
 
-### 2026-07-03 — Health Watch now reports Grok/XAI key status every 10 min (answering "check Grok")
-User asked to check Grok's status. Verified first: `/api/health`
-(`backend/server.js:5650-5689`) only reports `ai_primary` (Claude) and
-`ai_fallback` (Gemini) — it has never checked Grok, so no existing automated
-monitor answers this question. The real source is `GET /api/router/status`
-(`backend/server.js:1699-1714`, no auth required), which returns
-`providers: [{id, label, cost_per_1k_usd, available}]` for claude/gemini/grok,
-where `available` is `!!process.env.XAI_API_KEY` for grok.
+### 2026-09-23 — รวมสายงาน local master (78 commits) เข้า main เรียบร้อย; ลบ master + backup branch แล้ว
+หลังจาก PR #97 (limits centralization) เข้า main เรียบร้อย โปรเจกต์อีกระยะหนึ่งยังมี
+`master` เก่าในเครื่องที่มี commits ไม่เคย push ขึ้น remote (78 commits ตั้งแต่ wave7–10,
+XAdES, CDE, Mythos) — สองสายแยกกันนาน (merge-base `2e726246`; `main..master` = 78
+commits, `master..main` = 157 commits)
 
-Added a new informational step to `.github/workflows/health-watch.yml`
-("Check AI provider keys (Claude / Gemini / Grok)") that curls
-`${PROD_URL}/api/router/status` and prints each provider's availability using
-`jq` (preinstalled on GitHub-hosted runners). Deliberately does not `exit 1`
-on a missing key — a provider key being unset is a configuration choice, not
-an outage, so it must never fail the health check.
+Decision: merge เต็มรูปแบบทั้ง 78 commits เข้า main (ผู้สั่ง: project owner — มอบอำนาจ
+เต็ม 100%) ทำใน clean worktree (`merge/backup-into-main`) เพื่อเลี่ยง abort จาก
+untracked ไฟล์ ~1204 ไฟล์ใน repo หลัก
 
-First attempt embedded a multi-line Python script inside the YAML `run: |`
-block scalar and broke in two different ways before landing on `jq`:
-1. A `python3 -c "..."` with literal newlines inside the double-quoted string,
-   where the continuation lines sat at column 0 in the YAML source — less
-   indented than the block scalar's required minimum (10 spaces, set by the
-   first line). YAML terminated the block scalar early and tried to parse
-   `import json` as a new mapping key, failing with
-   `could not find expected ':'` — confirmed via
-   `python3 -c "import yaml; yaml.safe_load(open(...))"`.
-2. Reworked as `python3 - <<'PYEOF'` with the heredoc body indented to match
-   the YAML block (10 spaces) for YAML's sake — but Python requires its
-   first top-level statement at column 0; a uniformly-indented heredoc body
-   is invalid Python (`IndentationError: unexpected indent`) since the
-   heredoc passes the leading whitespace through literally.
+ผล merge: commit `53b0559` — "Merge branch 'backup/master-20260922' into main"
+push ขึ้น origin/main แล้ว (ตรงกับ HEAD ของ local main)
 
-Both constraints (YAML: lines ≥10 spaces; Python: first statement at column
-0) can't be satisfied by one embedded multi-line script, so replaced it with
-single-line `jq` invocations instead, each a plain `run: |` line at the
-step's normal indentation. Verified: YAML parses
-(`python3 -c "import yaml; yaml.safe_load(open('.github/workflows/health-watch.yml'))"`
-→ `YAML_OK`), and the exact `jq` filter was tested locally against both a
-populated sample `providers` array (correctly prints ✅/⚠️ per provider) and
-an empty/malformed response (`{}`, correctly falls through to the "endpoint
-อาจไม่ตอบ" message) — output matched expectations in both cases.
+หลักการ resolve conflicts 15 ไฟล์: **HEAD เป็นฐาน + ดูดงาน backup เข้ามาทั้งหมด**
+- `backend/server.js` — imports รวม + mount `/api/consent` ของ backup
+- `frontend/src/App.jsx` — 70 lazy pages ของ HEAD + 15 pages ของ backup (lazy ต่อท้าย) + `<ConsentBanner />`
+- `package.json` / `backend/package.json` — scripts union (cde + limits + tests)
+- `backend/.env.example` — HEAD 49 ตัว + backup 50 ตัว (258 บรรทัด)
+- `vercel.json` — สอง entrypoint + security headers ของ HEAD
+- `run-tests.sh` / `generate-project-status.mjs` — รวมทั้งสองฝั่ง (git() helper แบบ array args ปลอดภัย shell injection)
+- `CLAUDE.md` / `DECISIONS_LOG.md` / `core-philosophy.json` — เก็บทั้งสองเวอร์ชัน
+- `PROJECT_STATUS.md` — regenerate จากสคริปต์
+- `.github/workflows/deploy.yml` — **คงการลบตาม HEAD** (backup มี deploy-backend/deploy-staging แทน)
 
-Immediate answer to "check Grok" without waiting for the next scheduled run:
-hit `https://www.openthai-ai.com/api/router/status` directly (GET, no auth) —
-the `providers` array's `grok` entry's `available` field is the real,
-current answer. This sandbox cannot reach production and
-`workflow_dispatch` can't be triggered manually here (`403 Resource not
-accessible by integration` from `mcp__github__actions_run_trigger`), so this
-direct URL is the fastest ground-truth check available right now; Health
-Watch will additionally print it automatically every 10 minutes going
-forward once this PR merges.
+ตรวจสอบก่อน push (ผ่านหมด): `node --check` backend+scripts 0 fail, `bash -n run-tests.sh`
+ผ่าน, **limits-tool validate 25/25 + audit 30 match / 0 drift** (limits จาก PR #97
+ไม่ถูก merge ทับ), `npm run build` ผ่านจริง, consistency checks ของ generator ผ่าน
+
+Cleanup หลัง merge: ลบ branch `backup/master-20260922` (commits ยัง reachable จาก
+main — ปลอดภัย), ลบ local branch + worktree `merge/backup-into-main` (deregister แล้ว,
+เหลือแค่ directory เปล่าที่ process อื่นถืออยู่ — ปิดโปรแกรมแล้วลบได้เอง), repo หลัก
+sync ถึง `53b0559` (reset --hard; ตรวจแล้ว 0 collision กับ untracked ไฟล์,
+`frontend/node_modules` ไม่ถูกแตะ)
+
+สิ่งที่ยังไม่ได้ทำ (จงใจ): untracked junk ~1200 ไฟล์ใน repo หลักไม่ได้แตะ (ไม่เกี่ยวข้อง
+กับ merge); `PROJECT_STATUS.md` จะ re-generate เองใน CI ถัดไป
+
+### 2026-09-14 — Added a fail-closed Continuous Development Engine, not a self-deploying agent
+Asked to make repository improvement work continuous and automated, with an
+explicit boundary against unapproved self-modification or deployment. The real
+repo had Node.js scripts and CI quality checks, but no durable proposal state
+machine, canonical source binding, approval tiers, or tamper-evident local audit
+control plane. The existing `backend/agent-orchestrator.js` prepares AI prompts,
+and `backend/audit.js` is a best-effort HTTP audit sink; neither is safe to reuse
+as an execution authority.
+
+Decision: add a zero-dependency local CLI under
+`scripts/continuous-development/` with content-addressed proposal IDs,
+deterministic people-impact scoring, persisted/resumable state, distinct
+worker/critic actors, read-only quality gates, explicit R2/R3 human approval,
+compensation hooks, scheduler locks/backoff, structured logs, and a JSONL
+SHA-256 audit chain. Canonical references are accepted only when a Layer-C
+ledger entry is `BOUND` and its path, version, owner, SHA-256, and human
+approval all match the current source.
+
+Safety boundary: execution defaults to dry-run and is disabled for live actions;
+subprocesses use fixed argv with `shell:false`, a minimal non-secret environment,
+workspace/executable allowlists, time/output limits, and hard blocks on shell,
+remote/deployment tools, mutating Git commands, dynamic Node evaluation, and npm
+install/publish/deploy operations. There is no push, merge, deploy, credential,
+or self-update path. Mutating actions require a configured compensation command;
+uncertain outcomes stop for human recovery rather than retrying. CI now runs the
+targeted CDE guardrail suite.
+
+### 2026-09-07 — Content Blueprint: pasted 8-part content structure encoded as a real tool, not prose
+A large re-categorized content taxonomy was pasted into the session (Maslow
+hierarchy + digital needs, food/AgTech, IoT & sensors, ITS/mobility,
+health/textiles, travel + affiliate, IT/payments/tax, rich media) with the ask
+"เขียนโค้ดสร้างเครื่องมือเพื่อการพัฒนาต่อยอด". Per lesson_01_verify_before_build,
+it was treated as **content data to serve, not claims about the repo** —
+nothing in it was assumed to already exist here.
+
+Decision: encode it once as machine-readable data and build tooling around it,
+instead of another hand-maintained markdown doc that drifts:
+
+- `backend/data/content-blueprint.json` — single source of truth (6 Maslow
+  levels, 7 domains D2–D8, 19 sections, 73 items, th/en).
+- `backend/content-blueprint.js` + 6 endpoints under `/api/blueprint*`
+  (browse/tree/node/search/coverage/develop), registered as skills S36–S38.
+  `/coverage` cross-references each domain against the live SKILLS_REGISTRY —
+  covered/partial/gap is *computed from the code*, never hand-written.
+  `/develop` follows the existing callAI → mock-fallback pattern.
+- `scripts/blueprint-tool.mjs` (validate|stats|coverage|export) — `validate`
+  fails loudly if a domain references a skill ID or frontend route that
+  doesn't exist (same philosophy as generate-project-status.mjs); `export`
+  writes generated `docs/CONTENT_BLUEPRINT.md`.
+- `/blueprint` public frontend page; suites `test:blueprint` (29 checks) +
+  4 vitest page tests.
+
+Explicitly NOT done (scope honesty): no IoT/hardware integrations, no
+traffic-signal or hospital systems — D3/D5 show as coverage *gaps*, and the
+tool's job is to surface them as content/catalog opportunities for the real
+platform (Thai producers, THB, Omise, Supabase).
 
 ### 2026-07-03 — Fixed a real CI bug: shallow checkout was silently corrupting PROJECT_STATUS.md's git-history line
 Found by accident while investigating a "there are uncommitted changes"
@@ -687,25 +730,25 @@ endpoints, missing route components, duplicate IDs) and fails CI
 
 
 ## Consistency checks (✅ all passing)
-- ✅ **Skill endpoints resolve to real routes** — all 35 skill endpoints found in backend source
-- ✅ **Route components exist on disk** — all 81 route components resolved
+- ✅ **Skill endpoints resolve to real routes** — all 38 skill endpoints found in backend source
+- ✅ **Route components exist on disk** — all 98 route components resolved
 - ✅ **No duplicate skill IDs** — all skill IDs unique
 - ✅ **No duplicate route paths** — all route paths unique
-- ℹ️ **8 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql
+- ℹ️ **10 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql
 
 ## Recent commits
-- 7341589 Add Grok/XAI provider-key status to Health Watch monitoring (16 seconds ago)
-- 0b280b6 chore: sync PROJECT_STATUS.md [skip ci] (59 minutes ago)
-- c281a9f Fix shallow-checkout bug corrupting PROJECT_STATUS.md's git-history line (60 minutes ago)
-- f3a860d Open the Council Bridge to external platforms/systems (#76) (2 hours ago)
-- d73b560 Add Shared Bridge Notes to /council (#75) (4 hours ago)
-- f1bdb35 PDPA consent gate + real cost/quality tracking (#74) (4 hours ago)
-- 968cac1 Fix agent-page error handling, email HTML injection, producer category gap (#73) (6 hours ago)
-- b4096d1 Facebook publish UI, producer/affiliate funnel fix, agent auth, README rewrite (#72) (21 hours ago)
+- f6299d9 fix(rag): lazy-load @supabase/supabase-js so a missing package/env cannot crash importers (81 seconds ago)
+- 89a4af6 fix(security): always verify LINE X-Line-Signature; harden /api/health (81 seconds ago)
+- 869c0c8 fix(api): restore boot — import RATE in credits.js, fix Vercel config (81 seconds ago)
+- 8b297c4 docs: record merge of backup/master-20260922 (78 commits) into main [skip ci] (2 months ago)
+- 53b0559 Merge branch 'backup/master-20260922' into main (2 months ago)
+- 3851578 Merge pull request #97 from occylthailand-ai/claude/limits-fix-tool-d5b119 (2 months ago)
+- 9cba54c chore: sync PROJECT_STATUS.md [skip ci] (2 months ago)
+- 72abf73 feat(limits): centralize every limit into backend/config/limits.js + CLI tool (2 months ago)
 
-## Production health (⚠️ HTTP 403)
+## Production health (⚠️ HTTP 500)
 
-## Skills registry (35 total, 33 active, 2 need setup)
+## Skills registry (38 total, 36 active, 2 need setup)
 | ID | Name | Endpoint | Status |
 |---|---|---|---|
 | S1 | RCCF Prompt | `POST /api/generate` | active |
@@ -743,8 +786,11 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | S33 | Bundle & Upsell Designer | `POST /api/skills/bundle` | active |
 | S34 | FAQ & Auto-Reply Builder | `POST /api/skills/faq` | active |
 | S35 | Broadcast & Re-engagement | `POST /api/skills/broadcast` | active |
+| S36 | Content Blueprint | `GET /api/blueprint` | active |
+| S37 | Blueprint Coverage Radar | `GET /api/blueprint/coverage` | active |
+| S38 | Blueprint Development Brief | `POST /api/blueprint/develop` | active |
 
-## Route map (81 routes)
+## Route map (98 routes)
 | Path | Component | Access |
 |---|---|---|
 | /login | LoginPage | auth |
@@ -759,6 +805,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /starter | StarterKitPage | auth |
 | /assistant | AssistantPage | auth |
 | /supply-chain | SupplyChainPage | auth |
+| /matching | MatchingPage | auth |
 | /promo-engine | PromoEnginePage | auth |
 | /daily-pr | DailyPRPage | auth |
 | /ultra-promo | UltraPromoPage | auth |
@@ -790,6 +837,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /contact | ContactPage | public |
 | /trending | TrendingPage | public |
 | /calendar | ContentCalendarPage | public |
+| /blueprint | ContentBlueprintPage | public |
 | /brand | BrandMemoryPage | public |
 | /voice | VoiceCommandPage | public |
 | /video | VideoGeneratorPage | auth |
@@ -827,35 +875,59 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /portals/gov-intl | GovIntlPortalPage | public |
 | /portals/intl-org | IntlOrgPortalPage | public |
 | /portals/foundation | FoundationPortalPage | public |
+| /creative-guild | CreativeGuildPage | public |
+| /consumer | ConsumerPortalPublicPage | public |
+| /intermediary | IntermediaryPortalPage | public |
+| /professional | ProfessionalPortalPage | public |
+| /producer | ProducerOnboardingPage | public |
+| /producer/admin | ProducerAdminPage | auth |
+| /error-hunter | ErrorHunterPage | auth |
+| /workflow | WorkflowMonitorPage | auth |
+| /trend-hunter | TrendProductHunterPage | public |
+| /customer-finder | CustomerFinderPage | public |
+| /hope | HopePage | public |
+| /affiliate-everyone | AffiliateEveryonePage | public |
+| /investor-guide | InvestorGuidePage | public |
+| /global-connect | GlobalConnectPage | public |
+| /tax-calculator | TaxCalculatorPage | public |
 | * | NotFoundPage | public |
 
-## Backend modules (backend/*.js — 24 files)
+## Backend modules (backend/*.js — 33 files)
 | File | Lines | Purpose (from header comment) |
 |---|---|---|
+| `agent-orchestrator.js` | 66 | — |
 | `agent-tools.js` | 92 | Agent Tools — Thai Function Calling schema, wired to real backend functions |
+| `audit.js` | 60 | @ts-check |
 | `auth.js` | 190 | JWT |
+| `consent.js` | 197 | เวอร์ชัน Privacy Notice — เพิ่มทุกครั้งที่แก้ไขนโยบาย |
+| `content-blueprint.js` | 282 | Content Blueprint — พิมพ์เขียวโครงสร้างเนื้อหา 8 หมวด (Maslow + มิติดิจิทัล + 7 กลุ่มอุตสาหกรรม) |
 | `corporate-system.js` | 196 | Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance |
-| `credits.js` | 202 | Credit ledger — เครดิตจริงจากรางวัล (spin / streak) ใช้ generate เกินโควต้าฟรีได้ |
-| `disputes.js` | 279 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
+| `credits.js` | 203 | Credit ledger — เครดิตจริงจากรางวัล (spin / streak) ใช้ generate เกินโควต้าฟรีได้ |
+| `disputes.js` | 280 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
 | `integrations.js` | 249 | ══════════════════════════════════════════════════════════════════════════════ |
 | `inventory.js` | 163 | Inventory — คลังสินค้า first-party ครบทุกมิติ (สินค้า + บัญชีเคลื่อนไหวสต๊อก) |
+| `logger.js` | 96 | @ts-check |
+| `matching.js` | 337 | Matching Engine — จับคู่ B2B / B2C / B2G / B2B2C / C2B / G2G / G2B |
 | `mcp-handler.js` | 249 | Implements Model Context Protocol (MCP) so Claude and other AI agents |
 | `omise-payment.js` | 170 | PromptPay QR · Credit Card · Subscription Billing |
 | `openapi.js` | 702 | Auto-served at GET /api/openapi.json | Interactive docs at GET /api-docs |
-| `orders.js` | 184 | Orders — สั่งซื้อ + ติดตามสถานะจัดส่ง (สต๊อก→แพ็ค→ส่ง→ถึงปลายทาง→เซ็นรับ) |
+| `orders.js` | 185 | Orders — สั่งซื้อ + ติดตามสถานะจัดส่ง (สต๊อก→แพ็ค→ส่ง→ถึงปลายทาง→เซ็นรับ) |
 | `portal-leads.js` | 98 | Portal Leads — captures submissions from the /portals/* landing pages |
 | `pr-communications.js` | 166 | Press Room · Media Center · Crisis Comms · KOL · Newsletter · Global Campaigns |
-| `preflight.js` | 230 | ═══════════════════════════════════════════════════════════════════════════════ |
-| `producers.js` | 160 | Producer / Supplier onboarding — รับสมัครผู้ผลิตมาสังกัดแพลตฟอร์ม |
+| `preflight.js` | 231 | ═══════════════════════════════════════════════════════════════════════════════ |
+| `producers.js` | 161 | Producer / Supplier onboarding — รับสมัครผู้ผลิตมาสังกัดแพลตฟอร์ม |
 | `progress-tracker.js` | 322 | 360° Progress Tracker — OpenThai.ai |
+| `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
 | `sdk-gen.js` | 201 | Openthai.ai — SDK Generator (Stainless-style) |
-| `server.js` | 7961 | Vercel serverless detection |
-| `tenant-manager.js` | 254 | Each tenant (store/business) gets: |
+| `server.js` | 7974 | Vercel serverless detection |
+| `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
+| `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
 | `vector-memory.js` | 212 | Long-term semantic memory for AI agents. |
-| `video-generator.js` | 204 | รองรับ: RunwayML Gen-3 · Pika Labs · Kling AI · Luma Dream Machine · Mock (script-only) |
-| `voice-commander.js` | 259 | รับ transcript จาก Web Speech API → AI แปล intent → รัน command → คืน speak_text |
-| `webhook-system.js` | 223 | Push events to registered subscriber endpoints instead of polling. |
+| `video-generator.js` | 206 | รองรับ: RunwayML Gen-3 · Pika Labs · Kling AI · Luma Dream Machine · Mock (script-only) |
+| `voice-commander.js` | 261 | รับ transcript จาก Web Speech API → AI แปล intent → รัน command → คืน speak_text |
+| `webhook-system.js` | 225 | Push events to registered subscriber endpoints instead of polling. |
+| `zero-trust.js` | 143 | ===== JWT Verification ===== |
 
 ## Admin panel tabs (frontend/src/i18n/admin.js)
 - 📊 ภาพรวม
@@ -882,8 +954,12 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - `30 16 * * *` → /api/progress/daily-report
 - `0 9 * * *` → /api/scheduler/process
 
-## Environment variables (57 referenced in backend code, 58 documented in .env.example)
-✅ every env var referenced in backend code is documented in `.env.example`
+## Environment variables (63 referenced in backend code, 108 documented in .env.example)
+⚠️ Referenced in code but missing from `backend/.env.example`:
+- DEPLOY_REGION
+- EMBED_MODEL
+- LOG_LEVEL
+- SUPABASE_SERVICE_ROLE_KEY
 
 ## Migration files present (backend/migrations/)
 Presence here means the SQL exists in the repo — it does **not** mean it has been run against the live Supabase project. Verify in the Supabase SQL Editor.
@@ -899,6 +975,8 @@ Presence here means the SQL exists in the repo — it does **not** mean it has b
 - 005_user_sync.sql
 - 006_order_disputes.sql
 - 007_portal_leads.sql
+- 008_pdpa_consents.sql
+- 008_vault_ledger.sql
 - FULL-MIGRATION.sql
 - credits-schema.sql
 - orders-schema.sql
