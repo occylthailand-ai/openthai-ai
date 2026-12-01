@@ -1,12 +1,12 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-01T12:15:20.927Z · branch `fix/stability-security-2026-12` (3 commit(s) ahead of main)
+Generated: 2026-12-01T12:46:54.529Z · branch `fix/learning-feedback-persistence-2026-12` (0 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 307 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 314 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -734,19 +734,59 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ✅ **Route components exist on disk** — all 98 route components resolved
 - ✅ **No duplicate skill IDs** — all skill IDs unique
 - ✅ **No duplicate route paths** — all route paths unique
-- ℹ️ **10 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql
+- ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- f6299d9 fix(rag): lazy-load @supabase/supabase-js so a missing package/env cannot crash importers (81 seconds ago)
-- 89a4af6 fix(security): always verify LINE X-Line-Signature; harden /api/health (81 seconds ago)
-- 869c0c8 fix(api): restore boot — import RATE in credits.js, fix Vercel config (81 seconds ago)
-- 8b297c4 docs: record merge of backup/master-20260922 (78 commits) into main [skip ci] (2 months ago)
-- 53b0559 Merge branch 'backup/master-20260922' into main (2 months ago)
-- 3851578 Merge pull request #97 from occylthailand-ai/claude/limits-fix-tool-d5b119 (2 months ago)
-- 9cba54c chore: sync PROJECT_STATUS.md [skip ci] (2 months ago)
-- 72abf73 feat(limits): centralize every limit into backend/config/limits.js + CLI tool (2 months ago)
+- e011f26 Merge main into fix/learning-feedback-persistence-2026-12 (take main's auto-generated PROJECT_STATUS.md) (2 minutes ago)
+- 9671232 Merge pull request #109 from occylthailand-ai/fix/stability-security-2026-12 (5 minutes ago)
+- 3769e59 chore: sync PROJECT_STATUS.md [skip ci] (8 minutes ago)
+- 346670f chore(db): migration 010 — Supabase advisor fixes (non-destructive) (9 minutes ago)
+- f8ef3ab chore: sync PROJECT_STATUS.md [skip ci] (30 minutes ago)
+- a38a0d6 feat(learning): persist Learning Layer feedback in Supabase (feedback_events) with file fallback (31 minutes ago)
+- e723d0b chore: sync PROJECT_STATUS.md [skip ci] (32 minutes ago)
+- f6299d9 fix(rag): lazy-load @supabase/supabase-js so a missing package/env cannot crash importers (33 minutes ago)
 
-## Production health (⚠️ HTTP 500)
+## Production health (✅ reachable)
+```json
+{
+  "status": "ok",
+  "version": "2.1.0",
+  "charter_version": 2,
+  "charter_title": "นโยบายระบบถาวร — Openthai.ai Operations Charter",
+  "ai_primary": "✅ Claude Haiku",
+  "ai_fallback": "✅ Gemini Flash Latest",
+  "ai_active": "claude-haiku-4-5-20251001",
+  "google_oauth": true,
+  "affiliates": 0,
+  "waitlist": 0,
+  "agents": 0,
+  "active_agents": 0,
+  "line_oa": true,
+  "line_webhook_secret": true,
+  "supabase": true,
+  "elevenlabs": false,
+  "watchdog": "idle",
+  "last_watchdog": null,
+  "system_logs": 3,
+  "uptime_sec": 228,
+  "memory_mb": "20.1",
+  "services": {
+    "news_rag": "✅ Active",
+    "news_rag_refresh": "✅ Auto cache clear every 4h",
+    "competitor_analysis": "✅ Active",
+    "tts": "⚠️ No API Key",
+    "line_oa": "✅ Active",
+    "auto_heal": "✅ Active (every 30 min)",
+    "agent_cron": "✅ Active (every hour)",
+    "watchdog": "✅ Active",
+    "diagnostics": "✅ Active",
+    "persistence": "✅ system_log + agents.json + agent_checkpoint",
+    "vector_memory": "✅ Active (semantic long-term memory)",
+    "webhook_system": "✅ Active (0 registered)",
+    "multi_tenant": "✅ Active (0 tenants)"
+  }
+}
+```
 
 ## Skills registry (38 total, 36 active, 2 need setup)
 | ID | Name | Endpoint | Status |
@@ -892,7 +932,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /tax-calculator | TaxCalculatorPage | public |
 | * | NotFoundPage | public |
 
-## Backend modules (backend/*.js — 33 files)
+## Backend modules (backend/*.js — 34 files)
 | File | Lines | Purpose (from header comment) |
 |---|---|---|
 | `agent-orchestrator.js` | 66 | — |
@@ -906,6 +946,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `disputes.js` | 280 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
 | `integrations.js` | 249 | ══════════════════════════════════════════════════════════════════════════════ |
 | `inventory.js` | 163 | Inventory — คลังสินค้า first-party ครบทุกมิติ (สินค้า + บัญชีเคลื่อนไหวสต๊อก) |
+| `learning-store.js` | 129 | Learning Layer store (S9) — feedback ratings + content pattern memory |
 | `logger.js` | 96 | @ts-check |
 | `matching.js` | 337 | Matching Engine — จับคู่ B2B / B2C / B2G / B2B2C / C2B / G2G / G2B |
 | `mcp-handler.js` | 249 | Implements Model Context Protocol (MCP) so Claude and other AI agents |
@@ -919,7 +960,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `progress-tracker.js` | 322 | 360° Progress Tracker — OpenThai.ai |
 | `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
 | `sdk-gen.js` | 201 | Openthai.ai — SDK Generator (Stainless-style) |
-| `server.js` | 7974 | Vercel serverless detection |
+| `server.js` | 7961 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
@@ -977,6 +1018,8 @@ Presence here means the SQL exists in the repo — it does **not** mean it has b
 - 007_portal_leads.sql
 - 008_pdpa_consents.sql
 - 008_vault_ledger.sql
+- 009_feedback_events_match_requests.sql
+- 010_security_advisor_fixes.sql
 - FULL-MIGRATION.sql
 - credits-schema.sql
 - orders-schema.sql
