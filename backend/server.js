@@ -1,8 +1,9 @@
-﻿import 'dotenv/config';
+import 'dotenv/config';
 import { log } from './logger.js';
 import express from 'express';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
+import { RATE, AI, BODY, TIMEOUT } from './config/limits.js';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import Anthropic from '@anthropic-ai/sdk';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync } from 'fs';
@@ -11,7 +12,7 @@ import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import cron from 'node-cron';
 import https from 'https';
-import { createHmac } from 'node:crypto';
+import { checkLineWebhook } from './middleware/line-signature.js';
 import { openapiSpec } from './openapi.js';
 import { handleMcp } from './mcp-handler.js';
 import { createMemorySystem } from './vector-memory.js';
@@ -27,6 +28,7 @@ import {
 import { createCorporateSystem, DEPARTMENTS } from './corporate-system.js';
 import { createPRSystem } from './pr-communications.js';
 import { createCredits } from './credits.js';
+import { createLearningStore } from './learning-store.js';
 import { createProducers } from './producers.js';
 import { createOrders } from './orders.js';
 import { createDisputes } from './disputes.js';
@@ -36,6 +38,8 @@ import { createInventory } from './inventory.js';
 import { createProgressTracker } from './progress-tracker.js';
 import { createIntegrations } from './integrations.js';
 import { createMatching } from './matching.js';
+import { registerBlueprintRoutes } from './content-blueprint.js';
+import { createConsentRouter } from './consent.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -60,7 +64,7 @@ const DOMAIN_URL = (process.env.DOMAIN_URL || process.env.FRONTEND_URL || 'https
 const STORE_EMAIL = process.env.STORE_PRODUCER_EMAIL || 'store@openthai-ai.com';
 
 // adminLimiter — กันการ brute-force admin key (แยกจาก paymentLimiter)
-const adminLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30, message: { success: false, message: 'Too many requests' } });
+const adminLimiter = rateLimit({ ...RATE.admin, message: { success: false, message: 'Too many requests' } });
 
 // บน Vercel: ไฟล์ static อ่านได้จาก repo, ไฟล์ writable ต้องใช้ /tmp
 // Local: ทุกอย่างอยู่ใน backend/data/
@@ -129,7 +133,7 @@ app.use((req, res, next) => {
 // (LINE + Omise payment) ไม่งั้น express.json จะกิน body ก่อน → ตรวจลายเซ็นไม่ผ่านตลอด
 app.use((req, res, next) => {
   if (req.path === '/api/line/webhook' || req.path === '/api/payment/webhook') return next();
-  express.json({ limit: '50kb' })(req, res, next);
+  express.json({ limit: BODY.json })(req, res, next);
 });
 // image endpoint uses its own larger limit (see /api/analyze-image)
 
@@ -148,11 +152,10 @@ app.use(inventory.router);
 // Matching engine — /api/match/*
 app.use(matching.router);
 
-// ─── Rate Limiters ────────────────────────────────────────────────────────────
+// ─── Rate Limiters — values from backend/config/limits.js ────────────────────
 // DISABLE_RATE_LIMIT=1 ปิด generate limiter เฉพาะตอนรัน smoke test (ไม่มีผลกับ production)
 const _generateLimiter = rateLimit({
-  windowMs: 60 * 1000,        // 1 นาที
-  max: 10,                    // สูงสุด 10 req/min ต่อ IP
+  ...RATE.generate,
   standardHeaders: true,
   legacyHeaders: false,
   message: { error: 'ส่งคำขอบ่อยเกินไป กรุณารอ 1 นาทีแล้วลองใหม่' },
@@ -160,14 +163,12 @@ const _generateLimiter = rateLimit({
 const generateLimiter = process.env.DISABLE_RATE_LIMIT === '1' ? (req, res, next) => next() : _generateLimiter;
 
 const affiliateLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,  // 15 นาที
-  max: 5,                     // สมัคร affiliate 5 ครั้ง/15 นาที ต่อ IP
+  ...RATE.affiliate,
   message: { error: 'ส่งคำขอสมัครบ่อยเกินไป กรุณารอแล้วลองใหม่' },
 });
 
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,  // 15 นาที
-  max: 20,                    // login 20 ครั้ง/15 นาที ต่อ IP
+  ...RATE.auth,
   message: { error: 'พยายาม login บ่อยเกินไป กรุณารอ 15 นาที' },
 });
 
@@ -217,7 +218,7 @@ const gemini = process.env.GEMINI_API_KEY
 async function generateWithClaude(form) {
   const msg = await anthropic.messages.create({
     model: 'claude-haiku-4-5-20251001',
-    max_tokens: 1024,
+    max_tokens: AI.generate,
     messages: [{ role: 'user', content: buildPrompt(form) }],
   });
   const text = msg.content[0]?.text?.trim() || '';
@@ -528,7 +529,7 @@ app.get('/api/inventory/admin/sales', async (req, res) => { if (!invAuth(req, re
 app.get('/api/inventory/admin/sales-report', async (req, res) => { if (!invAuth(req, res)) return; try { res.json({ success: true, ...(await inventory.salesReport()) }); } catch (e) { res.status(500).json({ success: false, error: e.message }); } });
 
 // POST /api/shop/checkout — ซื้อสินค้าร้านเรา + รับชำระเงิน (Omise) + ตัดสต๊อก + สร้างออเดอร์ติดตามได้
-const shopLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 12, message: { success: false, error: 'สั่งซื้อบ่อยเกินไป' } });
+const shopLimiter = rateLimit({ ...RATE.shop, message: { success: false, error: 'สั่งซื้อบ่อยเกินไป' } });
 app.post('/api/shop/checkout', shopLimiter, async (req, res) => {
   try {
     const { product_id, qty: rawQty, customer_name, contact, address, method = 'card', token, ref, platform } = req.body || {};
@@ -607,7 +608,7 @@ app.get('/api/leads/admin/search', async (req, res) => {
 });
 
 // POST /api/leads/admin/broadcast — ส่งอีเมล newsletter หาลีดทั้งหมด (Admin Key)
-const broadcastLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 6, message: { success: false, error: 'ส่ง broadcast บ่อยเกินไป' } });
+const broadcastLimiter = rateLimit({ ...RATE.broadcast, message: { success: false, error: 'ส่ง broadcast บ่อยเกินไป' } });
 app.post('/api/leads/admin/broadcast', broadcastLimiter, async (req, res) => {
   const key = req.headers['x-admin-key'] || req.query.key;
   if (!checkAdminKey(key)) return res.status(401).json({ success: false, message: adminDenyMessage() });
@@ -1112,7 +1113,7 @@ app.get('/api/affiliate/stats/:ref_code', (req, res) => {
 });
 
 // ─── POST /api/affiliate/click — นับคลิกลิงก์ ref (สำหรับ conversion rate) ────
-const affClickLimiter = rateLimit({ windowMs: 60 * 1000, max: 60, message: { success: false } });
+const affClickLimiter = rateLimit({ ...RATE.affClick, message: { success: false } });
 // ช่องทางที่รองรับสำหรับ attribution
 const TRACK_SOURCES = ['tiktok', 'facebook', 'instagram', 'line', 'youtube', 'x', 'shopee', 'lazada', 'direct'];
 const cleanSource = (s) => { const v = String(s || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 20); return TRACK_SOURCES.includes(v) ? v : (v ? 'other' : 'direct'); };
@@ -1182,7 +1183,7 @@ app.get('/api/affiliate/leaderboard', (req, res) => {
 });
 
 // ─── POST /api/affiliate/withdraw — พันธมิตรขอถอนค่าคอมเข้าพร้อมเพย์ ───────────
-const withdrawLimiter = rateLimit({ windowMs: 60 * 60 * 1000, max: 10, message: { success: false, error: 'ขอถอนบ่อยเกินไป กรุณารอ' } });
+const withdrawLimiter = rateLimit({ ...RATE.withdraw, message: { success: false, error: 'ขอถอนบ่อยเกินไป กรุณารอ' } });
 app.post('/api/affiliate/withdraw', withdrawLimiter, (req, res) => {
   const ref = (req.body?.ref_code || '').toString().replace(/[^A-Z0-9a-z_-]/g, '').slice(0, 40);
   const promptpay = (req.body?.promptpay || '').toString().replace(/[^0-9]/g, '').slice(0, 13);
@@ -1264,7 +1265,7 @@ app.get('/api/affiliate/list', (req, res) => {
 
 // ─── POST /api/contact — ติดต่อทีมงาน ───────────────────────────────────────
 const contactLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000, max: 5,
+  ...RATE.contact,
   message: { success: false, message: 'ส่งข้อความบ่อยเกินไป กรุณารอ 1 ชั่วโมง' },
 });
 
@@ -1324,8 +1325,7 @@ function saveWaitlist(data) {
 const waitlist = loadWaitlist();
 
 const waitlistLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000, // 1 ชั่วโมง
-  max: 3,                    // กรอกอีเมล 3 ครั้ง/ชั่วโมง ต่อ IP
+  ...RATE.waitlist,
   message: { success: false, message: 'ส่งคำขอบ่อยเกินไป กรุณารอแล้วลองใหม่' },
 });
 
@@ -1369,7 +1369,7 @@ app.post('/api/waitlist', waitlistLimiter, (req, res) => {
 });
 
 // ─── POST /api/analyze-image — Gemini/Claude Vision วิเคราะห์รูปสินค้า ─────────
-app.post('/api/analyze-image', express.json({ limit: '5mb' }), generateLimiter, async (req, res) => {
+app.post('/api/analyze-image', express.json({ limit: BODY.image }), generateLimiter, async (req, res) => {
   const { base64, mimeType } = req.body || {};
   if (!base64) return res.status(400).json({ success: false, error: 'ต้องส่งข้อมูลรูปภาพ (base64)' });
 
@@ -2225,39 +2225,25 @@ ${output_format ? `รูปแบบผลลัพธ์: ${output_format}` : 
 });
 
 // S9 · Learning Layer — feedback loop + content pattern memory
-const LEARNING_FILE = () => {
-  const dir = WRITE_DATA_DIR;
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  return join(dir, 'learning-patterns.json');
-};
-function loadPatterns() {
-  const f = LEARNING_FILE();
-  if (!existsSync(f)) return { ratings: [], patterns: {}, total: 0 };
-  try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return { ratings: [], patterns: {}, total: 0 }; }
-}
-function savePatterns(data) {
-  writeFileSync(LEARNING_FILE(), JSON.stringify(data, null, 2));
-}
+// Persisted in Supabase table feedback_events when configured; JSON file fallback
+// (on Vercel that file is in /tmp and does not survive cold starts).
+const learningStore = createLearningStore({ dataDir: WRITE_DATA_DIR });
+console.log(`[learning] feedback store mode: ${learningStore.mode}`);
 
-app.post('/api/skills/learning/rate', generateLimiter, (req, res) => {
+app.post('/api/skills/learning/rate', generateLimiter, async (req, res) => {
   const { content_type, platform, tone, rating, output_snippet = '' } = req.body || {};
   if (!content_type || !rating || rating < 1 || rating > 5) return res.status(400).json({ error: 'content_type and rating (1-5) required' });
-  const data = loadPatterns();
-  const entry = { content_type, platform: platform || 'ทั่วไป', tone: tone || 'ทั่วไป', rating: Number(rating), snippet: output_snippet.slice(0, 200), ts: Date.now() };
-  data.ratings.push(entry);
-  data.total = (data.total || 0) + 1;
-  const key = `${content_type}|${platform || 'ทั่วไป'}`;
-  if (!data.patterns[key]) data.patterns[key] = { count: 0, sum: 0, avg: 0, top_tones: {} };
-  const p = data.patterns[key];
-  p.count++; p.sum += entry.rating; p.avg = +(p.sum / p.count).toFixed(2);
-  p.top_tones[entry.tone] = (p.top_tones[entry.tone] || 0) + 1;
-  if (data.ratings.length > 500) data.ratings = data.ratings.slice(-500);
-  savePatterns(data);
-  res.json({ success: true, total_ratings: data.total, pattern_avg: p.avg });
+  try {
+    const r = await learningStore.rate({ content_type, platform, tone, rating, output_snippet });
+    res.json({ success: true, total_ratings: r.total, pattern_avg: r.pattern_avg });
+  } catch (e) {
+    addLog('warn', 'Learning/Rate', e.message);
+    res.status(500).json({ success: false, error: 'learning store error' });
+  }
 });
 
-app.get('/api/skills/learning/patterns', (req, res) => {
-  const data = loadPatterns();
+app.get('/api/skills/learning/patterns', async (req, res) => {
+  const data = await learningStore.load();
   const summary = Object.entries(data.patterns).map(([key, p]) => {
     const [content_type, platform] = key.split('|');
     const top_tone = Object.entries(p.top_tones).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
@@ -2270,7 +2256,7 @@ app.get('/api/skills/learning/patterns', (req, res) => {
 app.post('/api/skills/learning/enhance', generateLimiter, async (req, res) => {
   const { content, content_type = 'ทั่วไป', platform = 'ทั่วไป' } = req.body || {};
   if (!content?.trim()) return res.status(400).json({ error: 'content required' });
-  const data = loadPatterns();
+  const data = await learningStore.load();
   const key = `${content_type}|${platform}`;
   const pattern = data.patterns[key];
   const context = pattern ? `pattern ที่ดีที่สุดสำหรับ ${content_type} บน ${platform}: avg rating ${pattern.avg}/5, top tone: ${Object.entries(pattern.top_tones).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-'}` : '';
@@ -4839,6 +4825,9 @@ const SKILLS_REGISTRY = [
   { id: 'S33', name: 'Bundle & Upsell Designer', category: 'commerce', endpoint: '/api/skills/bundle',         method: 'POST', inputs: ['product', 'category', 'price'], status: 'active' },
   { id: 'S34', name: 'FAQ & Auto-Reply Builder', category: 'support', endpoint: '/api/skills/faq',             method: 'POST', inputs: ['product', 'category', 'channel'], status: 'active' },
   { id: 'S35', name: 'Broadcast & Re-engagement', category: 'retention', endpoint: '/api/skills/broadcast',     method: 'POST', inputs: ['product', 'category', 'channel'], status: 'active' },
+  { id: 'S36', name: 'Content Blueprint',     category: 'blueprint',   endpoint: '/api/blueprint',               method: 'GET',  inputs: [],                               status: 'active' },
+  { id: 'S37', name: 'Blueprint Coverage Radar', category: 'blueprint', endpoint: '/api/blueprint/coverage',     method: 'GET',  inputs: [],                               status: 'active' },
+  { id: 'S38', name: 'Blueprint Development Brief', category: 'blueprint', endpoint: '/api/blueprint/develop',   method: 'POST', inputs: ['node_id', 'goal'],              status: 'active' },
 ];
 
 app.get('/api/skills', (req, res) => {
@@ -4854,6 +4843,15 @@ app.get('/api/skills', (req, res) => {
     skills,
     ts: new Date().toISOString(),
   });
+});
+
+// ── Content Blueprint (S36-S38) — พิมพ์เขียวเนื้อหา 8 หมวด · ดู backend/content-blueprint.js ──
+registerBlueprintRoutes(app, {
+  limiter: generateLimiter,
+  getSkillsRegistry: () => SKILLS_REGISTRY,
+  callAI,
+  parseAIJson,
+  addLog,
 });
 
 
@@ -5115,7 +5113,7 @@ const NEWS_TTL  = 60 * 60 * 1000; // 1 hour
 
 function fetchRss(url) {
   return new Promise((resolve) => {
-    https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 5000 }, (res) => {
+    https.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: TIMEOUT.rssFetch }, (res) => {
       let xml = '';
       res.on('data', d => { xml += d; });
       res.on('end', () => resolve(xml));
@@ -5229,7 +5227,7 @@ app.get('/api/line/status', (req, res) => {
 // ═══════════════════════════════════════════════════════════════════════════════
 //  ELEVENLABS TTS
 // ═══════════════════════════════════════════════════════════════════════════════
-app.post('/api/tts', express.json({ limit: '10kb' }), async (req, res) => {
+app.post('/api/tts', express.json({ limit: BODY.tts }), async (req, res) => {
   const { text, voiceId } = req.body || {};
   if (!text) return res.status(400).json({ error: 'ต้องการ text' });
 
@@ -5658,10 +5656,16 @@ app.get('/api/system/readiness', (req, res) => {
   const ready = required.every((k) => checks[k].ok);
   res.json({ success: true, ready, ledger_mode: ledger, checks, ts: new Date().toISOString() });
 });
+// ─── PDPA Consent Management — พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 ────────
+app.use('/api/consent', createConsentRouter(WRITE_DATA_DIR));
 
 // ─── Health check (v2) ────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => {
-  const charter = getSystemCharter();
+  // Health must never 500: each probe is isolated so one broken subsystem
+  // degrades the report instead of failing the endpoint. Only booleans /
+  // counts are returned — never key values.
+  const safe = (fn, fallback = null) => { try { return fn(); } catch { return fallback; } };
+  const charter = safe(() => getSystemCharter(), {}) || {};
   const aiEngine = anthropic ? 'claude-haiku-4-5-20251001' : gemini ? 'gemini-flash-latest' : 'mock';
   res.json({
     status:        'ok',
@@ -5672,15 +5676,17 @@ app.get('/api/health', (req, res) => {
     ai_fallback:   gemini    ? '✅ Gemini Flash Latest' : '⚠️ No GEMINI_API_KEY',
     ai_active:     aiEngine,
     google_oauth:  !!process.env.GOOGLE_CLIENT_ID,
-    affiliates:    affiliates.length,
-    waitlist:      waitlist.length,
-    agents:        agents.length,
-    active_agents: agents.filter(a => a.active).length,
+    affiliates:    safe(() => affiliates.length, 0),
+    waitlist:      safe(() => waitlist.length, 0),
+    agents:        safe(() => agents.length, 0),
+    active_agents: safe(() => agents.filter(a => a.active).length, 0),
     line_oa:       !!process.env.LINE_CHANNEL_TOKEN,
+    line_webhook_secret: !!process.env.LINE_CHANNEL_SECRET,
+    supabase:      !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY),
     elevenlabs:    !!process.env.ELEVENLABS_API_KEY,
-    watchdog:      watchdogStats.status,
-    last_watchdog: watchdogStats.lastRun,
-    system_logs:   sysLogs.length,
+    watchdog:      safe(() => watchdogStats.status),
+    last_watchdog: safe(() => watchdogStats.lastRun),
+    system_logs:   safe(() => sysLogs.length, 0),
     uptime_sec:    Math.floor(process.uptime()),
     memory_mb:     (process.memoryUsage().heapUsed / 1048576).toFixed(1),
     services: {
@@ -5695,8 +5701,8 @@ app.get('/api/health', (req, res) => {
       diagnostics:        '✅ Active',
       persistence:        '✅ system_log + agents.json + agent_checkpoint',
       vector_memory:      '✅ Active (semantic long-term memory)',
-      webhook_system:     `✅ Active (${webhooks.list().length} registered)`,
-      multi_tenant:       `✅ Active (${tenants.listAll().length} tenants)`,
+      webhook_system:     `✅ Active (${safe(() => webhooks.list().length, 0)} registered)`,
+      multi_tenant:       `✅ Active (${safe(() => tenants.listAll().length, 0)} tenants)`,
     },
   });
 });
@@ -5743,7 +5749,7 @@ app.post('/api/privacy/consent', (req, res) => {
 });
 
 // GAP-002: สิทธิ์ขอลบข้อมูล (Right to Erasure — PDPA มาตรา 33)
-app.post('/api/privacy/erasure', rateLimit({ windowMs: 3600000, max: 5 }), (req, res) => {
+app.post('/api/privacy/erasure', rateLimit(RATE.privacyErasure), (req, res) => {
   const { email } = req.body || {};
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ success: false, message: 'อีเมลไม่ถูกต้อง' });
@@ -5850,7 +5856,7 @@ app.get('/api-docs', (req, res) => {
 // Implements JSON-RPC 2.0 + MCP spec (2024-11-05).
 //   node sdk:  new Client({ name:'x', version:'1' })  →  transport POST /mcp
 //   methods:   initialize | tools/list | tools/call
-const mcpLimiter = rateLimit({ windowMs: 60000, max: 60, message: { error: 'MCP rate limit exceeded' } });
+const mcpLimiter = rateLimit({ ...RATE.mcp, message: { error: 'MCP rate limit exceeded' } });
 
 app.post('/mcp', mcpLimiter, handleMcp);
 
@@ -6290,7 +6296,7 @@ app.get('/api/sync', requireAuth, async (req, res) => {
 });
 
 // PUT /api/sync — บันทึก (merge เพื่อกันอุปกรณ์หนึ่งเขียนทับของอีกอุปกรณ์)
-app.put('/api/sync', requireAuth, express.json({ limit: '1mb' }), async (req, res) => {
+app.put('/api/sync', requireAuth, express.json({ limit: BODY.sync }), async (req, res) => {
   try {
     const incoming = (req.body && typeof req.body.data === 'object' && req.body.data) || {};
     const key = syncUserKey(req);
@@ -6945,7 +6951,7 @@ app.get('/api/payment/config', (req, res) => {
 // POST /api/quickpay/create — สร้าง PromptPay QR สำหรับขายแพ็กเกจ/สินค้าชิ้นเดียว
 // ยอดกำหนดเองได้ (default ฿1,000). ใช้สำหรับปิดการขายไว ๆ — สแกนจ่าย → เงินเข้า Omise/พร้อมเพย์
 // เช็คสถานะด้วย GET /api/payment/status/:chargeId (generic — ใช้ร่วมกับ flow plan ได้)
-const quickpayLimiter = rateLimit({ windowMs: 10 * 60 * 1000, max: 20, message: { success: false, error: 'สร้าง QR บ่อยเกินไป กรุณารอสักครู่' } });
+const quickpayLimiter = rateLimit({ ...RATE.quickpay, message: { success: false, error: 'สร้าง QR บ่อยเกินไป กรุณารอสักครู่' } });
 app.post('/api/quickpay/create', quickpayLimiter, async (req, res) => {
   const amount = Math.max(1, Math.min(100000, Math.round(Number(req.body?.amount_thb) || 1000)));
   const label = (req.body?.label || 'แพ็กเกจ Openthai.ai').toString().trim().slice(0, 80) || 'แพ็กเกจ Openthai.ai';
@@ -7388,38 +7394,25 @@ async function saveLINEUserId(userId, displayName, pictureUrl) {
 }
 
 // POST /api/line/webhook — LINE OA incoming events
-app.post('/api/line/webhook', express.raw({ type: 'application/json' }), async (req, res) => {
-  // LINE always expects 200 OK immediately
-  res.status(200).json({ received: true });
+app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
+  // Always verify X-Line-Signature on the raw body BEFORE acknowledging or
+  // processing anything. No secret → 503, missing/invalid signature → 401.
+  const check = checkLineWebhook({
+    body:      req.body,
+    signature: req.headers['x-line-signature'],
+    secret:    process.env.LINE_CHANNEL_SECRET,
+  });
+  if (!check.ok) {
+    addLog('warn', 'LINE', `Webhook rejected: ${check.error}`);
+    return res.status(check.status).json({ success: false, error: check.error });
+  }
 
-  const signature = req.headers['x-line-signature'] || '';
-  const rawBody   = req.body;
-
-  // ── Normalise rawBody → Buffer (Vercel may pre-parse as Object) ──────────────
-  let rawBodyBuf;
   let body;
-  if (Buffer.isBuffer(rawBody)) {
-    rawBodyBuf = rawBody;
-    try { body = JSON.parse(rawBody.toString()); } catch { return; }
-  } else if (typeof rawBody === 'string') {
-    rawBodyBuf = Buffer.from(rawBody, 'utf8');
-    try { body = JSON.parse(rawBody); } catch { return; }
-  } else if (rawBody && typeof rawBody === 'object') {
-    // Vercel already parsed — convert back for HMAC, body is ready
-    rawBodyBuf = Buffer.from(JSON.stringify(rawBody), 'utf8');
-    body = rawBody;
-  } else {
-    return;
-  }
+  try { body = JSON.parse(check.rawBody.toString('utf8')); }
+  catch { return res.status(400).json({ success: false, error: 'invalid_json' }); }
 
-  // Signature check (skip if no secret configured — dev mode)
-  if (process.env.LINE_CHANNEL_SECRET && signature) {
-    const expected = createHmac('sha256', process.env.LINE_CHANNEL_SECRET).update(rawBodyBuf).digest('base64');
-    if (signature !== expected) {
-      addLog('warn', 'LINE', 'Webhook signature mismatch — ignored');
-      return;
-    }
-  }
+  // Verified — LINE expects a fast 200, then events are processed.
+  res.status(200).json({ received: true });
 
   const token = process.env.LINE_CHANNEL_TOKEN;
 

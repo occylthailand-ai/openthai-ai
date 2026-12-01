@@ -11,6 +11,100 @@ rejected once is worth remembering so it doesn't get silently re-proposed.
 
 ---
 
+### 2026-09-23 — รวมสายงาน local master (78 commits) เข้า main เรียบร้อย; ลบ master + backup branch แล้ว
+หลังจาก PR #97 (limits centralization) เข้า main เรียบร้อย โปรเจกต์อีกระยะหนึ่งยังมี
+`master` เก่าในเครื่องที่มี commits ไม่เคย push ขึ้น remote (78 commits ตั้งแต่ wave7–10,
+XAdES, CDE, Mythos) — สองสายแยกกันนาน (merge-base `2e726246`; `main..master` = 78
+commits, `master..main` = 157 commits)
+
+Decision: merge เต็มรูปแบบทั้ง 78 commits เข้า main (ผู้สั่ง: project owner — มอบอำนาจ
+เต็ม 100%) ทำใน clean worktree (`merge/backup-into-main`) เพื่อเลี่ยง abort จาก
+untracked ไฟล์ ~1204 ไฟล์ใน repo หลัก
+
+ผล merge: commit `53b0559` — "Merge branch 'backup/master-20260922' into main"
+push ขึ้น origin/main แล้ว (ตรงกับ HEAD ของ local main)
+
+หลักการ resolve conflicts 15 ไฟล์: **HEAD เป็นฐาน + ดูดงาน backup เข้ามาทั้งหมด**
+- `backend/server.js` — imports รวม + mount `/api/consent` ของ backup
+- `frontend/src/App.jsx` — 70 lazy pages ของ HEAD + 15 pages ของ backup (lazy ต่อท้าย) + `<ConsentBanner />`
+- `package.json` / `backend/package.json` — scripts union (cde + limits + tests)
+- `backend/.env.example` — HEAD 49 ตัว + backup 50 ตัว (258 บรรทัด)
+- `vercel.json` — สอง entrypoint + security headers ของ HEAD
+- `run-tests.sh` / `generate-project-status.mjs` — รวมทั้งสองฝั่ง (git() helper แบบ array args ปลอดภัย shell injection)
+- `CLAUDE.md` / `DECISIONS_LOG.md` / `core-philosophy.json` — เก็บทั้งสองเวอร์ชัน
+- `PROJECT_STATUS.md` — regenerate จากสคริปต์
+- `.github/workflows/deploy.yml` — **คงการลบตาม HEAD** (backup มี deploy-backend/deploy-staging แทน)
+
+ตรวจสอบก่อน push (ผ่านหมด): `node --check` backend+scripts 0 fail, `bash -n run-tests.sh`
+ผ่าน, **limits-tool validate 25/25 + audit 30 match / 0 drift** (limits จาก PR #97
+ไม่ถูก merge ทับ), `npm run build` ผ่านจริง, consistency checks ของ generator ผ่าน
+
+Cleanup หลัง merge: ลบ branch `backup/master-20260922` (commits ยัง reachable จาก
+main — ปลอดภัย), ลบ local branch + worktree `merge/backup-into-main` (deregister แล้ว,
+เหลือแค่ directory เปล่าที่ process อื่นถืออยู่ — ปิดโปรแกรมแล้วลบได้เอง), repo หลัก
+sync ถึง `53b0559` (reset --hard; ตรวจแล้ว 0 collision กับ untracked ไฟล์,
+`frontend/node_modules` ไม่ถูกแตะ)
+
+สิ่งที่ยังไม่ได้ทำ (จงใจ): untracked junk ~1200 ไฟล์ใน repo หลักไม่ได้แตะ (ไม่เกี่ยวข้อง
+กับ merge); `PROJECT_STATUS.md` จะ re-generate เองใน CI ถัดไป
+
+### 2026-09-14 — Added a fail-closed Continuous Development Engine, not a self-deploying agent
+Asked to make repository improvement work continuous and automated, with an
+explicit boundary against unapproved self-modification or deployment. The real
+repo had Node.js scripts and CI quality checks, but no durable proposal state
+machine, canonical source binding, approval tiers, or tamper-evident local audit
+control plane. The existing `backend/agent-orchestrator.js` prepares AI prompts,
+and `backend/audit.js` is a best-effort HTTP audit sink; neither is safe to reuse
+as an execution authority.
+
+Decision: add a zero-dependency local CLI under
+`scripts/continuous-development/` with content-addressed proposal IDs,
+deterministic people-impact scoring, persisted/resumable state, distinct
+worker/critic actors, read-only quality gates, explicit R2/R3 human approval,
+compensation hooks, scheduler locks/backoff, structured logs, and a JSONL
+SHA-256 audit chain. Canonical references are accepted only when a Layer-C
+ledger entry is `BOUND` and its path, version, owner, SHA-256, and human
+approval all match the current source.
+
+Safety boundary: execution defaults to dry-run and is disabled for live actions;
+subprocesses use fixed argv with `shell:false`, a minimal non-secret environment,
+workspace/executable allowlists, time/output limits, and hard blocks on shell,
+remote/deployment tools, mutating Git commands, dynamic Node evaluation, and npm
+install/publish/deploy operations. There is no push, merge, deploy, credential,
+or self-update path. Mutating actions require a configured compensation command;
+uncertain outcomes stop for human recovery rather than retrying. CI now runs the
+targeted CDE guardrail suite.
+
+### 2026-09-07 — Content Blueprint: pasted 8-part content structure encoded as a real tool, not prose
+A large re-categorized content taxonomy was pasted into the session (Maslow
+hierarchy + digital needs, food/AgTech, IoT & sensors, ITS/mobility,
+health/textiles, travel + affiliate, IT/payments/tax, rich media) with the ask
+"เขียนโค้ดสร้างเครื่องมือเพื่อการพัฒนาต่อยอด". Per lesson_01_verify_before_build,
+it was treated as **content data to serve, not claims about the repo** —
+nothing in it was assumed to already exist here.
+
+Decision: encode it once as machine-readable data and build tooling around it,
+instead of another hand-maintained markdown doc that drifts:
+
+- `backend/data/content-blueprint.json` — single source of truth (6 Maslow
+  levels, 7 domains D2–D8, 19 sections, 73 items, th/en).
+- `backend/content-blueprint.js` + 6 endpoints under `/api/blueprint*`
+  (browse/tree/node/search/coverage/develop), registered as skills S36–S38.
+  `/coverage` cross-references each domain against the live SKILLS_REGISTRY —
+  covered/partial/gap is *computed from the code*, never hand-written.
+  `/develop` follows the existing callAI → mock-fallback pattern.
+- `scripts/blueprint-tool.mjs` (validate|stats|coverage|export) — `validate`
+  fails loudly if a domain references a skill ID or frontend route that
+  doesn't exist (same philosophy as generate-project-status.mjs); `export`
+  writes generated `docs/CONTENT_BLUEPRINT.md`.
+- `/blueprint` public frontend page; suites `test:blueprint` (29 checks) +
+  4 vitest page tests.
+
+Explicitly NOT done (scope honesty): no IoT/hardware integrations, no
+traffic-signal or hospital systems — D3/D5 show as coverage *gaps*, and the
+tool's job is to surface them as content/catalog opportunities for the real
+platform (Thai producers, THB, Omise, Supabase).
+
 ### 2026-07-03 — Fixed a real CI bug: shallow checkout was silently corrupting PROJECT_STATUS.md's git-history line
 Found by accident while investigating a "there are uncommitted changes"
 prompt — the working-tree diff showed the *currently committed* (on `main`,
