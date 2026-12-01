@@ -1,12 +1,12 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-01T13:22:31.528Z · branch `claude/wizardly-allen-l7se8n` (7 commit(s) ahead of main)
+Generated: 2026-12-01T13:26:23.027Z · branch `claude/ai-coalition-protocol-hp3rga` (5 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 345 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 352 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -130,6 +130,59 @@ Explicitly NOT done (scope honesty): no IoT/hardware integrations, no
 traffic-signal or hospital systems — D3/D5 show as coverage *gaps*, and the
 tool's job is to surface them as content/catalog opportunities for the real
 platform (Thai producers, THB, Omise, Supabase).
+
+---
+
+### 2026-07-03 — Health Watch now reports Grok/XAI key status every 10 min (answering "check Grok")
+User asked to check Grok's status. Verified first: `/api/health`
+(`backend/server.js:5650-5689`) only reports `ai_primary` (Claude) and
+`ai_fallback` (Gemini) — it has never checked Grok, so no existing automated
+monitor answers this question. The real source is `GET /api/router/status`
+(`backend/server.js:1699-1714`, no auth required), which returns
+`providers: [{id, label, cost_per_1k_usd, available}]` for claude/gemini/grok,
+where `available` is `!!process.env.XAI_API_KEY` for grok.
+
+Added a new informational step to `.github/workflows/health-watch.yml`
+("Check AI provider keys (Claude / Gemini / Grok)") that curls
+`${PROD_URL}/api/router/status` and prints each provider's availability using
+`jq` (preinstalled on GitHub-hosted runners). Deliberately does not `exit 1`
+on a missing key — a provider key being unset is a configuration choice, not
+an outage, so it must never fail the health check.
+
+First attempt embedded a multi-line Python script inside the YAML `run: |`
+block scalar and broke in two different ways before landing on `jq`:
+1. A `python3 -c "..."` with literal newlines inside the double-quoted string,
+   where the continuation lines sat at column 0 in the YAML source — less
+   indented than the block scalar's required minimum (10 spaces, set by the
+   first line). YAML terminated the block scalar early and tried to parse
+   `import json` as a new mapping key, failing with
+   `could not find expected ':'` — confirmed via
+   `python3 -c "import yaml; yaml.safe_load(open(...))"`.
+2. Reworked as `python3 - <<'PYEOF'` with the heredoc body indented to match
+   the YAML block (10 spaces) for YAML's sake — but Python requires its
+   first top-level statement at column 0; a uniformly-indented heredoc body
+   is invalid Python (`IndentationError: unexpected indent`) since the
+   heredoc passes the leading whitespace through literally.
+
+Both constraints (YAML: lines ≥10 spaces; Python: first statement at column
+0) can't be satisfied by one embedded multi-line script, so replaced it with
+single-line `jq` invocations instead, each a plain `run: |` line at the
+step's normal indentation. Verified: YAML parses
+(`python3 -c "import yaml; yaml.safe_load(open('.github/workflows/health-watch.yml'))"`
+→ `YAML_OK`), and the exact `jq` filter was tested locally against both a
+populated sample `providers` array (correctly prints ✅/⚠️ per provider) and
+an empty/malformed response (`{}`, correctly falls through to the "endpoint
+อาจไม่ตอบ" message) — output matched expectations in both cases.
+
+Immediate answer to "check Grok" without waiting for the next scheduled run:
+hit `https://www.openthai-ai.com/api/router/status` directly (GET, no auth) —
+the `providers` array's `grok` entry's `available` field is the real,
+current answer. This sandbox cannot reach production and
+`workflow_dispatch` can't be triggered manually here (`403 Resource not
+accessible by integration` from `mcp__github__actions_run_trigger`), so this
+direct URL is the fastest ground-truth check available right now; Health
+Watch will additionally print it automatically every 10 minutes going
+forward once this PR merges.
 
 ### 2026-07-03 — Fixed a real CI bug: shallow checkout was silently corrupting PROJECT_STATUS.md's git-history line
 Found by accident while investigating a "there are uncommitted changes"
@@ -748,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- 69b8ebc Merge remote-tracking branch 'origin/main' into pr101 (25 seconds ago)
-- 96044a8 Merge pull request #93 from occylthailand-ai/claude/adb-developer-options-iwlihh (3 minutes ago)
-- f6feb45 chore: sync PROJECT_STATUS.md [skip ci] (4 minutes ago)
-- 461129b Merge remote-tracking branch 'origin/main' into pr93 (4 minutes ago)
-- 8e41f8e Merge pull request #103 from occylthailand-ai/claude/tender-wright-9hlwzp (7 minutes ago)
-- 4cb3d5c chore: sync PROJECT_STATUS.md [skip ci] (8 minutes ago)
-- c917ecc Merge remote-tracking branch 'origin/main' into pr103 (9 minutes ago)
-- dec5d2e Merge pull request #104 from occylthailand-ai/ccr-406d1035-hjyndo (11 minutes ago)
+- 5c60ef4 Merge remote-tracking branch 'origin/main' into pr78 (21 seconds ago)
+- a8cb205 Merge pull request #101 from occylthailand-ai/claude/wizardly-allen-l7se8n (2 minutes ago)
+- 3c0be3f chore: sync PROJECT_STATUS.md [skip ci] (4 minutes ago)
+- 69b8ebc Merge remote-tracking branch 'origin/main' into pr101 (4 minutes ago)
+- 96044a8 Merge pull request #93 from occylthailand-ai/claude/adb-developer-options-iwlihh (6 minutes ago)
+- f6feb45 chore: sync PROJECT_STATUS.md [skip ci] (8 minutes ago)
+- 461129b Merge remote-tracking branch 'origin/main' into pr93 (8 minutes ago)
+- 8e41f8e Merge pull request #103 from occylthailand-ai/claude/tender-wright-9hlwzp (10 minutes ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -779,8 +832,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 2,
-  "uptime_sec": 98,
-  "memory_mb": "20.2",
+  "uptime_sec": 48,
+  "memory_mb": "20.0",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
