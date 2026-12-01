@@ -4,12 +4,28 @@
  * รองรับ: ค้นหาความรู้, enrichment context, agent memory
  */
 
-import { createClient } from '@supabase/supabase-js'
+// Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and
+// createClient() throws when SUPABASE_URL is missing. Importing at module top-level
+// would crash any importer (and the whole serverless function) at load time, so the
+// client is created on first use and fails with a clear, catchable error instead.
+let _supabase = null
 
-const supabase = createClient(
-  process.env.SUPABASE_URL,
-  process.env.SUPABASE_SERVICE_ROLE_KEY
-)
+async function getSupabase() {
+  if (_supabase) return _supabase
+  const url = process.env.SUPABASE_URL
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY
+  if (!url || !key) {
+    throw new Error('RAG pipeline unavailable: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set')
+  }
+  let createClient
+  try {
+    ({ createClient } = await import('@supabase/supabase-js'))
+  } catch {
+    throw new Error("RAG pipeline unavailable: package '@supabase/supabase-js' is not installed")
+  }
+  _supabase = createClient(url, key)
+  return _supabase
+}
 
 const EMBED_MODEL = process.env.EMBED_MODEL || 'text-embedding-3-small'
 const EMBED_DIM = 1536
@@ -36,7 +52,7 @@ async function embed(text) {
 
 export async function ingestDocument({ content, metadata = {}, namespace = 'default' }) {
   const embedding = await embed(content)
-  const { error } = await supabase.from('knowledge_chunks').insert({
+  const { error } = await (await getSupabase()).from('knowledge_chunks').insert({
     content,
     embedding,
     namespace,
@@ -59,7 +75,7 @@ export async function ingestBatch(docs, namespace = 'default') {
 
 export async function retrieve({ query, namespace = 'default', matchCount = DEFAULT_MATCH_COUNT, threshold = DEFAULT_MATCH_THRESHOLD }) {
   const queryEmbedding = await embed(query)
-  const { data, error } = await supabase.rpc('match_knowledge_chunks', {
+  const { data, error } = await (await getSupabase()).rpc('match_knowledge_chunks', {
     query_embedding: queryEmbedding,
     match_count: matchCount,
     match_threshold: threshold,

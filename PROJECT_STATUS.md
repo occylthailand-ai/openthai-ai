@@ -1,12 +1,12 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-10-01T15:12:33.878Z · branch `claude/wizardly-allen-l7se8n` (4 commit(s) ahead of main)
+Generated: 2026-12-01T12:15:20.927Z · branch `fix/stability-security-2026-12` (3 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 308 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 307 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -737,14 +737,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **10 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql
 
 ## Recent commits
-- 91da77e Merge branch 'claude/wizardly-allen-l7se8n' of https://github.com/occylthailand-ai/openthai-ai into claude/wizardly-allen-l7se8n (17 seconds ago)
-- 724f049 perf(hook): slim SessionStart briefing 65KB -> 5KB to save tokens (25 seconds ago)
-- ac3186c chore: sync PROJECT_STATUS.md [skip ci] (68 minutes ago)
-- 6706eec feat(tools): claude-limit-resume — detect usage-limit sessions, reset time, resume prompts (68 minutes ago)
-- 8b297c4 docs: record merge of backup/master-20260922 (78 commits) into main [skip ci] (9 days ago)
-- 53b0559 Merge branch 'backup/master-20260922' into main (9 days ago)
-- 3851578 Merge pull request #97 from occylthailand-ai/claude/limits-fix-tool-d5b119 (9 days ago)
-- 9cba54c chore: sync PROJECT_STATUS.md [skip ci] (9 days ago)
+- f6299d9 fix(rag): lazy-load @supabase/supabase-js so a missing package/env cannot crash importers (81 seconds ago)
+- 89a4af6 fix(security): always verify LINE X-Line-Signature; harden /api/health (81 seconds ago)
+- 869c0c8 fix(api): restore boot — import RATE in credits.js, fix Vercel config (81 seconds ago)
+- 8b297c4 docs: record merge of backup/master-20260922 (78 commits) into main [skip ci] (2 months ago)
+- 53b0559 Merge branch 'backup/master-20260922' into main (2 months ago)
+- 3851578 Merge pull request #97 from occylthailand-ai/claude/limits-fix-tool-d5b119 (2 months ago)
+- 9cba54c chore: sync PROJECT_STATUS.md [skip ci] (2 months ago)
+- 72abf73 feat(limits): centralize every limit into backend/config/limits.js + CLI tool (2 months ago)
 
 ## Production health (⚠️ HTTP 500)
 
@@ -917,9 +917,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `preflight.js` | 231 | ═══════════════════════════════════════════════════════════════════════════════ |
 | `producers.js` | 161 | Producer / Supplier onboarding — รับสมัครผู้ผลิตมาสังกัดแพลตฟอร์ม |
 | `progress-tracker.js` | 322 | 360° Progress Tracker — OpenThai.ai |
-| `rag-pipeline.js` | 133 | --- Embedding --- |
+| `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
 | `sdk-gen.js` | 201 | Openthai.ai — SDK Generator (Stainless-style) |
-| `server.js` | 7981 | Vercel serverless detection |
+| `server.js` | 7974 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
