@@ -36,3 +36,7 @@ oracleJdk-25/
 outputs/
 *.jdk
 *.jre
+
+# Python FastAPI entry conflicts with api/index.js (same route /api/index) and broke
+# every Vercel build since 2026-09-22. Kept in repo, excluded from Vercel deploys.
+api/index.py
