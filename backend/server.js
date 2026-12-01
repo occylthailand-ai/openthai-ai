@@ -28,6 +28,7 @@ import {
 import { createCorporateSystem, DEPARTMENTS } from './corporate-system.js';
 import { createPRSystem } from './pr-communications.js';
 import { createCredits } from './credits.js';
+import { createLearningStore } from './learning-store.js';
 import { createProducers } from './producers.js';
 import { createOrders } from './orders.js';
 import { createDisputes } from './disputes.js';
@@ -2224,39 +2225,25 @@ ${output_format ? `รูปแบบผลลัพธ์: ${output_format}` : 
 });
 
 // S9 · Learning Layer — feedback loop + content pattern memory
-const LEARNING_FILE = () => {
-  const dir = WRITE_DATA_DIR;
-  if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-  return join(dir, 'learning-patterns.json');
-};
-function loadPatterns() {
-  const f = LEARNING_FILE();
-  if (!existsSync(f)) return { ratings: [], patterns: {}, total: 0 };
-  try { return JSON.parse(readFileSync(f, 'utf8')); } catch { return { ratings: [], patterns: {}, total: 0 }; }
-}
-function savePatterns(data) {
-  writeFileSync(LEARNING_FILE(), JSON.stringify(data, null, 2));
-}
+// Persisted in Supabase table feedback_events when configured; JSON file fallback
+// (on Vercel that file is in /tmp and does not survive cold starts).
+const learningStore = createLearningStore({ dataDir: WRITE_DATA_DIR });
+console.log(`[learning] feedback store mode: ${learningStore.mode}`);
 
-app.post('/api/skills/learning/rate', generateLimiter, (req, res) => {
+app.post('/api/skills/learning/rate', generateLimiter, async (req, res) => {
   const { content_type, platform, tone, rating, output_snippet = '' } = req.body || {};
   if (!content_type || !rating || rating < 1 || rating > 5) return res.status(400).json({ error: 'content_type and rating (1-5) required' });
-  const data = loadPatterns();
-  const entry = { content_type, platform: platform || 'ทั่วไป', tone: tone || 'ทั่วไป', rating: Number(rating), snippet: output_snippet.slice(0, 200), ts: Date.now() };
-  data.ratings.push(entry);
-  data.total = (data.total || 0) + 1;
-  const key = `${content_type}|${platform || 'ทั่วไป'}`;
-  if (!data.patterns[key]) data.patterns[key] = { count: 0, sum: 0, avg: 0, top_tones: {} };
-  const p = data.patterns[key];
-  p.count++; p.sum += entry.rating; p.avg = +(p.sum / p.count).toFixed(2);
-  p.top_tones[entry.tone] = (p.top_tones[entry.tone] || 0) + 1;
-  if (data.ratings.length > 500) data.ratings = data.ratings.slice(-500);
-  savePatterns(data);
-  res.json({ success: true, total_ratings: data.total, pattern_avg: p.avg });
+  try {
+    const r = await learningStore.rate({ content_type, platform, tone, rating, output_snippet });
+    res.json({ success: true, total_ratings: r.total, pattern_avg: r.pattern_avg });
+  } catch (e) {
+    addLog('warn', 'Learning/Rate', e.message);
+    res.status(500).json({ success: false, error: 'learning store error' });
+  }
 });
 
-app.get('/api/skills/learning/patterns', (req, res) => {
-  const data = loadPatterns();
+app.get('/api/skills/learning/patterns', async (req, res) => {
+  const data = await learningStore.load();
   const summary = Object.entries(data.patterns).map(([key, p]) => {
     const [content_type, platform] = key.split('|');
     const top_tone = Object.entries(p.top_tones).sort((a, b) => b[1] - a[1])[0]?.[0] || '-';
@@ -2269,7 +2256,7 @@ app.get('/api/skills/learning/patterns', (req, res) => {
 app.post('/api/skills/learning/enhance', generateLimiter, async (req, res) => {
   const { content, content_type = 'ทั่วไป', platform = 'ทั่วไป' } = req.body || {};
   if (!content?.trim()) return res.status(400).json({ error: 'content required' });
-  const data = loadPatterns();
+  const data = await learningStore.load();
   const key = `${content_type}|${platform}`;
   const pattern = data.patterns[key];
   const context = pattern ? `pattern ที่ดีที่สุดสำหรับ ${content_type} บน ${platform}: avg rating ${pattern.avg}/5, top tone: ${Object.entries(pattern.top_tones).sort((a,b)=>b[1]-a[1])[0]?.[0]||'-'}` : '';
