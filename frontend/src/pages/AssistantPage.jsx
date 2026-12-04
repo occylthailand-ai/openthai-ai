@@ -57,10 +57,10 @@ export default function AssistantPage() {
           if (ev === 'delta' && p.text) { acc += p.text; setMessages(m => { const c = [...m]; c[c.length - 1] = { role: 'assistant', content: acc }; return c; }); }
         }
       }
-      const final = [...base, { role: 'assistant', content: acc || 'ขออภัย ตอบไม่สำเร็จ ลองใหม่อีกครั้งนะคะ' }];
+      const final = [...base, { role: 'assistant', content: acc || 'ขออภัย ตอบไม่สำเร็จ ลองใหม่อีกครั้งนะครับ' }];
       setMessages(final); persist(final);
     } catch {
-      const final = [...base, { role: 'assistant', content: '⚠️ การเชื่อมต่อขัดข้อง ลองใหม่อีกครั้งนะคะ' }];
+      const final = [...base, { role: 'assistant', content: '⚠️ การเชื่อมต่อขัดข้อง ลองใหม่อีกครั้งนะครับ' }];
       setMessages(final); persist(final);
     }
     setStreaming(false);
@@ -84,7 +84,7 @@ export default function AssistantPage() {
           {messages.length === 0 && (
             <div style={{ textAlign: 'center', padding: '40px 0' }}>
               <div style={{ fontSize: 44, marginBottom: 10 }}>🤖</div>
-              <div style={{ fontSize: 16, fontWeight: 700, color: '#475569', marginBottom: 4 }}>สวัสดีค่ะ! ถามเรื่องธุรกิจได้เลย</div>
+              <div style={{ fontSize: 16, fontWeight: 700, color: '#475569', marginBottom: 4 }}>สวัสดีครับ! ถามเรื่องธุรกิจได้เลยครับ</div>
               <div style={{ fontSize: 13, color: '#94a3b8', marginBottom: 20 }}>การตลาด · ขายของออนไลน์ · ตั้งราคา · คอนเทนต์ · บริหารร้าน</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
                 {SUGGEST.map((s, i) => (
