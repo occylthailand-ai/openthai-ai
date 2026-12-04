@@ -49,8 +49,15 @@
 
     <!-- ── Google Analytics 4 (Consent Mode v2) ─────────────────────── -->
     <!-- TODO: แทนที่ G-XXXXXXXXXX ด้วย Measurement ID จริงจาก analytics.google.com -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <!-- โหลด gtag.js เฉพาะเมื่อมี Measurement ID จริง (ค่า placeholder ทำให้ CSP error ทุกหน้า) -->
+    <!-- เมื่อใส่ ID จริง ต้องเพิ่ม https://www.googletagmanager.com ใน script-src ของ CSP ใน vercel.json ด้วย -->
     <script>
+      window.__GA_ID = 'G-XXXXXXXXXX';
+      if (!/X{6,}/.test(window.__GA_ID)) {
+        var gs = document.createElement('script'); gs.async = true;
+        gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + window.__GA_ID;
+        document.head.appendChild(gs);
+      }
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       // Consent Mode v2 — default deny ทุกอย่าง, PDPABanner จะเปิดเมื่อ user accept
@@ -63,7 +70,7 @@
         wait_for_update: 2000,
       });
       gtag('js', new Date());
-      gtag('config', 'G-XXXXXXXXXX', { send_page_view: false });
+      if (!/X{6,}/.test(window.__GA_ID)) gtag('config', window.__GA_ID, { send_page_view: false });
     </script>
 
     <!-- ── JSON-LD Structured Data ───────────────────────────────────── -->
