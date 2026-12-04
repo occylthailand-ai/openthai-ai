@@ -1,6 +1,6 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-04T14:24:33.378Z · branch `fix/analytics-placeholder-csp` (1 commit(s) ahead of main)
+Generated: 2026-12-04T14:22:14.029Z · branch `fix/openrouter-stream-chat` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
@@ -801,7 +801,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- 9162c17 fix(frontend): skip gtag.js when GA Measurement ID is still the placeholder (23 seconds ago)
+- 8128c67 fix(ai): OpenRouter client supports stream:true; raise generate max_tokens (42 seconds ago)
 - cd8fac7 Merge pull request #78 from occylthailand-ai/claude/ai-coalition-protocol-hp3rga (3 days ago)
 - 173de2e chore: sync PROJECT_STATUS.md [skip ci] (3 days ago)
 - 5c60ef4 Merge remote-tracking branch 'origin/main' into pr78 (3 days ago)
@@ -832,8 +832,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 8,
-  "uptime_sec": 637,
-  "memory_mb": "25.4",
+  "uptime_sec": 498,
+  "memory_mb": "25.5",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -996,7 +996,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /tax-calculator | TaxCalculatorPage | public |
 | * | NotFoundPage | public |
 
-## Backend modules (backend/*.js — 34 files)
+## Backend modules (backend/*.js — 35 files)
 | File | Lines | Purpose (from header comment) |
 |---|---|---|
 | `agent-orchestrator.js` | 66 | — |
@@ -1016,6 +1016,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `mcp-handler.js` | 249 | Implements Model Context Protocol (MCP) so Claude and other AI agents |
 | `omise-payment.js` | 170 | PromptPay QR · Credit Card · Subscription Billing |
 | `openapi.js` | 702 | Auto-served at GET /api/openapi.json | Interactive docs at GET /api-docs |
+| `openrouter-client.js` | 62 | OpenRouter wrapper — exposes the subset of the Anthropic SDK interface the |
 | `orders.js` | 185 | Orders — สั่งซื้อ + ติดตามสถานะจัดส่ง (สต๊อก→แพ็ค→ส่ง→ถึงปลายทาง→เซ็นรับ) |
 | `portal-leads.js` | 98 | Portal Leads — captures submissions from the /portals/* landing pages |
 | `pr-communications.js` | 166 | Press Room · Media Center · Crisis Comms · KOL · Newsletter · Global Campaigns |
@@ -1024,7 +1025,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `progress-tracker.js` | 322 | 360° Progress Tracker — OpenThai.ai |
 | `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
 | `sdk-gen.js` | 201 | Openthai.ai — SDK Generator (Stainless-style) |
-| `server.js` | 7961 | Vercel serverless detection |
+| `server.js` | 7939 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
