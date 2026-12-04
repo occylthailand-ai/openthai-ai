@@ -1,12 +1,12 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-01T13:26:23.027Z · branch `claude/ai-coalition-protocol-hp3rga` (5 commit(s) ahead of main)
+Generated: 2026-12-04T14:23:03.180Z · branch `fix/content-no-false-claims` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 352 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 355 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- 5c60ef4 Merge remote-tracking branch 'origin/main' into pr78 (21 seconds ago)
-- a8cb205 Merge pull request #101 from occylthailand-ai/claude/wizardly-allen-l7se8n (2 minutes ago)
-- 3c0be3f chore: sync PROJECT_STATUS.md [skip ci] (4 minutes ago)
-- 69b8ebc Merge remote-tracking branch 'origin/main' into pr101 (4 minutes ago)
-- 96044a8 Merge pull request #93 from occylthailand-ai/claude/adb-developer-options-iwlihh (6 minutes ago)
-- f6feb45 chore: sync PROJECT_STATUS.md [skip ci] (8 minutes ago)
-- 461129b Merge remote-tracking branch 'origin/main' into pr93 (8 minutes ago)
-- 8e41f8e Merge pull request #103 from occylthailand-ai/claude/tender-wright-9hlwzp (10 minutes ago)
+- 0e4024d fix(content): remove fabricated reviews/free-shipping claims from mock copy; add compliance rules to generate prompt (24 seconds ago)
+- cd8fac7 Merge pull request #78 from occylthailand-ai/claude/ai-coalition-protocol-hp3rga (3 days ago)
+- 173de2e chore: sync PROJECT_STATUS.md [skip ci] (3 days ago)
+- 5c60ef4 Merge remote-tracking branch 'origin/main' into pr78 (3 days ago)
+- a8cb205 Merge pull request #101 from occylthailand-ai/claude/wizardly-allen-l7se8n (3 days ago)
+- 3c0be3f chore: sync PROJECT_STATUS.md [skip ci] (3 days ago)
+- 69b8ebc Merge remote-tracking branch 'origin/main' into pr101 (3 days ago)
+- 96044a8 Merge pull request #93 from occylthailand-ai/claude/adb-developer-options-iwlihh (3 days ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 48,
-  "memory_mb": "20.0",
+  "system_logs": 8,
+  "uptime_sec": 547,
+  "memory_mb": "25.7",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -1024,7 +1024,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `progress-tracker.js` | 322 | 360° Progress Tracker — OpenThai.ai |
 | `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
 | `sdk-gen.js` | 201 | Openthai.ai — SDK Generator (Stainless-style) |
-| `server.js` | 7961 | Vercel serverless detection |
+| `server.js` | 7966 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
