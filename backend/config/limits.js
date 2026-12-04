@@ -96,7 +96,7 @@ export const PLANS = {
 // ── AI token limits ───────────────────────────────────────────────────────────
 export const AI = {
   // General content generation (server.js generateWithClaude)
-  generate: 1024,
+  generate: 2048,  // Thai JSON (hook+5-step script+caption+10 hashtags) often exceeds 1024 tokens → truncated JSON → mock fallback
 
   // Voice command processing (voice-commander.js)
   voice: 512,
