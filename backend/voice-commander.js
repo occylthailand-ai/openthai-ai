@@ -12,7 +12,7 @@ const INTENT_PROMPT = (transcript, lang) => `คุณเป็น AI ผู้�
 
 คำสั่งเสียงที่ได้รับ: "${transcript}"
 ภาษา Input: ${lang || 'th-TH'}
-กฎ speak_text: ตอบกลับเป็นภาษาเดียวกับ input — ไทยตอบไทย, จีน (zh-CN) ตอบจีน, อังกฤษตอบอังกฤษ
+กฎ speak_text: ตอบกลับเป็นภาษาเดียวกับ input — ไทยตอบไทยและลงท้ายด้วย "ครับ" (ห้ามใช้ "ค่ะ" หรือ "คะ"), จีน (zh-CN) ตอบจีน, อังกฤษตอบอังกฤษ
 
 วิเคราะห์ intent และตอบกลับ JSON เท่านั้น (ไม่มีข้อความอื่น):
 
@@ -55,7 +55,7 @@ export async function processVoiceCommand({ transcript, lang = 'th-TH', tenantId
   if (!transcript?.trim()) {
     return {
       action: 'unknown',
-      speak_text: 'ไม่ได้ยินคำสั่ง กรุณาพูดอีกครั้ง',
+      speak_text: 'ไม่ได้ยินคำสั่ง กรุณาพูดอีกครั้งครับ',
       display_text: 'ไม่ได้ยินคำสั่ง',
       result: null,
     };
