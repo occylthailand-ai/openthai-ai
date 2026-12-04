@@ -13,6 +13,7 @@ import { fileURLToPath } from 'url';
 import cron from 'node-cron';
 import https from 'https';
 import { checkLineWebhook } from './middleware/line-signature.js';
+import { createOpenRouterClient } from './openrouter-client.js';
 import { openapiSpec } from './openapi.js';
 import { handleMcp } from './mcp-handler.js';
 import { createMemorySystem } from './vector-memory.js';
@@ -179,33 +180,8 @@ const anthropic = (() => {
     return new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
   }
   if (process.env.OPENROUTER_API_KEY) {
-    // OpenRouter wrapper — ใช้ interface เดิมของ Anthropic SDK
-    return {
-      messages: {
-        create: async ({ model, max_tokens, messages, system }) => {
-          const msgs = system
-            ? [{ role: 'system', content: system }, ...messages]
-            : messages;
-          const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${process.env.OPENROUTER_API_KEY}`,
-              'Content-Type': 'application/json',
-              'HTTP-Referer': 'https://www.openthai-ai.com',
-              'X-Title': 'Openthai.ai',
-            },
-            body: JSON.stringify({
-              model: ({'claude-haiku-4-5-20251001':'anthropic/claude-haiku-4-5','claude-haiku-4-5':'anthropic/claude-haiku-4-5','claude-sonnet-4-5':'anthropic/claude-sonnet-4-5','claude-3-haiku-20240307':'anthropic/claude-3-haiku'})[model] || (model.startsWith('claude') ? `anthropic/${model}` : model),
-              max_tokens,
-              messages: msgs,
-            }),
-          });
-          const data = await res.json();
-          if (data.error) throw new Error(data.error.message || 'OpenRouter error');
-          return { content: [{ text: data.choices[0].message.content }] };
-        },
-      },
-    };
+    // OpenRouter wrapper — ใช้ interface เดิมของ Anthropic SDK (รองรับ stream: true)
+    return createOpenRouterClient({ apiKey: process.env.OPENROUTER_API_KEY });
   }
   return null;
 })();
@@ -256,6 +232,7 @@ async function smartGenerate(form) {
       return result;
     } catch (err) {
       console.warn(`[AI] Claude failed: ${err.message} — trying Gemini`);
+      addLog('warn', 'Generate/Claude', String(err.message).slice(0, 200));
     }
   }
   // 2️⃣ fallback → Gemini (ถ้ามี GEMINI_API_KEY)
@@ -266,6 +243,7 @@ async function smartGenerate(form) {
       return result;
     } catch (err) {
       console.warn(`[AI] Gemini failed: ${err.message} — using mock`);
+      addLog('warn', 'Generate/Gemini', String(err.message).slice(0, 200));
     }
   }
   // 3️⃣ last resort → mock
