@@ -1,12 +1,12 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-04T14:38:14.992Z · branch `fix/assistant-voice-khrap` (1 commit(s) ahead of main)
+Generated: 2026-12-06T05:28:30.981Z · branch `chore/remove-otop-sme-ui-copy` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 373 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 376 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- 4eb22e6 fix(voice): OpenThaiAi assistant speaks with ครับ, not ค่ะ/คะ (26 seconds ago)
-- 4490d4a Merge pull request #112 from occylthailand-ai/fix/content-no-false-claims (8 minutes ago)
-- eea48c8 chore: sync PROJECT_STATUS.md [skip ci] (8 minutes ago)
-- 311ded3 Merge origin/main (take main PROJECT_STATUS.md) (9 minutes ago)
-- da54bf9 Merge pull request #113 from occylthailand-ai/fix/analytics-placeholder-csp (9 minutes ago)
-- 140d966 chore: sync PROJECT_STATUS.md [skip ci] (10 minutes ago)
-- db8776f chore: sync PROJECT_STATUS.md [skip ci] (10 minutes ago)
-- 7469f45 Merge origin/main (take main PROJECT_STATUS.md) (11 minutes ago)
+- 729aaa0 chore(ui): remove OTOP/SME targeting copy from landing and app UI (no brand-name change) (22 seconds ago)
+- ee18c43 Merge pull request #115 from occylthailand-ai/fix/assistant-voice-khrap (2 days ago)
+- efdecee chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
+- 4eb22e6 fix(voice): OpenThaiAi assistant speaks with ครับ, not ค่ะ/คะ (2 days ago)
+- 4490d4a Merge pull request #112 from occylthailand-ai/fix/content-no-false-claims (2 days ago)
+- eea48c8 chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
+- 311ded3 Merge origin/main (take main PROJECT_STATUS.md) (2 days ago)
+- da54bf9 Merge pull request #113 from occylthailand-ai/fix/analytics-placeholder-csp (2 days ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 3,
-  "uptime_sec": 355,
-  "memory_mb": "23.2",
+  "system_logs": 2,
+  "uptime_sec": 423,
+  "memory_mb": "20.7",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
