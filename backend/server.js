@@ -5306,7 +5306,13 @@ function saveSysLogs(data) {
 
 const sysLogs = loadSysLogs();
 
+// มาสก์ LINE userId (U + 32 hex) ก่อนเก็บลง log — เก็บแค่ 4 ตัวท้ายไว้ใช้ไล่เหตุการณ์
+function maskLineIds(v) {
+  return typeof v === 'string' ? v.replace(/\bU[0-9a-f]{28}([0-9a-f]{4})\b/gi, 'U****$1') : v;
+}
 function addLog(level, source, message, detail = null) {
+  message = maskLineIds(message);
+  if (typeof detail === 'string') detail = maskLineIds(detail);
   const entry = { ts: new Date().toISOString(), level, source, message, ...(detail ? { detail } : {}) };
   sysLogs.unshift(entry);
   if (sysLogs.length > MAX_LOGS) sysLogs.splice(MAX_LOGS);
@@ -5436,14 +5442,20 @@ app.get('/api/system/metrics', (req, res) => {
 });
 
 // ── 2. GET /api/system/logs ──────────────────────────────────────────────────
-app.get('/api/system/logs', (req, res) => {
+// ล็อกหลัง ADMIN_KEY — log เคยมี LINE userId ของลูกค้า และเปิดสาธารณะ (ดู PR fix/lock-system-logs)
+app.get('/api/system/logs', adminLimiter, (req, res) => {
+  const key = req.headers['x-admin-key'];
+  if (!checkAdminKey(key)) {
+    return res.status(401).json({ success: false, message: adminDenyMessage() });
+  }
   const limit    = Math.min(parseInt(req.query.limit) || 100, 500);
   const level    = req.query.level;
   const source   = req.query.source;
   let filtered   = sysLogs;
   if (level)  filtered = filtered.filter(l => l.level === level);
   if (source) filtered = filtered.filter(l => l.source === source);
-  res.json({ success: true, total: sysLogs.length, data: filtered.slice(0, limit) });
+  const data = filtered.slice(0, limit).map(l => ({ ...l, message: maskLineIds(l.message), ...(typeof l.detail === 'string' ? { detail: maskLineIds(l.detail) } : {}) }));
+  res.json({ success: true, total: sysLogs.length, data });
 });
 
 // ── 3. GET /api/system/skills-gap — เปรียบเทียบกระแส AI + ช่องว่าง + วิธีบริหาร + ระบบอัตโนมัติ ──

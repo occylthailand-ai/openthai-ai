@@ -750,12 +750,18 @@ function TabLogs({ toast }) {
   const [total, setTotal]     = useState(0);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter]   = useState('all'); // all | error | warn | info
+  const [locked, setLocked]   = useState(false);
   const intervalRef = useRef(null);
 
   const load = useCallback(async () => {
     try {
       const url = apiUrl(`/api/system/logs?limit=200${filter!=='all'?`&level=${filter}`:''}`);
-      const d = await fetch(url).then(r=>r.json());
+      // /api/system/logs ต้องใช้ admin key (เก็บใน sessionStorage ตอนล็อกอินหน้า Admin)
+      const adminKey = sessionStorage.getItem('admin_key') || '';
+      const r = await fetch(url, { headers: adminKey ? { 'x-admin-key': adminKey } : {} });
+      if (r.status === 401) { setLogs([]); setTotal(0); setLocked(true); setLoading(false); return; }
+      setLocked(false);
+      const d = await r.json();
       setLogs(d.data||[]); setTotal(d.total||0);
     } catch (_) {}
     setLoading(false);
@@ -787,6 +793,8 @@ function TabLogs({ toast }) {
 
       {loading ? (
         <div style={{textAlign:'center',padding:'40px 0',color:'#64748b'}}>⏳</div>
+      ) : locked ? (
+        <div style={{...glass,textAlign:'center',padding:'40px',color:'#64748b'}}>🔒 Event Log ดูได้เฉพาะแอดมิน — ล็อกอินที่หน้า Admin ก่อนครับ</div>
       ) : logs.length === 0 ? (
         <div style={{...glass,textAlign:'center',padding:'40px',color:'#64748b'}}>ยังไม่มี log</div>
       ) : (
