@@ -1,13 +1,13 @@
 # OpenThaiAi — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-06T05:21:28.889Z · branch `fix/lock-system-logs` (1 commit(s) ahead of main)
+Generated: 2026-12-06T09:12:53.560Z · branch `feat/rebrand-thamthaen` (2 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 376 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
-- README.md tagline (may be stale — see "Known stale documentation" below): "(none found)"
+- Git history: 378 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
 - If something you're reading (from any AI assistant, including this one) describes Neo4j, Stripe, USD/cross-border escrow, PCI DSS scope, or vessel/shipment tracking as part of this project — it is wrong. See DECISIONS_LOG.md below: those exact proposals were made and explicitly rejected on 2026-07-01.
@@ -793,22 +793,22 @@ endpoints, missing route components, duplicate IDs) and fails CI
   `PROJECT_STATUS.md` over it for anything about the current architecture.
 
 
-## Consistency checks (✅ all passing)
+## Consistency checks (❌ 1 failing)
 - ✅ **Skill endpoints resolve to real routes** — all 38 skill endpoints found in backend source
-- ✅ **Route components exist on disk** — all 98 route components resolved
+- ❌ **Route components exist on disk** — /join → Navigate (no import found); /producers → Navigate (no import found); /find-producers → Navigate (no import found); /find → Navigate (no import found)
 - ✅ **No duplicate skill IDs** — all skill IDs unique
 - ✅ **No duplicate route paths** — all route paths unique
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- 3e5fca7 fix(security): lock /api/system/logs behind ADMIN_KEY and mask LINE userIds in logs (22 seconds ago)
+- 3d63f9d feat(brand): rename user-facing brand to ทำแทน / Thamthaen and finish de-OTOP (54 seconds ago)
+- 3ac4595 chore(ui): remove OTOP/SME targeting copy from landing and app UI (no brand-name change) (4 hours ago)
+- acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (4 hours ago)
 - ee18c43 Merge pull request #115 from occylthailand-ai/fix/assistant-voice-khrap (2 days ago)
 - efdecee chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
 - 4eb22e6 fix(voice): OpenThaiAi assistant speaks with ครับ, not ค่ะ/คะ (2 days ago)
 - 4490d4a Merge pull request #112 from occylthailand-ai/fix/content-no-false-claims (2 days ago)
 - eea48c8 chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
-- 311ded3 Merge origin/main (take main PROJECT_STATUS.md) (2 days ago)
-- da54bf9 Merge pull request #113 from occylthailand-ai/fix/analytics-placeholder-csp (2 days ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -832,8 +832,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 2,
-  "uptime_sec": 0,
-  "memory_mb": "20.3",
+  "uptime_sec": 1,
+  "memory_mb": "20.8",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -925,12 +925,12 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /integrations | IntegrationHubPage | auth |
 | / | LandingPage | public |
 | /pricing | PricingPage | public |
-| /join | ProducerJoinPage | public |
-| /producers | ProducerJoinPage | public |
+| /join | Navigate | public |
+| /producers | Navigate | public |
 | /catalog | CatalogPage | public |
 | /shop | CatalogPage | public |
-| /find-producers | ProducerDirectoryPage | public |
-| /find | ProducerDirectoryPage | public |
+| /find-producers | Navigate | public |
+| /find | Navigate | public |
 | /track | TrackOrderPage | public |
 | /store | StorePage | public |
 | /admin | AdminPage | public |
@@ -1005,14 +1005,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `auth.js` | 190 | JWT |
 | `consent.js` | 197 | เวอร์ชัน Privacy Notice — เพิ่มทุกครั้งที่แก้ไขนโยบาย |
 | `content-blueprint.js` | 282 | Content Blueprint — พิมพ์เขียวโครงสร้างเนื้อหา 8 หมวด (Maslow + มิติดิจิทัล + 7 กลุ่มอุตสาหกรรม) |
-| `corporate-system.js` | 196 | Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance |
+| `corporate-system.js` | 194 | Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance |
 | `credits.js` | 203 | Credit ledger — เครดิตจริงจากรางวัล (spin / streak) ใช้ generate เกินโควต้าฟรีได้ |
 | `disputes.js` | 280 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
 | `integrations.js` | 249 | ══════════════════════════════════════════════════════════════════════════════ |
 | `inventory.js` | 163 | Inventory — คลังสินค้า first-party ครบทุกมิติ (สินค้า + บัญชีเคลื่อนไหวสต๊อก) |
 | `learning-store.js` | 129 | Learning Layer store (S9) — feedback ratings + content pattern memory |
 | `logger.js` | 96 | @ts-check |
-| `matching.js` | 337 | Matching Engine — จับคู่ B2B / B2C / B2G / B2B2C / C2B / G2G / G2B |
+| `matching.js` | 342 | Matching Engine — จับคู่ B2B / B2C / B2G / B2B2C / C2B / G2G / G2B |
 | `mcp-handler.js` | 249 | Implements Model Context Protocol (MCP) so Claude and other AI agents |
 | `omise-payment.js` | 170 | PromptPay QR · Credit Card · Subscription Billing |
 | `openapi.js` | 702 | Auto-served at GET /api/openapi.json | Interactive docs at GET /api-docs |
@@ -1022,10 +1022,10 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `pr-communications.js` | 166 | Press Room · Media Center · Crisis Comms · KOL · Newsletter · Global Campaigns |
 | `preflight.js` | 231 | ═══════════════════════════════════════════════════════════════════════════════ |
 | `producers.js` | 161 | Producer / Supplier onboarding — รับสมัครผู้ผลิตมาสังกัดแพลตฟอร์ม |
-| `progress-tracker.js` | 322 | 360° Progress Tracker — OpenThai.ai |
+| `progress-tracker.js` | 322 | 360° Progress Tracker — Thamthaen |
 | `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
-| `sdk-gen.js` | 201 | Openthai.ai — SDK Generator (Stainless-style) |
-| `server.js` | 7958 | Vercel serverless detection |
+| `sdk-gen.js` | 201 | Thamthaen — SDK Generator (Stainless-style) |
+| `server.js` | 7959 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
