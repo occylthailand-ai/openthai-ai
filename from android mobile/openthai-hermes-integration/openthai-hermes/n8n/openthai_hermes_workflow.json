@@ -1,5 +1,5 @@
 {
-  "name": "Openthai.ai — Hermes Script Generator",
+  "name": "Thamthaen — Hermes Script Generator",
   "nodes": [
     {
       "parameters": {
@@ -186,7 +186,7 @@
       "credentials": {
         "telegramApi": {
           "id": "telegram-bot-creds",
-          "name": "OpenThai Telegram Bot"
+          "name": "Thamthaen Telegram Bot"
         }
       }
     }

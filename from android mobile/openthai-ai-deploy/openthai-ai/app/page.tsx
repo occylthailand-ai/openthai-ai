@@ -44,7 +44,7 @@ export default function Home() {
     <div style={{ fontFamily: 'system-ui, sans-serif', background: '#090704', minHeight: '100vh', color: '#E8D5A0', padding: '0 0 60px' }}>
       {/* Header */}
       <div style={{ background: 'linear-gradient(135deg,#0D0A03,#1A1205)', borderBottom: '1px solid rgba(200,160,80,0.2)', padding: '16px 32px', display: 'flex', alignItems: 'center', gap: 16 }}>
-        <span style={{ fontSize: 22, fontWeight: 900, color: '#D4A853' }}>✦ Openthai.ai</span>
+        <span style={{ fontSize: 22, fontWeight: 900, color: '#D4A853' }}>✦ Thamthaen</span>
         <span style={{ fontSize: 10, padding: '2px 10px', background: 'rgba(212,168,83,0.15)', border: '1px solid rgba(212,168,83,0.3)', borderRadius: 20, color: '#C8A050' }}>PLATFORM v2.0</span>
       </div>
 

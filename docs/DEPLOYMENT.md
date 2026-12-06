@@ -1,4 +1,4 @@
-# 🚀 Deployment Runbook — OpenThaiAi (go-live ครบจบไฟล์เดียว)
+# 🚀 Deployment Runbook — ทำแทน (go-live ครบจบไฟล์เดียว)
 
 สแตกจริงของโปรเจกต์: **React + Vite (frontend)** · **Express ES Modules (backend, Vercel Serverless)** · **Supabase REST + ไฟล์ (storage)** · **Omise (PromptPay)**
 

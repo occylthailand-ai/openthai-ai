@@ -1,4 +1,4 @@
-﻿# 🇹🇭 Openthai.ai — Complete Setup Guide
+﻿# 🇹🇭 Thamthaen — Complete Setup Guide
 
 > AI-powered TikTok content generator สำหรับสินค้าไทยและสินค้าทั่วโลก
 
@@ -43,7 +43,7 @@ openthai-ai/
 # 1. Push to GitHub
 git init
 git add .
-git commit -m "Initial commit: Openthai.ai"
+git commit -m "Initial commit: Thamthaen"
 git remote add origin https://github.com/YOUR_USERNAME/openthai-ai.git
 git push -u origin main
 
@@ -239,7 +239,7 @@ GOOGLE_SHEETS_ID=xxxxx
 
 ## 📜 License
 
-© 2026 Openthai.ai — Made with ❤️ in Thailand
+© 2026 Thamthaen — Made with ❤️ in Thailand
 
 ---
 

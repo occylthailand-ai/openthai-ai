@@ -153,7 +153,7 @@ async function calculateCommissions(transactionId: string): Promise<void> {
 
 ## Legal Compliance Checklist (พ.ร.บ. ขายตรง พ.ศ. 2545)
 
-| ข้อ | กำหนด | สถานะ OpenThaiAi |
+| ข้อ | กำหนด | สถานะ ทำแทน |
 |---|---|---|
 | 1 | จ่ายค่าตอบแทนจากยอดขายจริงเท่านั้น | ✅ enforce โดย schema |
 | 2 | ห้ามเก็บค่าสมัคร | ✅ ไม่มี registration fee |

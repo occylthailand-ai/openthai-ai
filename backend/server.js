@@ -526,7 +526,7 @@ app.post('/api/shop/checkout', shopLimiter, async (req, res) => {
     const amount = (p.price || 0) * qty;
 
     // สร้างออเดอร์ (ติดตามได้ในระบบเดียวกับ marketplace)
-    const ord = await orders.place({ producer_email: STORE_EMAIL, product_name: p.name, price: p.price, qty, customer_name, contact, address, note: `ร้าน Openthai · SKU ${p.sku}` });
+    const ord = await orders.place({ producer_email: STORE_EMAIL, product_name: p.name, price: p.price, qty, customer_name, contact, address, note: `ร้าน ทำแทน · SKU ${p.sku}` });
     const orderId = ord.id;
 
     const finalizePaid = async (charge) => {
@@ -542,13 +542,13 @@ app.post('/api/shop/checkout', shopLimiter, async (req, res) => {
     }
     if (method === 'card') {
       if (!token) return res.status(400).json({ success: false, error: 'ต้องการ card token' });
-      const charge = await createCardCharge({ amount_thb: amount, token, description: `Openthai Store — ${p.name} ×${qty}`, metadata: { order_id: orderId, product_id, qty } });
+      const charge = await createCardCharge({ amount_thb: amount, token, description: `Thamthaen Store — ${p.name} ×${qty}`, metadata: { order_id: orderId, product_id, qty } });
       if (charge.status === 'failed') return res.status(402).json({ success: false, error: charge.failure_message || 'บัตรถูกปฏิเสธ', order_id: orderId });
       if (charge.paid) return finalizePaid({ charge_id: charge.charge_id });
       return res.json({ success: true, paid: false, order_id: orderId, amount, ...charge });
     }
     if (method === 'promptpay') {
-      const charge = await createPromptPayCharge({ amount_thb: amount, description: `Openthai Store — ${p.name} ×${qty}`, metadata: { order_id: orderId, product_id, qty } });
+      const charge = await createPromptPayCharge({ amount_thb: amount, description: `Thamthaen Store — ${p.name} ×${qty}`, metadata: { order_id: orderId, product_id, qty } });
       return res.json({ success: true, paid: false, order_id: orderId, amount, ...charge, note: 'สแกนจ่ายแล้วสต๊อกจะตัดเมื่อยืนยันการชำระ' });
     }
     return res.status(400).json({ success: false, error: 'method ต้องเป็น card หรือ promptpay' });
@@ -2623,14 +2623,14 @@ app.post('/api/pr/global-content', generateLimiter, async (req, res) => {
       },
       sme: {
         headline: `💼 泰国中小企业 — 无需昂贵代理公司，AI为您打理一切`,
-        body: `"${p}"证明了泰国中小企业可以借助AI营销在全球竞争。OpenThai AI是您完整的营销部门——三语内容覆盖所有主要平台、实时竞品分析和月度PR计划。${u}。大幅降低营销成本，立即开始增长。`,
+        body: `"${p}"证明了泰国中小企业可以借助AI营销在全球竞争。Thamthaen是您完整的营销部门——三语内容覆盖所有主要平台、实时竞品分析和月度PR计划。${u}。大幅降低营销成本，立即开始增长。`,
         cta: '开始14天免费试用 — 无需信用卡',
         hashtags: ['#泰国中小企业', '#AI营销', '#小微企业', '#泰国创业', '#用AI增长'],
         key_message: `泰国中小企业现在也能拥有自己的AI营销——实惠、强大、专为泰国打造`,
       },
       agri: {
         headline: `🌾 泰国农业品牌 — 用AI直达全球消费者`,
-        body: `"${p}"是世界级的泰国农产品，理应走向全球。${u}。OpenThai AI用泰语、英语和中文创作引人入胜的农场直供故事，专为需要有机、GAP和地理标志认证的欧盟、美国和日本市场量身定制。包含展示真实农场的视频脚本和出口认证文件支持。`,
+        body: `"${p}"是世界级的泰国农产品，理应走向全球。${u}。Thamthaen用泰语、英语和中文创作引人入胜的农场直供故事，专为需要有机、GAP和地理标志认证的欧盟、美国和日本市场量身定制。包含展示真实农场的视频脚本和出口认证文件支持。`,
         cta: '立即开始出口泰国农产品 → openthai-ai.com',
         hashtags: ['#泰国农业', '#农场直供', '#有机泰国', '#GAP认证', '#泰国出口', '#农业科技'],
         key_message: `泰国农产品值得全球认可——AI驱动的故事讲述让梦想成真`,
@@ -5499,17 +5499,6 @@ app.get('/api/system/skills-gap', (req, res) => {
       { id:'S34', name:'FAQ & Auto-Reply', pct:90, color:'#0ea5e9', category:'support',    status:'✅' },
       { id:'S35', name:'Broadcast/Re-engage',pct:90,color:'#ec4899', category:'retention',  status:'✅' },
     ],
-    benchmark: [
-      { name:'Thai Language NLP',   ours:97, industry:68, leader:'Thamthaen 🏆' },
-      { name:'Thai Local Context',  ours:98, industry:40, leader:'Thamthaen 🏆' },
-      { name:'Content Generation',  ours:95, industry:88, leader:'Thamthaen 🏆' },
-      { name:'Auto-scheduling',     ours:82, industry:80, leader:'Thamthaen 🏆' },
-      { name:'Real-time Learning',  ours:78, industry:88, leader:'Industry ⚡'   },
-      { name:'Video Auto-gen',      ours:10, industry:85, leader:'Industry ⚡'   },
-      { name:'Multi-modal Vision',  ours:85, industry:95, leader:'Industry ⚡'   },
-      { name:'Voice/TTS Thai',      ours:60, industry:90, leader:'Industry ⚡'   },
-      { name:'Competitor Analytics',ours:72, industry:85, leader:'Industry ⚡'   },
-    ],
     industry_ai_pulse: [
       { trend:'Agentic workflows & tool-use', leaders_do:'AI เรียก API / รันงานซ้ำได้เองแบบ chain', our_product:'Agent + Cron + Watchdog + LINE push', gap:'ยังไม่มี autonomous browser / shop post', manage:'ขยาย tool-calling ทีละบริการ · คุมด้วย rate limit + log' },
       { trend:'RAG & fresh web context', leaders_do:'ดึงความรู้แบบ real-time จากเอกสาร/เว็บ', our_product:'News RAG (RSS+AI) · Competitor analyze', gap:'ยังไม่มี vector DB / crawl ส่วนตัวของร้าน', manage:'เฟส 2: อัปโหลด PDF/Sheet เป็น knowledge base ต่อร้าน' },
@@ -5542,9 +5531,6 @@ app.get('/api/system/skills-gap', (req, res) => {
       { name:'Shopee/Lazada Auto-post', priority:'🟡 กลาง',   effort:'2-3 เดือน', impact:'+25% sales',        progress:15, management:'เริ่มจาก export แคปชั่น CSV ก่อน API เต็ม', automation_now:'สร้างแคปชั่น/แฮชแท็กจากหน้า Generator' },
       { name:'Sentiment Analysis',      priority:'🟢 ต่ำ',    effort:'1 เดือน',   impact:'+20% support',      progress:30, management:'รุ่น classifier ไทยบน inbox/LINE', automation_now:'Log + Diagnose จับ error pattern' },
     ],
-    overall_score:    82,
-    industry_average: 76,
-    thai_advantage:   '+29% เหนือค่าเฉลี่ย (ภาษาไทย + บริบทไทย)',
     charter:          getSystemCharter(),
     ts: new Date().toISOString(),
   });

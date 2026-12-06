@@ -23,7 +23,7 @@
 | PF-3 | ยินยอมลงนาม NDA ก่อนรับ Source Code | ☐ | ☐ |
 | PF-4 | ยืนยันทดสอบบน Staging Environment เท่านั้น (ไม่แตะ Production) | ☐ | ☐ |
 | PF-5 | ส่ง Technical Report พร้อม PoC ได้ภายใน 10 วันทำการ | ☐ | ☐ |
-| PF-6 | ไม่มีความขัดแย้งทางผลประโยชน์กับ OpenThai AI | ☐ | ☐ |
+| PF-6 | ไม่มีความขัดแย้งทางผลประโยชน์กับ ทำแทน | ☐ | ☐ |
 
 **ผ่านคุณสมบัติขั้นต่ำ:** ☐ ใช่ (ดำเนินการต่อ)  ☐ ไม่ใช่ (ตัดออก)
 
@@ -36,7 +36,7 @@
 | # | เกณฑ์ | เต็ม | ได้รับ | หลักฐาน/หมายเหตุ |
 |---|-------|------|--------|----------------|
 | A1 | ประสบการณ์ทำ Pentest ระบบ AI Platform หรือ FinTech/e-Gov ≥ 3 ปี | 10 | — | |
-| A2 | Portfolio case study ที่คล้ายกับ OpenThai AI (XAdES/PKI/API Security) | 8 | — | |
+| A2 | Portfolio case study ที่คล้ายกับ ทำแทน (XAdES/PKI/API Security) | 8 | — | |
 | A3 | ทีมงานมีผู้เชี่ยวชาญด้าน OWASP API Security Top 10 อย่างน้อย 1 คน | 6 | — | |
 | A4 | มีประสบการณ์ตรวจสอบ Peppol/AS4/EDI หรือ cryptographic protocols | 6 | — | |
 

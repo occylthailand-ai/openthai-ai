@@ -1,5 +1,5 @@
 # 👥 Team Assignment & Task Breakdown
-## OpenThai.ai AI Engine - Phase 1 | เครื่องมือ AI OpenThai.ai - ระยะที่ 1
+## ทำแทน AI Engine - Phase 1 | เครื่องมือ AI ทำแทน - ระยะที่ 1
 
 **Project Start Date:** May 21, 2026  
 **Phase 1 Duration:** 8 weeks (May 21 - July 15, 2026)  
@@ -64,7 +64,7 @@
 #### Backend Dev #1 (RAG Lead)
 - [ ] Setup Qdrant vector database (local + Docker)
       ติดตั้ง Qdrant (ในเครื่อง + Docker)
-- [ ] Design vector schema for OpenThai.ai data
+- [ ] Design vector schema for Thamthaen data
       ออกแบบ schema เวกเตอร์
 - [ ] Implement basic RAG engine skeleton
       สร้างโครงสร้างพื้นฐาน RAG engine
@@ -115,8 +115,8 @@
       ทำระบบดึงบริบท (ค้นหาเวกเตอร์)
 - [ ] Build data ingestion pipeline
       สร้างไปป์ไลน์นำเข้าข้อมูล
-- [ ] Load OpenThai.ai sample data
-      โหลดข้อมูลตัวอย่าง OpenThai.ai
+- [ ] Load Thamthaen sample data
+      โหลดข้อมูลตัวอย่าง ทำแทน
 - [ ] Optimize vector search performance
       เพิ่มประสิทธิภาพการค้นหาเวกเตอร์
 
@@ -361,7 +361,7 @@
 - [ ] **RAG Engine operational** with 10,000+ knowledge entries
       RAG Engine ทำงานได้พร้อมความรู้ 10,000+ รายการ
       
-- [ ] **5+ MCP tools working** for OpenThai.ai platform
+- [ ] **5+ MCP tools working** for Thamthaen platform
       เครื่องมือ MCP 5+ อัน ทำงานได้
       
 - [ ] **End-to-end demo** ready for CEO presentation
@@ -389,8 +389,8 @@ brings us closer to that goal.
 ทุกบรรทัดโค้ด ทุกการเพิ่มประสิทธิภาพ ทุกการทดสอบ  
 พาเราเข้าใกล้เป้าหมายมากขึ้น
 
-**Let's make OpenThai.ai unstoppable! 🔥**  
-**มาทำให้ OpenThai.ai หยุดไม่ได้! 🔥**
+**Let's make Thamthaen unstoppable! 🔥**  
+**มาทำให้ ทำแทน หยุดไม่ได้! 🔥**
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

@@ -1,4 +1,4 @@
-# OpenThai AI — Brand Assets
+# Thamthaen — Brand Assets
 
 **อัปเดต:** 23 ส.ค. 2569
 
@@ -6,7 +6,7 @@
 
 | ไฟล์ | คำอธิบาย | ที่มา |
 |---|---|---|
-| `logo-openthai-ai-v1.jpg` | โลโก้ OpenThai AI v1 — นกฟีนิกซ์ + วงจร AI, สีน้ำเงิน-ม่วง-ส้ม | ถ่ายภาพ AI-generated design, 9 มิ.ย. 2569 |
+| `logo-openthai-ai-v1.jpg` | โลโก้ ทำแทน v1 — นกฟีนิกซ์ + วงจร AI, สีน้ำเงิน-ม่วง-ส้ม | ถ่ายภาพ AI-generated design, 9 มิ.ย. 2569 |
 | `logo-openthai-ai-v1b.jpg` | โลโก้ชุดเดียวกัน เวอร์ชัน b (มุมต่างกันเล็กน้อย) | ถ่ายภาพ AI-generated design, 9 มิ.ย. 2569 |
 
 ## การใช้งาน

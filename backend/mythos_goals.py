@@ -1,5 +1,5 @@
 """
-OpenThai AI — Mythos Goal Tracker 24/7
+Thamthaen — Mythos Goal Tracker 24/7
 ระบบติดตามเป้าหมาย OKR อัตโนมัติสำหรับ Mythos และบรรษัทข้ามชาติ
 
 โครงสร้าง:
@@ -47,7 +47,7 @@ def pace_expected(start: datetime, end: datetime, now: Optional[datetime] = None
 
 # ── AI Analysis ────────────────────────────────────────────────────────────────
 
-GOAL_ANALYST_PROMPT = """คุณคือ Strategy Analyst AI สำหรับ Mythos ประธาน OpenThai AI Group
+GOAL_ANALYST_PROMPT = """คุณคือ Strategy Analyst AI สำหรับ Mythos ประธาน ทำแทน Group
 วิเคราะห์ความคืบหน้าของเป้าหมายและให้คำแนะนำเชิงกลยุทธ์
 
 ตอบเป็น JSON เสมอ (ไม่มี markdown):

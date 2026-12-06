@@ -1,5 +1,5 @@
 """
-OpenThai AI — Centralized Limit Control System
+Thamthaen — Centralized Limit Control System
 สิทธิ์เต็ม 100% — ควบคุมลิมิตทุกประเภทจากที่เดียว
 
 ลำดับความสำคัญ (สูง → ต่ำ):

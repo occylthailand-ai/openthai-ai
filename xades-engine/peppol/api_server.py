@@ -21,7 +21,7 @@ from guardrails.peppol_rules import validate_before_send
 from adapters.ubl_bis3 import UBLInvoice, Party, InvoiceLine
 
 app = FastAPI(
-    title="Peppol Gateway — OpenThai AI",
+    title="Peppol Gateway — Thamthaen",
     description="หมวด 6: ไดรเวอร์เชื่อมต่อ Peppol Network และ RD Gateway",
     version="1.0.0",
 )

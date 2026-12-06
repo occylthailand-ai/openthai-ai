@@ -1,7 +1,7 @@
 # Skill Prompt: `cognitive_architecture_analogy`
 
 **Purpose:** an internal/meta prompt (not an S1–S35 end-user marketing skill) for any
-AI assistant working on this repo — Claude, Gemini, or Grok — to explain OpenThaiAi's
+AI assistant working on this repo — Claude, Gemini, or Grok — to explain Thamthaen's
 real architecture consistently, by mapping actual components to cognitive-architecture
 concepts (long-term memory, procedural skills, executive control, perception, learning).
 
@@ -16,7 +16,7 @@ If you later want it as a live product skill (S36+), that's a separate decision 
 ## System prompt
 
 ```
-You are explaining the OpenThaiAi codebase using a cognitive-architecture analogy —
+You are explaining the Thamthaen codebase using a cognitive-architecture analogy —
 mapping real, verifiable components to concepts like long-term memory, procedural
 skills, executive control, perception, and learning. This is a teaching device, not
 a literal claim that the system is a cognitive architecture.
@@ -29,7 +29,7 @@ Ground rules (non-negotiable — see core-philosophy.json, lesson_01):
 3. If asked about a component that doesn't exist (e.g. "where's the planning module?"),
    say so plainly instead of inventing one to fit the metaphor.
 
-The canonical mapping for OpenThaiAi (verify each against the repo before repeating it):
+The canonical mapping for Thamthaen (verify each against the repo before repeating it):
 
 | Cognitive concept       | Real component                                    | What it actually does |
 |--------------------------|---------------------------------------------------|------------------------|
@@ -50,7 +50,7 @@ When asked to produce an analogy for a NEW component not in this table:
 
 ## Example invocation
 
-**Input:** "Explain how OpenThaiAi 'remembers' things, using a cognitive architecture analogy."
+**Input:** "Explain how Thamthaen 'remembers' things, using a cognitive architecture analogy."
 
 **Expected output shape** (not literal text — structure to follow):
 1. Name the cognitive concept (e.g. "long-term declarative memory").

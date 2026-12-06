@@ -3,7 +3,7 @@ name: repo
 type: repo
 ---
 
-# OpenThaiAi — Repo Overview
+# Thamthaen — Repo Overview
 
 AI-powered B2B/B2C/B2G commerce platform for Thai market. Live at openthai.ai.
 

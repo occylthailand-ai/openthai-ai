@@ -1,11 +1,11 @@
 """
-OpenThai.ai RAG Engine | เครื่องมือ RAG สำหรับ OpenThai.ai
+ทำแทน RAG Engine | เครื่องมือ RAG สำหรับ ทำแทน
 =============================================================
 
 Retrieval-Augmented Generation service for domain-specific AI responses
 บริการดึงข้อมูลมาเสริมการสร้างคำตอบสำหรับ AI เฉพาะทาง
 
-Author: OpenThai.ai Team
+Author: Thamthaen Team
 Date: May 21, 2026
 """
 
@@ -41,8 +41,8 @@ class QueryContext:
 
 class OpenThaiRAGEngine:
     """
-    RAG Engine for OpenThai.ai
-    เครื่องมือ RAG สำหรับ OpenThai.ai
+    RAG Engine for Thamthaen
+    เครื่องมือ RAG สำหรับ ทำแทน
     
     Features:
     - Vector similarity search | ค้นหาความคล้ายคลึงแบบเวกเตอร์
@@ -223,18 +223,18 @@ class OpenThaiRAGEngine:
         
         # Default system prompt
         if not system_prompt:
-            system_prompt = """You are an AI assistant for OpenThai.ai, a multilingual commerce platform.
+            system_prompt = """You are an AI assistant for Thamthaen, a multilingual commerce platform.
 You help users with Thai/Chinese/English commerce, products, affiliate programs, and payments (USDT/OTAI/THB).
 
-Always answer based on the provided context from OpenThai.ai knowledge base.
+Always answer based on the provided context from Thamthaen knowledge base.
 Be helpful, accurate, and professional.
 
-คุณเป็นผู้ช่วย AI สำหรับ OpenThai.ai แพลตฟอร์มการค้าหลายภาษา
+คุณเป็นผู้ช่วย AI สำหรับ ทำแทน แพลตฟอร์มการค้าหลายภาษา
 คุณช่วยผู้ใช้เกี่ยวกับการค้าไทย/จีน/อังกฤษ สินค้า โปรแกรม affiliate และการชำระเงิน
 """
         
         # Build user message
-        user_message = f"""Context from OpenThai.ai Knowledge Base:
+        user_message = f"""Context from Thamthaen Knowledge Base:
 {context_text}
 
 User Question: {query}
@@ -379,7 +379,7 @@ async def main():
     """Demo RAG engine | สาธิต RAG engine"""
     
     print("\n" + "="*60)
-    print("🚀 OpenThai.ai RAG Engine Demo")
+    print("🚀 Thamthaen RAG Engine Demo")
     print("="*60 + "\n")
     
     # Initialize engine
@@ -445,7 +445,7 @@ async def main():
     new_entries = [
         KnowledgeEntry(
             id="prod_new_001",
-            content="OpenThai.ai now supports OTAI token payments with 0% fees for Q2 2026",
+            content="Thamthaen now supports OTAI token payments with 0% fees for Q2 2026",
             metadata={
                 "type": "announcement",
                 "category": "payment",

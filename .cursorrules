@@ -1,8 +1,8 @@
-# OpenThai.ai — Cursor AI Rules v2.0
+# Thamthaen — Cursor AI Rules v2.0
 # ปรัชญา: AI-Augmented Network-Hybrid + Non-MLM · ไร้พรมแดน ทั่วโลก
 
 ## โปรเจกต์
-- Platform: OpenThai.ai — AI Commerce สำหรับตลาดไทย จีน อาเซียน
+- Platform: ทำแทน — AI Commerce สำหรับตลาดไทย จีน อาเซียน
 - Stack: FastAPI (Python) + React/Vite (Frontend) + Claude API (Anthropic)
 - Deploy: Vercel (Frontend) + Railway (Backend)
 - ภาษา: ไตรภาษา — ไทย, จีน (Traditional/Simplified), อังกฤษ

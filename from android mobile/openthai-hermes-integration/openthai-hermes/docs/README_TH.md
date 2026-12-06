@@ -1,6 +1,6 @@
-﻿# 🤖 Hermes Agent × Openthai.ai — Integration Guide
+﻿# 🤖 Hermes Agent × Thamthaen — Integration Guide
 
-เชื่อม Hermes Agent เข้ากับ Openthai.ai เพื่อเพิ่ม:
+เชื่อม Hermes Agent เข้ากับ ทำแทน เพื่อเพิ่ม:
 - 🧠 **Memory** — จดจำ preference ของแต่ละ user ข้ามการสนทนา
 - 📱 **Multi-platform** — LINE, Telegram, WhatsApp ใช้ AI เดียวกัน
 - 🔄 **Auto-content** — Cron job สร้าง content อัตโนมัติ
@@ -77,10 +77,10 @@ hermes gateway start --openai-server
 uvicorn bridge.hermes_bridge:app --host 0.0.0.0 --port 8001
 ```
 
-### Step 6: อัปเดต Openthai.ai Backend
+### Step 6: อัปเดต ทำแทน Backend
 
 ```bash
-# Copy hermes_client.py ไปที่ backend ของ Openthai.ai
+# Copy hermes_client.py ไปที่ backend ของ ทำแทน
 cp bridge/hermes_client.py C:/Projects/openthai-ai/backend/
 
 # เพิ่มใน backend/.env
@@ -174,7 +174,7 @@ openthai-hermes/
 │   └── openthai_tiktok.py       ← Hermes custom skill
 ├── bridge/
 │   ├── hermes_bridge.py         ← FastAPI Bridge (Hermes ↔ OpenThai)
-│   └── hermes_client.py         ← Client สำหรับ OpenThai Backend
+│   └── hermes_client.py         ← Client สำหรับ ทำแทน Backend
 ├── config/
 │   └── hermes_openthai_config.yaml  ← Hermes config patch
 ├── n8n/
@@ -195,5 +195,5 @@ openthai-hermes/
 
 ---
 
-สร้างโดย Openthai.ai Team 🇹🇭  
+สร้างโดย ทำแทน Team 🇹🇭  
 Powered by Hermes Agent (Nous Research) × Claude (Anthropic)

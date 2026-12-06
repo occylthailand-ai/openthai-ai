@@ -1,5 +1,5 @@
 # ════════════════════════════════════════════════════════
-#  OpenThai AI × Claude — Deploy Script (Windows PowerShell)
+#  Thamthaen × Claude — Deploy Script (Windows PowerShell)
 #  ใช้งาน: Right-click → Run with PowerShell
 #          หรือ: pwsh scripts/deploy.ps1
 # ════════════════════════════════════════════════════════
@@ -12,7 +12,7 @@ function Write-Info  { param($msg) Write-Host "ℹ️  $msg" -ForegroundColor Cy
 function Write-Warn  { param($msg) Write-Host "⚠️  $msg" -ForegroundColor Yellow }
 
 Write-Gold "════════════════════════════════════════"
-Write-Gold "  ✦ OpenThai AI × Claude — Deploy v6"
+Write-Gold "  ✦ Thamthaen × Claude — Deploy v6"
 Write-Gold "════════════════════════════════════════"
 
 # ── 0. Preflight ────────────────────────────────────────
@@ -47,7 +47,7 @@ if ($remotes -notcontains "origin") {
 }
 
 git add .
-git commit -m "feat: OpenThai AI x Claude Unified v6 - Auth + SEO + Notifications" --allow-empty
+git commit -m "feat: Thamthaen x Claude Unified v6 - Auth + SEO + Notifications" --allow-empty
 Write-Info "กำลัง push ไป GitHub..."
 git push -u origin main --force
 Write-Ok "Push to GitHub สำเร็จ!"

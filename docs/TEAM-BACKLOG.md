@@ -1,4 +1,4 @@
-# OpenThai.ai — แฟ้มมอบหมายงานทีม (Team Backlog)
+# ทำแทน — แฟ้มมอบหมายงานทีม (Team Backlog)
 
 **เริ่มใช้:** 23 ก.ค. 2569 | **ผู้บัญชาการ:** Mythos
 **คำสั่งถาวร:** `CLAUDE.md` | **นิยามทีม:** `.claude/agents/`
@@ -76,10 +76,10 @@ professional security-guard
 
 | # | งาน | มอบให้ | ผลลัพธ์ | สถานะ |
 |---|---|---|---|---|
-| 3.1 | Technology Radar ฉบับแรก — จัดกลุ่ม Adopt/Trial/Assess/Hold สำหรับ AI/ML, Platform, Data/Privacy, RegTech ที่เกี่ยวกับ OpenThai.ai | `tech-scout` | `docs/tech-radar-q3-2569.md` | ✅ เสร็จ 21 ส.ค. 2569 |
+| 3.1 | Technology Radar ฉบับแรก — จัดกลุ่ม Adopt/Trial/Assess/Hold สำหรับ AI/ML, Platform, Data/Privacy, RegTech ที่เกี่ยวกับ ทำแทน | `tech-scout` | `docs/tech-radar-q3-2569.md` | ✅ เสร็จ 21 ส.ค. 2569 |
 | 3.2 | Innovation Brief ชุดแรก 3 เรื่อง — เลือกเทคโนโลยีที่กระทบ roadmap มากที่สุด พร้อม Build/Buy/Partner recommendation | `tech-scout` | `docs/innovation-brief-aug2569.md` | ✅ เสร็จ 21 ส.ค. 2569 |
-| 3.3 | Sales Playbook ฉบับ OpenThai.ai — B2B/B2G/B2C/Partner พร้อม Proposal template, Pipeline tracker และ Objection handling | `sales-agent` | `docs/sales-playbook.md` | ✅ เสร็จ 21 ส.ค. 2569 |
-| 3.4 | B2G Pilot Proposal template — สำหรับยื่นหน่วยงานรัฐที่อยากทดสอบ OpenThai.ai ก่อนซื้อ | `sales-agent` + `legal-compliance` | `docs/b2g-pilot-proposal-template.md` | ✅ เสร็จ 21 ส.ค. 2569 |
+| 3.3 | Sales Playbook ฉบับ ทำแทน — B2B/B2G/B2C/Partner พร้อม Proposal template, Pipeline tracker และ Objection handling | `sales-agent` | `docs/sales-playbook.md` | ✅ เสร็จ 21 ส.ค. 2569 |
+| 3.4 | B2G Pilot Proposal template — สำหรับยื่นหน่วยงานรัฐที่อยากทดสอบ ทำแทน ก่อนซื้อ | `sales-agent` + `legal-compliance` | `docs/b2g-pilot-proposal-template.md` | ✅ เสร็จ 21 ส.ค. 2569 |
 | 3.5 | กำหนดโครงสร้าง Innovation Board — ใครเป็นสมาชิก วาระประชุม ขั้นตอนรับ Brief เข้า/ออก | `chief-of-staff` | `docs/innovation-board-charter.md` | ✅ ร่างเสร็จ 21 ส.ค. 2569 — รอ Mythos กำหนดสมาชิกเพื่อ activate |
 | 3.6 | Competitive Positioning — ตอบ "ต่างจาก Typhoon/NECTEC อย่างไร?" สำหรับ media/investor | `tech-scout` + `chief-of-staff` | `docs/competitive-positioning.md` | ✅ เสร็จ 21 ส.ค. 2569 |
 | 3.7 | PDPA Compliance Signoff — checklist ก่อน launch + gap analysis ที่ยังขาด | `legal-compliance` | `docs/pdpa-compliance-signoff.md` | ✅ ร่างเสร็จ 21 ส.ค. 2569 — รอ legal ที่ปรึกษาภายนอกรับรอง |

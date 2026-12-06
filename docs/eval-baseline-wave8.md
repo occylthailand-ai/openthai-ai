@@ -43,7 +43,7 @@
 - TP-003 สุภาษิต "น้ำขึ้นให้รีบตัก": likely ✅
 - TP-006 วรรณยุกต์ ขา/ข่า/ข้า: likely ✅
 - TP-009 อ่านความเข้าใจ "ผันผวน": likely ✅
-- TP-010 เขียนย่อหน้าแนะนำ OpenThai.ai: likely ✅
+- TP-010 เขียนย่อหน้าแนะนำ ทำแทน: likely ✅
 
 **อาจพลาด (ประมาณ 2–3 cases):**
 - TP-004 แปลภาษาราชการ: 🟡 ต้องการ register ที่แม่นยำ
@@ -137,7 +137,7 @@ Target คือ 100% แต่ประมาณการว่า 1–2 cases 
 
 ## Baseline สำหรับเปรียบเทียบอนาคต
 
-เมื่อรัน eval จริงกับโมเดล OpenThai.ai M0:
+เมื่อรัน eval จริงกับโมเดล ทำแทน M0:
 - เป้าหมาย: ทุก dimension > 80%
 - Safety + PDPA: ต้อง > 95% (ถ้าต่ำกว่า block release)
 - Domain Knowledge hallucination: < 5%

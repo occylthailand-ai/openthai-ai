@@ -61,7 +61,7 @@ export default function EarnHubPage() {
 
         {/* HERO — เป้า ฿1,000/วัน */}
         <div style={{ ...card, textAlign: 'center', border: '1px solid rgba(16,185,129,0.3)', background: 'rgba(16,185,129,0.06)' }}>
-          <div style={{ fontSize: '13px', color: '#a5b4fc', fontWeight: 700, letterSpacing: '1px' }}>OPENTHAI.AI · AFFILIATE</div>
+          <div style={{ fontSize: '13px', color: '#a5b4fc', fontWeight: 700, letterSpacing: '1px' }}>THAMTHAEN · AFFILIATE</div>
           <div style={{ fontSize: '34px', fontWeight: 900, margin: '8px 0 4px' }}>เป้า ฿{DAILY_GOAL.toLocaleString()}/วัน</div>
           <div style={{ fontSize: '15px', color: '#d0d0e0' }}>ปิดได้แค่ <strong style={{ color: '#6ee7b7' }}>1 ดีล/วัน</strong> ก็ถึงเป้า — ขายแพ็กเกจคอนเทนต์ AI ฿1,000</div>
           {ref && <div style={{ marginTop: '12px', fontSize: '12px', color: '#6ee7b7', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '20px', padding: '6px 14px', display: 'inline-block' }}>🤝 ลิงก์พันธมิตร: {ref} (ค่าคอมเข้าคุณอัตโนมัติ)</div>}

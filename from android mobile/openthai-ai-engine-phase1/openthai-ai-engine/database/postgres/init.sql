@@ -1,6 +1,6 @@
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
--- OpenThai.ai AI Engine - PostgreSQL Schema
--- เครื่องมือ AI OpenThai.ai - Schema PostgreSQL
+-- Thamthaen AI Engine - PostgreSQL Schema
+-- เครื่องมือ AI ทำแทน - Schema PostgreSQL
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- 
 -- Created: May 21, 2026
@@ -426,8 +426,8 @@ ON CONFLICT (sku) DO NOTHING;
 
 DO $$
 BEGIN
-    RAISE NOTICE '✅ OpenThai.ai AI Engine database initialized successfully!';
-    RAISE NOTICE '✅ ฐานข้อมูล OpenThai.ai AI Engine เริ่มต้นสำเร็จ!';
+    RAISE NOTICE '✅ Thamthaen AI Engine database initialized successfully!';
+    RAISE NOTICE '✅ ฐานข้อมูล ทำแทน AI Engine เริ่มต้นสำเร็จ!';
     RAISE NOTICE '';
     RAISE NOTICE 'Tables created: users, products, transactions, ai_interactions,';
     RAISE NOTICE '                knowledge_entries, exchange_rates, affiliate_payouts,';

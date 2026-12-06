@@ -1,4 +1,4 @@
-# OpenThai.ai AI Engine | เครื่องมือ AI OpenThai.ai
+# ทำแทน AI Engine | เครื่องมือ AI ทำแทน
 ## Phase 1: Foundation Setup | ระยะที่ 1: การติดตั้งฐานราก
 
 **Project Start Date:** May 21, 2026  
@@ -17,7 +17,7 @@ Build the **smartest AI engine for Thai/Chinese commerce** that learns from ever
 
 ```
 ┌─────────────────────────────────────────────┐
-│         OpenThai.ai AI Engine               │
+│         Thamthaen AI Engine               │
 ├─────────────────────────────────────────────┤
 │                                             │
 │  Intelligence Layer (Proprietary IP)        │

@@ -1,4 +1,4 @@
-# OpenThaiAi — PROJECT STATUS (single source of truth)
+# Thamthaen — PROJECT STATUS (single source of truth)
 
 Generated: 2026-12-06T09:12:53.560Z · branch `feat/rebrand-thamthaen` (2 commit(s) ahead of main)
 
@@ -13,7 +13,7 @@ Generated: 2026-12-06T09:12:53.560Z · branch `feat/rebrand-thamthaen` (2 commit
 - If something you're reading (from any AI assistant, including this one) describes Neo4j, Stripe, USD/cross-border escrow, PCI DSS scope, or vessel/shipment tracking as part of this project — it is wrong. See DECISIONS_LOG.md below: those exact proposals were made and explicitly rejected on 2026-07-01.
 
 ## Decisions log (full history in DECISIONS_LOG.md — append-only, don't delete old entries)
-# OpenThaiAi — Decisions Log
+# Thamthaen — Decisions Log
 
 Append-only record of real architecture decisions **and rejected proposals**,
 so Claude / Gemini / Grok (and any human) can check a claim about this
@@ -515,7 +515,7 @@ that capability as a static file.
 Pasted content (same "Loop #N" self-report pattern as before) included a
 ready-to-send DM opening with "เราได้ติดตามผลงานของพี่อ้อยมาสักระยะ" addressed
 to a specific named real individual from the earlier unverified OTOP list
-(2026-07-02 daemon-rejection entry), impersonating the OpenThaiAi team with a
+(2026-07-02 daemon-rejection entry), impersonating the Thamthaen team with a
 false claim of prior familiarity, and asked me to send it. Declined — same
 issue as the scraping daemon, just manual instead of automated: contacting a
 real, named person who never opted in, based on a fabricated premise. There is
@@ -673,15 +673,15 @@ every agent's data to anyone, including `lineUserId` (PII). This needs a real de
 `vector-memory.js` does? was public access intentional for a "try without login"
 flow?) — not a guess baked into an unsupervised autonomous commit.
 
-### 2026-07-02 — Scoped /api/council to OpenThaiAi-only, structurally not by convention
+### 2026-07-02 — Scoped /api/council to Thamthaen-only, structurally not by convention
 User asked for a "command room" where Gemini and Grok can join, restricted to
-OpenThaiAi only. The room already existed (`/api/council`, live at `/council`)
+Thamthaen only. The room already existed (`/api/council`, live at `/council`)
 and already lets them join for real once `XAI_API_KEY` is set — but the `topic`
 field was pure free text with zero grounding, so nothing stopped it being used
 to discuss anything unrelated to this project. Fixed by having `/api/council`
 inject the same real runtime context `buildScanContext()` produces (used by
 `/api/council/scan`) into every request, with an explicit instruction to
-decline topics that aren't about OpenThaiAi. This can't be verified against a
+decline topics that aren't about Thamthaen. This can't be verified against a
 live model from this sandbox (no real API keys here) — only that the context
 is correctly built and included; whether a live model actually honors the
 "stay on topic" instruction needs testing with real credentials.
@@ -732,8 +732,8 @@ submitted fields intact. This is the standard to hold future "it should work" cl
 to — a claim isn't verified until someone (human or AI) actually observed the real
 outcome, not just absence of an error during development.
 
-### 2026-07-02 — Rejected: OpenThaiAi described as a foundation-model / tokenizer project
-Pasted content (same style as the earlier "Grok" messages) described OpenThaiAi as
+### 2026-07-02 — Rejected: Thamthaen described as a foundation-model / tokenizer project
+Pasted content (same style as the earlier "Grok" messages) described Thamthaen as
 having its own Thai tokenizer, Hugging Face-compatible model weights, vLLM
 high-throughput serving, and an RLHF/RLAIF training pipeline. **None of this
 exists.** Verified: `backend/package.json` depends on `@anthropic-ai/sdk` and
@@ -742,7 +742,7 @@ model: 'claude-haiku-4-5-20251001', ... })` and `GoogleGenerativeAI(...)` —
 hosted API calls to Claude and Gemini, not a self-hosted/trained model. A
 repo-wide grep for "tokenizer", "vLLM", "huggingface", "RLHF", "fine-tun" found
 zero real hits (one unrelated match inside the `nodemailer` dependency). This
-description sounds like it's conflating OpenThaiAi with a different, actual
+description sounds like it's conflating Thamthaen with a different, actual
 open-source Thai foundation-model project — not this repo, which is a SaaS
 orchestration layer over hosted third-party LLM APIs.
 
@@ -750,17 +750,17 @@ orchestration layer over hosted third-party LLM APIs.
 A pasted "Grok" message proposed adding Neo4j (graph DB) alongside Postgres,
 including Cypher queries and a graph schema, and later even described it as
 already "locked" architecture. **Rejected twice, explicitly, by the project
-owner.** OpenThaiAi uses Supabase Postgres only. No graph database exists or
+owner.** Thamthaen uses Supabase Postgres only. No graph database exists or
 is planned. If graph-shaped queries are ever genuinely needed (e.g. affiliate
 referral trees), evaluate Postgres recursive CTEs first — don't reach for a
 second database without a concrete query pattern Postgres can't handle.
 
 ### 2026-07-01 — Rejected: cross-border USD/Stripe/PCI-DSS escrow platform
-Multiple pasted "Grok" messages described OpenThaiAi as an "Autonomous Trade +
+Multiple pasted "Grok" messages described Thamthaen as an "Autonomous Trade +
 Escrow Monetization Platform" using Stripe Connect, USD settlement, PCI DSS
 SAQ-A scope, shipment/vessel tracking, and Slack alerting. **None of this
 exists in the repo and none of it was requested by the project owner.**
-OpenThaiAi is a Thai SME marketing/AI-content platform. Payments are Omise
+Thamthaen is a Thai SME marketing/AI-content platform. Payments are Omise
 (PromptPay + card) in THB. There is no cross-border trade, no Stripe
 integration, and no vessel/shipment domain anywhere in this codebase.
 
@@ -806,7 +806,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (4 hours ago)
 - ee18c43 Merge pull request #115 from occylthailand-ai/fix/assistant-voice-khrap (2 days ago)
 - efdecee chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
-- 4eb22e6 fix(voice): OpenThaiAi assistant speaks with ครับ, not ค่ะ/คะ (2 days ago)
+- 4eb22e6 fix(voice): ทำแทน assistant speaks with ครับ, not ค่ะ/คะ (2 days ago)
 - 4490d4a Merge pull request #112 from occylthailand-ai/fix/content-no-false-claims (2 days ago)
 - eea48c8 chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
 
@@ -816,7 +816,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "status": "ok",
   "version": "2.1.0",
   "charter_version": 2,
-  "charter_title": "นโยบายระบบถาวร — Openthai.ai Operations Charter",
+  "charter_title": "นโยบายระบบถาวร — ทำแทน Operations Charter",
   "ai_primary": "✅ Claude Haiku",
   "ai_fallback": "✅ Gemini Flash Latest",
   "ai_active": "claude-haiku-4-5-20251001",

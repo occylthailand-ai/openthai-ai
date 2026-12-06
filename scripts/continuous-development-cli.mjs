@@ -9,7 +9,7 @@ import { ValidationError } from './continuous-development/utils.mjs';
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
 function usage() {
-  return `OpenThaiAi Continuous Development Engine
+  return `Thamthaen Continuous Development Engine
 
 Usage:
   node scripts/continuous-development-cli.mjs intake <proposal.json> [--actor human:<id>]

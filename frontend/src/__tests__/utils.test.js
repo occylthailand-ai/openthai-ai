@@ -1,5 +1,5 @@
 ﻿/**
- * Openthai.ai — Unit Tests
+ * Thamthaen — Unit Tests
  * Run: npm test
  */
 

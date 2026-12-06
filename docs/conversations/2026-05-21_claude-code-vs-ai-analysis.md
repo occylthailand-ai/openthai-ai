@@ -1,6 +1,6 @@
-﻿# บทสนทนา: วิเคราะห์ Claude Code vs AI Tools สำหรับ OpenThai.ai
+﻿# บทสนทนา: วิเคราะห์ Claude Code vs AI Tools สำหรับ ทำแทน
 **วันที่:** 21 พฤษภาคม 2569 (2026-05-21)  
-**ผู้ร่วมสนทนา:** Zuejai (Openthai.ai Founder) & Claude (ท่าน Mythos)
+**ผู้ร่วมสนทนา:** Zuejai (ทำแทน Founder) & Claude (ท่าน Mythos)
 
 ---
 
@@ -37,7 +37,7 @@
 
 ---
 
-### 💡 มุมมองเพิ่มเติมสำหรับ OpenThai.ai
+### 💡 มุมมองเพิ่มเติมสำหรับ ทำแทน
 
 #### 🎯 Claude Code เหมาะกับงานแบบไหน
 
@@ -66,9 +66,9 @@
 
 ---
 
-### 🚀 คำแนะนำสำหรับทีม OpenThai.ai
+### 🚀 คำแนะนำสำหรับทีม ทำแทน
 
-ถ้าจะใช้กับ OpenThai.ai จริงๆ:
+ถ้าจะใช้กับ ทำแทน จริงๆ:
 
 1. **Pilot แบบ focused**
    - เริ่มที่ module เดียว (เช่น Affiliate Hub)
@@ -86,7 +86,7 @@
 
 ## Action Items ที่คุยกัน
 
-- [ ] Setup Claude Code สำหรับ OpenThai.ai project
+- [ ] Setup Claude Code สำหรับ ทำแทน project
 - [ ] เขียน workflow guide สำหรับทีม
 - [ ] วิเคราะห์ use cases ที่เหมาะกับ platform
 

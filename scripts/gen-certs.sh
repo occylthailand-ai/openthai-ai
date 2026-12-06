@@ -9,7 +9,7 @@ OUT="${1:-./certs}"
 CA_DAYS=3650
 CERT_DAYS=365
 COUNTRY="TH"
-ORG="OpenThai AI"
+ORG="Thamthaen"
 
 mkdir -p "$OUT"/{ca,server,internal,services}
 log() { echo "[CERTS] $*"; }

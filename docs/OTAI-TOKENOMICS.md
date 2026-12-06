@@ -4,7 +4,7 @@
 ## Token Overview
 | Property | Value |
 |----------|-------|
-| Name | OpenThai AI Token |
+| Name | Thamthaen Token |
 | Symbol | OTAI |
 | Network | Ethereum / BNB Chain (TBD — pending Legal) |
 | Standard | ERC-20 / BEP-20 |

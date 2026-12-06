@@ -1,5 +1,5 @@
 # =============================================================================
-# OpenThaiAi — Daily Automated Health Check
+# Thamthaen — Daily Automated Health Check
 # =============================================================================
 # ที่มา: ไฟล์นี้เป็น GitHub Actions workflow จริง — รันบนเซิร์ฟเวอร์ของ GitHub
 # ตามตารางเวลาที่กำหนด ไม่ต้องเปิดแชทหรือรอ AI พิมพ์ "ต่อ" ทุกอย่างในนี้คือ
@@ -17,7 +17,7 @@
 #   - คำสั่งรัน test จริง (ถ้ามี)
 # =============================================================================
 
-name: OpenThaiAi Daily Health Check
+name: Thamthaen Daily Health Check
 
 on:
   schedule:
@@ -117,7 +117,7 @@ jobs:
         id: report
         run: |
           {
-            echo "## OpenThaiAi Daily Health Check"
+            echo "## Thamthaen Daily Health Check"
             echo "รันเมื่อ: $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo ""
             echo "| รายการ | ผล |"
@@ -136,7 +136,7 @@ jobs:
           script: |
             const fs = require('fs');
             const body = fs.readFileSync('report.md', 'utf8');
-            const title = 'OpenThaiAi — Daily Health Check';
+            const title = 'Thamthaen — Daily Health Check';
             const { data: issues } = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,

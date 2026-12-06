@@ -1,4 +1,4 @@
-# OpenThaiAI Observability Platform - OpenTelemetry Setup Guide
+# Thamthaen Observability Platform - OpenTelemetry Setup Guide
 
 **Version:** 1.0.0  
 **Standard:** OpenTelemetry (OTEL) v1.0  
@@ -8,7 +8,7 @@
 
 ## 📋 Overview
 
-OpenThaiAI uses **OpenTelemetry** for unified observability across all services with:
+Thamthaen uses **OpenTelemetry** for unified observability across all services with:
 
 ✅ **Distributed Tracing** - End-to-end request flows with W3C trace context  
 ✅ **Metrics Collection** - Performance, latency, throughput (Prometheus-compatible)  

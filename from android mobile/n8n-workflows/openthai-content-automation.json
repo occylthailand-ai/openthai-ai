@@ -1,5 +1,5 @@
 {
-  "name": "Openthai.ai × Claude — Content Automation",
+  "name": "Thamthaen × Claude — Content Automation",
   "nodes": [
     {
       "parameters": {
@@ -42,7 +42,7 @@
         "options": { "timeout": 60000 }
       },
       "id": "call-openthai-api",
-      "name": "🤖 Call OpenThai API",
+      "name": "🤖 Call Thamthaen API",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4,
       "position": [680, 300]
@@ -118,9 +118,9 @@
       "main": [[{ "node": "✅ Validate & Prepare", "type": "main", "index": 0 }]]
     },
     "✅ Validate & Prepare": {
-      "main": [[{ "node": "🤖 Call OpenThai API", "type": "main", "index": 0 }]]
+      "main": [[{ "node": "🤖 Call Thamthaen API", "type": "main", "index": 0 }]]
     },
-    "🤖 Call OpenThai API": {
+    "🤖 Call Thamthaen API": {
       "main": [[{ "node": "📝 Process Result", "type": "main", "index": 0 }]]
     },
     "📝 Process Result": {

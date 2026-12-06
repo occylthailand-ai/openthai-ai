@@ -132,7 +132,7 @@ const BRANDS = [
           },
           {
             name: "โอกาสสำหรับธุรกิจไทย 🇹🇭",
-            company: "OpenThai.AI · ASEAN Bridge",
+            company: "Thamthaen · ASEAN Bridge",
             desc: "ไทยอยู่กึ่งกลาง US-China AI — ธุรกิจไทยสามารถใช้ทั้ง DeepSeek API, Qwen, Doubao และ OpenAI/Claude ตามความเหมาะสม",
             highlight: "🌏 Thailand = ASEAN Gateway",
             badge: "🇹🇭 Opportunity",
@@ -436,7 +436,7 @@ export default function App() {
             </table>
           </div>
           <div style={{ padding: "8px 20px", borderTop: "1px solid #111" }}>
-            <span style={{ fontSize: 10, color: "#2A2A2A" }}>⭐ = recommended · ⭐⭐ = best-in-class · by OpenThai.AI team</span>
+            <span style={{ fontSize: 10, color: "#2A2A2A" }}>⭐ = recommended · ⭐⭐ = best-in-class · by Thamthaen team</span>
           </div>
         </div>
 
@@ -463,7 +463,7 @@ export default function App() {
         <div style={{ background: "linear-gradient(135deg,#100C02,#080808)", border: "1px solid rgba(212,168,83,0.18)", borderRadius: 12, padding: "16px 20px", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
           <span style={{ fontSize: 24 }}>🇹🇭</span>
           <div>
-            <div style={{ fontSize: 14, fontWeight: 800, color: "#D4A853" }}>OpenThai.AI — Hub รวม AI โลกทั้งหมดในภาษาไทย</div>
+            <div style={{ fontSize: 14, fontWeight: 800, color: "#D4A853" }}>ทำแทน — Hub รวม AI โลกทั้งหมดในภาษาไทย</div>
             <div style={{ fontSize: 11, color: "#555" }}>China 🇨🇳 · Microsoft ⊞ · Grok 𝕏 · Google G · NVIDIA ∇ · Claude · ChatGPT + 40 tools</div>
           </div>
           <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexWrap: "wrap" }}>

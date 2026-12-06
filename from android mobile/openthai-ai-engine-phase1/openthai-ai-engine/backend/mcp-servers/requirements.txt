@@ -1,4 +1,4 @@
-# OpenThai.ai MCP Server Dependencies | Dependencies สำหรับ MCP Server
+# ทำแทน MCP Server Dependencies | Dependencies สำหรับ MCP Server
 # Date: May 21, 2026
 
 # Core | หลัก

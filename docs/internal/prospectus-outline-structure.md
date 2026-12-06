@@ -13,13 +13,13 @@
 ## ภาค 1 — ข้อมูลบริษัทและธุรกิจ
 
 ### 1.1 ลักษณะการประกอบธุรกิจ
-- วิสัยทัศน์และพันธกิจ OpenThai AI
+- วิสัยทัศน์และพันธกิจ ทำแทน
 - กลุ่มผู้ใช้ 6 กลุ่มที่แพลตฟอร์มรับใช้
 - ประวัติและพัฒนาการของบริษัท
 - โครงสร้างรายได้ (ยังไม่มีตัวเลข — ต้องให้ FA ช่วยออกแบบ)
 
 ### 1.2 ผลิตภัณฑ์และบริการ
-- OpenThai AI Platform (12 หมวด Core Engine)
+- ทำแทน Platform (12 หมวด Core Engine)
 - XAdES e-Tax Invoice & Peppol AS4 Gateway
 - Consumer Portal / Intermediary Portal / Professional Tools
 - PDPA Consent Management System
@@ -43,7 +43,7 @@
 - [ต้องจัดทำโดย FA + CFO หลังจดทะเบียนบริษัท]
 
 ### 2.3 แผนการจัดสรรหุ้น
-- [FA กำหนด — ต้องสอดคล้อง Non-MLM Policy ของ OpenThai AI]
+- [FA กำหนด — ต้องสอดคล้อง Non-MLM Policy ของ ทำแทน]
 
 ---
 

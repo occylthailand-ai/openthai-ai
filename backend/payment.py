@@ -1,5 +1,5 @@
 """
-OpenThai.ai — Payment Module
+Thamthaen — Payment Module
 PromptPay QR Code + Omise integration
 """
 import os

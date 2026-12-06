@@ -5,7 +5,7 @@
 
 set -e
 
-echo "🤖 Starting OpenThai AI × Hermes Agent..."
+echo "🤖 Starting Thamthaen × Hermes Agent..."
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
 # Check .env
@@ -62,7 +62,7 @@ fi
 
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-echo "✅ OpenThai AI × Hermes พร้อมใช้งาน!"
+echo "✅ ทำแทน × Hermes พร้อมใช้งาน!"
 echo ""
 echo "🔗 Endpoints:"
 echo "   Hermes Gateway: http://localhost:8642/v1"

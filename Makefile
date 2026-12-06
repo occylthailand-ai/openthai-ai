@@ -1,4 +1,4 @@
-# OpenThai.ai — Makefile
+# Thamthaen — Makefile
 # Wave 9, Task 9.4 | สร้าง: 14 ก.ย. 2569
 #
 # วิธีใช้: make <target>
@@ -142,7 +142,7 @@ build:
 ## แสดง targets ทั้งหมด
 help:
 	@echo ""
-	@echo "OpenThai.ai — Available Commands"
+	@echo "Thamthaen — Available Commands"
 	@echo "================================="
 	@echo ""
 	@echo "  Development:"

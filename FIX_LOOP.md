@@ -1,10 +1,10 @@
-# FIX_LOOP — OpenThai Unified v10 (Next.js 14)
+# FIX_LOOP — Thamthaen Unified v10 (Next.js 14)
 
 ภารกิจ: รัน → เทส → เจอ error → แก้ → รันซ้ำ วนจนผ่าน 100% โดยอัตโนมัติ ไม่ต้องถามกลับระหว่างทาง (นอกจากเจอเคสที่กฎข้อ "ห้ามทำ" บังคับให้หยุด)
 
 ## วิธีเริ่ม
 ```
-cd "C:\OPENTHAI AI"
+cd "C:\THAMTHAEN"
 claude
 ```
 แล้ววางข้อความนี้:

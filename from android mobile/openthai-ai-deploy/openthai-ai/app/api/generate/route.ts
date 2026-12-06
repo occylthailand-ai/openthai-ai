@@ -14,7 +14,7 @@ export async function POST(req: NextRequest) {
       max_tokens: 1000,
       messages: [{
         role: 'user',
-        content: `คุณคือ Openthai.ai — ผู้เชี่ยวชาญด้าน Cross-border E-commerce สำหรับผู้ขายไทย
+        content: `คุณคือ ทำแทน — ผู้เชี่ยวชาญด้าน Cross-border E-commerce สำหรับผู้ขายไทย
 
 สร้าง Product Description สำหรับ Platform: ${platform}
 สินค้า: ${product}

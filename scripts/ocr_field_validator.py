@@ -1,5 +1,5 @@
 """
-OCR Field Validator — OpenThai AI
+OCR Field Validator — Thamthaen
 ตรวจสอบความถูกต้องของฟิลด์ใบกำกับภาษีไทยที่สกัดจาก OCR
 
 ฟิลด์ที่ตรวจ:
@@ -372,7 +372,7 @@ def _parse_args() -> argparse.Namespace:
     )
     p.add_argument(
         "--out", type=Path,
-        default=Path(r"E:\OPENTHAI AI\docs\ocr_field_validation_report.md"),
+        default=Path(r"E:\THAMTHAEN\docs\ocr_field_validation_report.md"),
         help="ไฟล์ผลลัพธ์ (default: docs/ocr_field_validation_report.md)"
     )
     return p.parse_args()
@@ -397,7 +397,7 @@ if __name__ == "__main__":
     sections = re.split(r'\n(?=## ไฟล์ที่ \d+)', raw_md)
 
     all_reports = [
-        "# รายงานตรวจสอบฟิลด์ใบกำกับภาษี — OpenThai AI\n\n"
+        "# รายงานตรวจสอบฟิลด์ใบกำกับภาษี — ทำแทน\n\n"
         f"**แหล่งข้อมูล:** `{args.input}`\n\n---\n\n"
     ]
     needs_review_count = 0

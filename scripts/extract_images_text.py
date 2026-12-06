@@ -1,5 +1,5 @@
 """
-Batch OCR Extraction Agent — OpenThai AI
+Batch OCR Extraction Agent — Thamthaen
 ดึงข้อความภาษาไทย+อังกฤษจากรูปภาพทั้งหมดในโฟลเดอร์
 
 ใช้งาน:
@@ -29,8 +29,8 @@ from pathlib import Path
 
 # ── ค่าเริ่มต้น ────────────────────────────────────────────────────────────────
 
-DEFAULT_ASSETS = Path(r"E:\OPENTHAI AI\docs\assets")
-DEFAULT_OUTPUT = Path(r"E:\OPENTHAI AI\docs\extracted_image_texts.md")
+DEFAULT_ASSETS = Path(r"E:\THAMTHAEN\docs\assets")
+DEFAULT_OUTPUT = Path(r"E:\THAMTHAEN\docs\extracted_image_texts.md")
 IMAGE_EXTS = ("*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp", "*.tif", "*.tiff")
 
 
@@ -368,7 +368,7 @@ def process_all_images(
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with open(output_file, "w", encoding="utf-8") as f:
         f.write(
-            f"# ผลการสกัดข้อความจากรูปภาพ — OpenThai AI OCR Log\n\n"
+            f"# ผลการสกัดข้อความจากรูปภาพ — ทำแทน OCR Log\n\n"
             f"| รายการ | ค่า |\n|--------|-----|\n"
             f"| สร้างเมื่อ | {timestamp} |\n"
             f"| โฟลเดอร์ต้นทาง | `{assets_dir}` |\n"
@@ -397,7 +397,7 @@ def process_all_images(
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="Batch OCR สำหรับ OpenThai AI — ดึงข้อความ TH+EN จากรูปภาพ",
+        description="Batch OCR สำหรับ ทำแทน — ดึงข้อความ TH+EN จากรูปภาพ",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="\n".join(
             f"  --preset {name:<10} {pr.description}"

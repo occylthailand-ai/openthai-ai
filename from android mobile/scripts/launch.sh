@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ════════════════════════════════════════════════════════
-#  OpenThai AI × Claude — ONE-COMMAND LAUNCH
+#  Thamthaen × Claude — ONE-COMMAND LAUNCH
 #  ใช้งาน: bash scripts/launch.sh
 #  ทำทุกอย่างอัตโนมัติ: build → git → Railway deploy
 # ════════════════════════════════════════════════════════
@@ -15,7 +15,7 @@ bar()  { echo -e "${Y}═══════════════════�
 
 clear
 bar
-echo -e "${Y}   ✦ OpenThai AI × Claude — AUTO LAUNCH 🚀${N}"
+echo -e "${Y}   ✦ Thamthaen × Claude — AUTO LAUNCH 🚀${N}"
 bar
 echo ""
 
@@ -74,7 +74,7 @@ ok ".env.production.local สร้างแล้ว (ไม่ commit)"
 bar
 info "ตั้งค่า Git..."
 git config user.email "$ADM_EMAIL" 2>/dev/null || true
-git config user.name  "OpenThai AI" 2>/dev/null || true
+git config user.name  "Thamthaen" 2>/dev/null || true
 
 REPO="https://github.com/${GH_USER}/openthai-unified.git"
 
@@ -88,7 +88,7 @@ fi
 
 git add --all
 git diff-index --quiet HEAD 2>/dev/null || \
-  git commit -q -m "feat: OpenThai AI × Claude LAUNCH 🚀 $(date '+%Y-%m-%d %H:%M')"
+  git commit -q -m "feat: Thamthaen × Claude LAUNCH 🚀 $(date '+%Y-%m-%d %H:%M')"
 
 info "Push to GitHub: $REPO"
 git push -u origin main --force
@@ -137,7 +137,7 @@ fi
 # ── Done ─────────────────────────────────────────────────
 bar
 echo -e "${G}"
-echo "   🎉 OpenThai AI × Claude — LIVE!"
+echo "   🎉 Thamthaen × Claude — LIVE!"
 echo ""
 [[ -n "$DOMAIN" ]] && echo "   🌐 https://${DOMAIN}"
 echo "   🐙 https://github.com/${GH_USER}/openthai-unified"

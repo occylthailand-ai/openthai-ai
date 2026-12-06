@@ -1,4 +1,4 @@
--- Openthai.ai — Supabase advisor fixes (security + performance)
+-- Thamthaen — Supabase advisor fixes (security + performance)
 -- Non-destructive: no tables/data dropped, app behaviour unchanged.
 -- Idempotent — safe to re-run. Run in Supabase SQL editor (or psql).
 

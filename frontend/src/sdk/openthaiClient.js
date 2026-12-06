@@ -7,7 +7,7 @@
 // Generated:   2026-05-20T13:33:14.026Z
 // ─────────────────────────────────────────────────────────────────────────────
 
-export class OpenThaiClient {
+export class ThamthaenClient {
   /**
    * @param {Object} options
    * @param {string} [options.baseUrl] — API base URL (default: same-origin /api via proxy)
@@ -328,13 +328,16 @@ export class OpenThaiClient {
   }
 }
 
+// Deprecated alias — ชื่อเดิม เก็บไว้เพื่อ backward compatibility
+export const OpenThaiClient = ThamthaenClient;
+
 // ── Convenience singleton (configure via env / import.meta.env) ───────────────
 //
 //   import { client } from './sdk/openthaiClient.js';
 //   client.token = localStorage.getItem('auth_token');
 //   const result = await client.generate({ product: 'น้ำพริกแม่บ้าน' });
 
-export const client = new OpenThaiClient({
+export const client = new ThamthaenClient({
   baseUrl: (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL)
     ? import.meta.env.VITE_API_URL
     : '',

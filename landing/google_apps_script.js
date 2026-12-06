@@ -1,5 +1,5 @@
 ﻿/**
- * Openthai.ai — Waitlist Google Apps Script
+ * Thamthaen — Waitlist Google Apps Script
  * 
  * วิธีใช้งาน:
  * 1. ไปที่ Google Sheets → Extensions → Apps Script
@@ -76,7 +76,7 @@ function doPost(e) {
 function doGet(e) {
   return ContentService
     .createTextOutput(JSON.stringify({ 
-      status: 'Openthai.ai Waitlist API is running',
+      status: 'Thamthaen Waitlist API is running',
       timestamp: new Date().toISOString()
     }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -88,7 +88,7 @@ function doGet(e) {
 function sendNotificationEmail(data) {
   const subject = `🎉 New Waitlist Signup: ${data.name}`;
   const body = `
-    New signup for Openthai.ai!
+    New signup for Thamthaen!
     
     Name: ${data.name}
     Email: ${data.email}
@@ -99,7 +99,7 @@ function sendNotificationEmail(data) {
     Source: ${data.source}
     
     ---
-    Openthai.ai Waitlist System
+    Thamthaen Waitlist System
   `;
   
   try {
@@ -144,9 +144,9 @@ function getWaitlistStats() {
  */
 function sendDailyReport() {
   const stats = getWaitlistStats();
-  const subject = `📊 Openthai.ai Daily Report - ${new Date().toLocaleDateString('th-TH')}`;
+  const subject = `📊 Thamthaen Daily Report - ${new Date().toLocaleDateString('th-TH')}`;
   const body = `
-    Openthai.ai Waitlist Daily Report
+    Thamthaen Waitlist Daily Report
     
     Total Signups: ${stats.total}
     
@@ -154,7 +154,7 @@ function sendDailyReport() {
     ${Object.entries(stats.byRole).map(([k, v]) => `- ${k}: ${v}`).join('\n')}
     
     ---
-    Openthai.ai Automated Report
+    Thamthaen Automated Report
   `;
   
   MailApp.sendEmail(NOTIFICATION_EMAIL, subject, body);

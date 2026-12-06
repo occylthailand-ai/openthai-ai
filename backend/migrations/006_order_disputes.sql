@@ -1,4 +1,4 @@
--- Openthai.ai — Order disputes + escrow status (Supabase / Postgres)
+-- Thamthaen — Order disputes + escrow status (Supabase / Postgres)
 -- รันใน Supabase SQL editor เพื่อเปิดใช้ระบบเปิดข้อพิพาท + พักเงินประกัน (escrow ledger)
 -- backend ใช้ตารางนี้อัตโนมัติเมื่อ SUPABASE_URL + SUPABASE_SERVICE_KEY ถูกตั้ง
 

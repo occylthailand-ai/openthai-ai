@@ -1,9 +1,9 @@
-# OpenThai.ai — Non-MLM Compliance Framework v1.0
+# Thamthaen — Non-MLM Compliance Framework v1.0
 # Chief Legal Guild · มีผลบังคับใช้ทันที
 
 ## หลักการสำคัญ: Non-MLM ทุกกรณี
 
-OpenThai.ai ดำเนินธุรกิจภายใต้กฎหมาย **ไม่ใช่ MLM (Multi-Level Marketing)** อย่างเคร่งครัด
+ทำแทน ดำเนินธุรกิจภายใต้กฎหมาย **ไม่ใช่ MLM (Multi-Level Marketing)** อย่างเคร่งครัด
 
 ---
 
@@ -102,4 +102,4 @@ def check_non_mlm_compliance(affiliate_id: str, commission_chain: list) -> bool:
 - ระบบ Archival ต้องมี Access Log และ Role-Based Access Control ก่อน deploy
 
 ---
-*อัปเดต: 23 ส.ค. 2569 | Chief Legal Guild, OpenThai.ai*
+*อัปเดต: 23 ส.ค. 2569 | Chief Legal Guild, ทำแทน*

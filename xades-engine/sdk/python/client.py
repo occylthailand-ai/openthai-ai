@@ -50,7 +50,7 @@ class VerifyResult:
 
 
 class ETaxVerifier:
-    """Client สำหรับเชื่อมต่อ OpenThai XAdES Verification API
+    """Client สำหรับเชื่อมต่อ ทำแทน XAdES Verification API
 
     Args:
         api_url: URL ของ API server (default: http://localhost:8080)

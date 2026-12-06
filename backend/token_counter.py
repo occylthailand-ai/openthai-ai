@@ -1,5 +1,5 @@
 """
-OpenThai AI — Session Token Counter
+Thamthaen — Session Token Counter
 นับ token ที่ใช้จริงจาก Claude API response ทุก call
 - บันทึกลง DB (TokenUsage table)
 - รายงาน daily/monthly cost

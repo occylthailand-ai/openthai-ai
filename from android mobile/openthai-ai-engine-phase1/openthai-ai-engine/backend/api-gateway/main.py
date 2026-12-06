@@ -1,6 +1,6 @@
 """
-OpenThai.ai AI Engine - API Gateway
-เครื่องมือ AI OpenThai.ai - API Gateway
+Thamthaen AI Engine - API Gateway
+เครื่องมือ AI ทำแทน - API Gateway
 =========================================
 
 Unified API gateway that orchestrates RAG service, MCP servers, and Claude API.
@@ -9,7 +9,7 @@ API Gateway แบบรวมที่จัดการ RAG service, MCP serve
 This is the single entry point for all client applications.
 นี่คือจุดเข้าใช้งานเดียวสำหรับ client applications ทั้งหมด
 
-Author: OpenThai.ai Team
+Author: Thamthaen Team
 Date: May 21, 2026
 """
 
@@ -79,8 +79,8 @@ async def lifespan(app: FastAPI):
     """Lifecycle management | จัดการวงจรชีวิต"""
     
     # Startup
-    print("🚀 Starting OpenThai.ai API Gateway...")
-    print("🚀 กำลังเริ่ม OpenThai.ai API Gateway...")
+    print("🚀 Starting Thamthaen API Gateway...")
+    print("🚀 กำลังเริ่ม ทำแทน API Gateway...")
     
     # Initialize database pool
     state.db_pool = await asyncpg.create_pool(
@@ -109,8 +109,8 @@ async def lifespan(app: FastAPI):
     )
     print("✅ HTTP client ready")
     
-    print("✅ OpenThai.ai API Gateway is ready!")
-    print("✅ OpenThai.ai API Gateway พร้อมใช้งาน!")
+    print("✅ Thamthaen API Gateway is ready!")
+    print("✅ ทำแทน API Gateway พร้อมใช้งาน!")
     
     yield
     
@@ -130,10 +130,10 @@ async def lifespan(app: FastAPI):
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 app = FastAPI(
-    title="OpenThai.ai AI Engine API",
+    title="Thamthaen AI Engine API",
     description="""
-    Unified AI Engine API for OpenThai.ai Platform
-    API เครื่องมือ AI สำหรับแพลตฟอร์ม OpenThai.ai
+    Unified AI Engine API for Thamthaen Platform
+    API เครื่องมือ AI สำหรับแพลตฟอร์ม ทำแทน
     
     Features | คุณสมบัติ:
     - RAG-powered intelligent responses | คำตอบอัจฉริยะด้วย RAG
@@ -228,8 +228,8 @@ class FeedbackRequest(BaseModel):
 async def root():
     """Root endpoint | จุดเริ่มต้น"""
     return {
-        "service": "OpenThai.ai AI Engine",
-        "service_th": "เครื่องมือ AI OpenThai.ai",
+        "service": "Thamthaen AI Engine",
+        "service_th": "เครื่องมือ AI ทำแทน",
         "version": "1.0.0",
         "status": "operational",
         "ceo": "Mythos (mythos@openthai.ai)",

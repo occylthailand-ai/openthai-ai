@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * OpenThaiAi — Limits Fix Tool
+ * Thamthaen — Limits Fix Tool
  *
  * Usage:
  *   node scripts/limits-tool.mjs report           — show all current limits in a table
@@ -117,7 +117,7 @@ const MIGRATED_FILES = [
 
 // ─── REPORT command ──────────────────────────────────────────────────────────
 async function cmdReport(lim) {
-  console.log(`\n${bold('OpenThaiAi — Limits Report')}  ${dim(new Date().toISOString())}\n`);
+  console.log(`\n${bold('Thamthaen — Limits Report')}  ${dim(new Date().toISOString())}\n`);
 
   const sections = [
     { label: 'Rate Limits',             data: lim.RATE,     unit: (k) => k.endsWith('.max') ? 'req' : 'ms' },
@@ -145,7 +145,7 @@ async function cmdReport(lim) {
 
 // ─── AUDIT command ────────────────────────────────────────────────────────────
 async function cmdAudit(lim) {
-  console.log(`\n${bold('OpenThaiAi — Limits Audit')}  ${dim('scanning source files…')}\n`);
+  console.log(`\n${bold('Thamthaen — Limits Audit')}  ${dim('scanning source files…')}\n`);
 
   // Build a set of central values for quick lookup
   const flatLimits = {
@@ -249,7 +249,7 @@ function lineOf(src, idx) {
 
 // ─── VALIDATE command ─────────────────────────────────────────────────────────
 async function cmdValidate(lim) {
-  console.log(`\n${bold('OpenThaiAi — Limits Validation')}\n`);
+  console.log(`\n${bold('Thamthaen — Limits Validation')}\n`);
 
   const issues = [];
   const pass   = [];
@@ -403,7 +403,7 @@ async function cmdExport(lim, format = 'json') {
 // ─── HELP ─────────────────────────────────────────────────────────────────────
 function cmdHelp() {
   console.log(`
-${bold('limits-tool')} — OpenThaiAi Central Limits Manager
+${bold('limits-tool')} — Thamthaen Central Limits Manager
 
 ${bold('COMMANDS')}
   ${info('report')}              Show all current limits in a formatted table

@@ -98,7 +98,7 @@
 
 | โมเดล | License | Thai Base | ขนาด | Community | ข้อสังเกต |
 |---|---|---|---|---|---|
-| **Typhoon (SCB 10X)** | Apache 2.0 | ✅ ดีมาก (Thai-first) | 7B, 70B | 🟡 ไทย แต่ community เล็ก | ใกล้เคียงที่สุดกับ vision ของ OpenThaiAi |
+| **Typhoon (SCB 10X)** | Apache 2.0 | ✅ ดีมาก (Thai-first) | 7B, 70B | 🟡 ไทย แต่ community เล็ก | ใกล้เคียงที่สุดกับ vision ของ ทำแทน |
 | **WangchanGPT (VISTEC)** | CC-BY | ✅ ดี | 7B | 🟡 research-oriented | ต้นกำเนิดไทย, อาจ co-develop ได้ |
 | **Qwen2.5 (Alibaba)** | Apache 2.0 | 🟡 ดีพอ (multilingual) | 7B–72B | ✅ ใหญ่มาก | ไม่ใช่ Thai-first แต่ tokenizer ดีกว่า Llama สำหรับภาษาเอเชีย |
 | **Llama 3.1 (Meta)** | Llama 3 License | 🔴 ไม่ดีนัก (ต้องแก้ tokenizer) | 8B–70B | ✅ ใหญ่มาก | tokenizer ไม่ efficient สำหรับภาษาไทย |

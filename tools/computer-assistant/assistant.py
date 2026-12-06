@@ -1,5 +1,5 @@
 """
-OpenThai Computer Assistant
+Thamthaen Computer Assistant
 ควบคุมเมาส์และคีย์บอร์ดอัตโนมัติบน Windows
 รันด้วย: python assistant.py
 """
@@ -145,7 +145,7 @@ def countdown(seconds, msg='เริ่มใน'):
 
 if __name__ == '__main__':
     print('=' * 50)
-    print('  OpenThai Computer Assistant พร้อมใช้งาน')
+    print('  ทำแทน Computer Assistant พร้อมใช้งาน')
     print('  เลื่อนเมาส์ไปมุมซ้ายบนเพื่อหยุดฉุกเฉิน')
     print('=' * 50)
     print()

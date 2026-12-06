@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ── Project Status Generator — single source of truth for OpenThaiAi ─────────
+// ── Project Status Generator — single source of truth for Thamthaen ─────────
 // Derives project facts straight from the repo (git log, skills registry,
 // route map, migration files, backend modules, env vars, live health check)
 // instead of a hand-maintained summary that silently goes stale. It also runs
@@ -247,7 +247,7 @@ async function main() {
   const needsKey = skills.filter((s) => s.status !== 'active');
 
   const lines = [];
-  lines.push(`# OpenThaiAi — PROJECT STATUS (single source of truth)`);
+  lines.push(`# Thamthaen — PROJECT STATUS (single source of truth)`);
   lines.push('');
   lines.push(`Generated: ${new Date().toISOString()} · branch \`${branch}\` (${ahead} commit(s) ahead of main)`);
   lines.push('');

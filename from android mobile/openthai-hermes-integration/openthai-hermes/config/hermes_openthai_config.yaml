@@ -1,4 +1,4 @@
-﻿# ~/.hermes/config.yaml — Openthai.ai Integration Patch
+﻿# ~/.hermes/config.yaml — Thamthaen Integration Patch
 # Copy ส่วนนี้ต่อท้าย config.yaml ที่มีอยู่แล้ว
 # หรือ merge ด้วย: hermes config import ./config/hermes_openthai_config.yaml
 
@@ -11,7 +11,7 @@ llm:
   temperature: 0.7
   max_tokens: 2000
   system_prompt_append: |
-    คุณเป็น AI assistant ของ Openthai.ai — แพลตฟอร์มสร้าง TikTok script สำหรับผู้ค้าไทย
+    คุณเป็น AI assistant ของ ทำแทน — แพลตฟอร์มสร้าง TikTok script สำหรับผู้ค้าไทย
     เชี่ยวชาญด้าน: สินค้า OTOP, สินค้าไทย-จีน, การตลาดดิจิทัล
     ภาษาหลัก: ภาษาไทย (ตอบไทยเว้นแต่ถูกถามเป็นภาษาอื่น)
 
@@ -43,7 +43,7 @@ messaging:
         description: "เคล็ดลับ TikTok วันนี้"
     # Custom welcome message
     welcome_message: |
-      สวัสดีครับ! 🇹🇭 ผมคือ Openthai.ai Bot
+      สวัสดีครับ! 🇹🇭 ผมคือ ทำแทน Bot
       ช่วยสร้าง TikTok Script สำหรับสินค้าของคุณ
 
       📝 วิธีใช้:
@@ -101,7 +101,7 @@ tools:
   code_execution: true      # รัน Python scripts
 
 # ============================
-# Skills — Custom OpenThai Skills
+# Skills — Custom Thamthaen Skills
 # ============================
 skills:
   auto_load:

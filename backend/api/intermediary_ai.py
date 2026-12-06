@@ -1,5 +1,5 @@
 """
-OpenThai.ai — Intermediary AI Integration (Wave 9, Task 9.3/9.6)
+Thamthaen — Intermediary AI Integration (Wave 9, Task 9.3/9.6)
 intermediary_ai.py
 
 เชื่อม Intermediary Portal กับ Anthropic API จริง:

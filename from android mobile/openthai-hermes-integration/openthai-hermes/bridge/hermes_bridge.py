@@ -1,7 +1,7 @@
 """
-OpenThai AI ↔ Hermes Agent Bridge
+Thamthaen ↔ Hermes Agent Bridge
 ===================================
-FastAPI service ที่ทำหน้าที่เป็นตัวกลางระหว่าง OpenThai AI Backend กับ Hermes Agent
+FastAPI service ที่ทำหน้าที่เป็นตัวกลางระหว่าง ทำแทน Backend กับ Hermes Agent
 
 Architecture:
   openthai-ai (Vercel/FastAPI) 
@@ -10,7 +10,7 @@ Architecture:
        ↓  calls Hermes OpenAI-compatible API
   Hermes Agent (localhost:8642)
        ↓  generates TikTok script
-  Response → OpenThai AI
+  Response → Thamthaen
 
 Run:
   uvicorn bridge.hermes_bridge:app --host 0.0.0.0 --port 8001 --reload
@@ -36,8 +36,8 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("openthai-bridge")
 
 app = FastAPI(
-    title="OpenThai AI — Hermes Bridge",
-    description="เชื่อม OpenThai AI กับ Hermes Agent",
+    title="Thamthaen — Hermes Bridge",
+    description="เชื่อม ทำแทน กับ Hermes Agent",
     version="1.0.0",
 )
 
@@ -83,7 +83,7 @@ class HealthResponse(BaseModel):
 
 # ===== System Prompt =====
 
-SYSTEM_PROMPT = """คุณคือ OpenThai AI — ผู้เชี่ยวชาญสร้าง TikTok Script สำหรับสินค้าไทย
+SYSTEM_PROMPT = """คุณคือ ทำแทน — ผู้เชี่ยวชาญสร้าง TikTok Script สำหรับสินค้าไทย
 เชี่ยวชาญ: สินค้า OTOP, สินค้าไทย-จีน, ของใช้ในบ้าน, แฟชั่น, อาหาร, เครื่องสำอาง
 
 กฎการสร้าง Script:
@@ -183,7 +183,7 @@ async def generate_script(
     """
     สร้าง TikTok Script ผ่าน Hermes Agent
 
-    เรียกจาก OpenThai AI Backend:
+    เรียกจาก ทำแทน Backend:
     POST https://your-vps:8001/api/generate
     Headers: X-API-Key: your-bridge-key
     Body: {"product_name": "สบู่มะขาม", "price": "150 บาท"}

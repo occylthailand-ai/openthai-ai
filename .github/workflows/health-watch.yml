@@ -68,7 +68,7 @@ jobs:
           if [ -n "$LINE_NOTIFY_TOKEN" ]; then
             curl -s -X POST https://notify-api.line.me/api/notify \
               -H "Authorization: Bearer $LINE_NOTIFY_TOKEN" \
-              --data-urlencode "message=🚨 Openthai.ai DOWN — /api/health คืน HTTP ${{ steps.health.outputs.code }} ($(date -u '+%H:%M UTC'))" \
+              --data-urlencode "message=🚨 ทำแทน DOWN — /api/health คืน HTTP ${{ steps.health.outputs.code }} ($(date -u '+%H:%M UTC'))" \
               && echo "📱 LINE แจ้งเตือนแล้ว"
           else
             echo "⏭️ ไม่ได้ตั้ง LINE_NOTIFY_TOKEN — ข้ามการแจ้งเตือน (workflow ยัง fail ให้เห็นใน Actions)"
