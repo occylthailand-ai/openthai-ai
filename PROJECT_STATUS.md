@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-06T09:12:53.560Z · branch `feat/rebrand-thamthaen` (2 commit(s) ahead of main)
+Generated: 2026-12-06T10:14:24.455Z · branch `chore/rename-remaining-openthai` (2 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 378 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 379 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -795,20 +795,20 @@ endpoints, missing route components, duplicate IDs) and fails CI
 
 ## Consistency checks (❌ 1 failing)
 - ✅ **Skill endpoints resolve to real routes** — all 38 skill endpoints found in backend source
-- ❌ **Route components exist on disk** — /join → Navigate (no import found); /producers → Navigate (no import found); /find-producers → Navigate (no import found); /find → Navigate (no import found)
+- ❌ **Route components exist on disk** — /join → Navigate (no import found); /producers → Navigate (no import found); /find-producers → Navigate (no import found); /find → Navigate (no import found); /corporate → Navigate (no import found); /corporate/board → Navigate (no import found); /corporate/ir → Navigate (no import found); /corporate/compliance → Navigate (no import found); /corporate/esg → Navigate (no import found); /corporate/hr → Navigate (no import found); /corporate/finance → Navigate (no import found); /corporate/global → Navigate (no import found); /corporate/pr → Navigate (no import found); /corporate/command → Navigate (no import found)
 - ✅ **No duplicate skill IDs** — all skill IDs unique
 - ✅ **No duplicate route paths** — all route paths unique
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- 3d63f9d feat(brand): rename user-facing brand to ทำแทน / Thamthaen and finish de-OTOP (54 seconds ago)
-- 3ac4595 chore(ui): remove OTOP/SME targeting copy from landing and app UI (no brand-name change) (4 hours ago)
-- acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (4 hours ago)
+- 0c69ae1 chore(brand): rename OpenThai eTax and standalone OpenThai in prototypes/xades docs (36 seconds ago)
+- 6f560b3 chore(brand): replace all remaining OpenThaiAi/OpenThai AI brand text with ทำแทน / Thamthaen (87 seconds ago)
+- 201e2ba feat(brand): rename to ทำแทน / Thamthaen + finish OTOP/SME removal (#118) (7 minutes ago)
+- acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (5 hours ago)
 - ee18c43 Merge pull request #115 from occylthailand-ai/fix/assistant-voice-khrap (2 days ago)
 - efdecee chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
-- 4eb22e6 fix(voice): ทำแทน assistant speaks with ครับ, not ค่ะ/คะ (2 days ago)
+- 4eb22e6 fix(voice): OpenThaiAi assistant speaks with ครับ, not ค่ะ/คะ (2 days ago)
 - 4490d4a Merge pull request #112 from occylthailand-ai/fix/content-no-false-claims (2 days ago)
-- eea48c8 chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -832,8 +832,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 2,
-  "uptime_sec": 1,
-  "memory_mb": "20.8",
+  "uptime_sec": 0,
+  "memory_mb": "20.3",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -958,16 +958,16 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /openthaiai | CouncilPage | public |
 | /leaderboard | LeaderboardPage | public |
 | /router | RouterStatusPage | public |
-| /corporate | CorporateDashboard | auth |
-| /corporate/board | BoardPage | auth |
-| /corporate/ir | InvestorRelationsPage | auth |
-| /corporate/compliance | CompliancePage | auth |
-| /corporate/esg | ESGPage | auth |
-| /corporate/hr | HRPage | auth |
-| /corporate/finance | FinancePage | auth |
-| /corporate/global | GlobalOpsPage | auth |
-| /corporate/pr | PRCommsPage | auth |
-| /corporate/command | CommandCenterPage | auth |
+| /corporate | Navigate | public |
+| /corporate/board | Navigate | public |
+| /corporate/ir | Navigate | public |
+| /corporate/compliance | Navigate | public |
+| /corporate/esg | Navigate | public |
+| /corporate/hr | Navigate | public |
+| /corporate/finance | Navigate | public |
+| /corporate/global | Navigate | public |
+| /corporate/pr | Navigate | public |
+| /corporate/command | Navigate | public |
 | /progress | ProgressDashboard | public |
 | /portals | PortalHubPage | public |
 | /portals/producer | ProducerPortalPage | public |
@@ -1019,20 +1019,20 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `openrouter-client.js` | 62 | OpenRouter wrapper — exposes the subset of the Anthropic SDK interface the |
 | `orders.js` | 185 | Orders — สั่งซื้อ + ติดตามสถานะจัดส่ง (สต๊อก→แพ็ค→ส่ง→ถึงปลายทาง→เซ็นรับ) |
 | `portal-leads.js` | 98 | Portal Leads — captures submissions from the /portals/* landing pages |
-| `pr-communications.js` | 166 | Press Room · Media Center · Crisis Comms · KOL · Newsletter · Global Campaigns |
+| `pr-communications.js` | 158 | Press Room · Media Center · Crisis Comms · KOL · Newsletter · Global Campaigns |
 | `preflight.js` | 231 | ═══════════════════════════════════════════════════════════════════════════════ |
 | `producers.js` | 161 | Producer / Supplier onboarding — รับสมัครผู้ผลิตมาสังกัดแพลตฟอร์ม |
 | `progress-tracker.js` | 322 | 360° Progress Tracker — Thamthaen |
 | `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
-| `sdk-gen.js` | 201 | Thamthaen — SDK Generator (Stainless-style) |
-| `server.js` | 7959 | Vercel serverless detection |
+| `sdk-gen.js` | 204 | Thamthaen — SDK Generator (Stainless-style) |
+| `server.js` | 7945 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
 | `vector-memory.js` | 212 | Long-term semantic memory for AI agents. |
 | `video-generator.js` | 206 | รองรับ: RunwayML Gen-3 · Pika Labs · Kling AI · Luma Dream Machine · Mock (script-only) |
 | `voice-commander.js` | 261 | รับ transcript จาก Web Speech API → AI แปล intent → รัน command → คืน speak_text |
-| `webhook-system.js` | 225 | Push events to registered subscriber endpoints instead of polling. |
+| `webhook-system.js` | 228 | Push events to registered subscriber endpoints instead of polling. |
 | `zero-trust.js` | 143 | ===== JWT Verification ===== |
 
 ## Admin panel tabs (frontend/src/i18n/admin.js)
