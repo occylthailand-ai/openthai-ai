@@ -21,8 +21,8 @@
       "product": "ผ้าไหมมัดหมี่ อุบลราชธานี",
       "price": "฿590",
       "originalPrice": "฿890",
-      "caption": "ผ้าไหมแท้ 100% ทอมือจากชาวบ้าน อุบลฯ #OTOP #ผ้าไหมไทย #สินค้าไทย #ของดีบ้านเรา",
-      "hashtags": ["#OTOP", "#ผ้าไหมไทย", "#สินค้าไทย", "#ของดีบ้านเรา"],
+      "caption": "ผ้าไหมแท้ 100% ทอมือจากชาวบ้าน อุบลฯ #ผ้าไหมไทย #สินค้าไทย #ของดีบ้านเรา",
+      "hashtags": ["#ผ้าไหมไทย", "#สินค้าไทย", "#ของดีบ้านเรา"],
       "likes": 12400,
       "comments": 843,
       "shares": 2100,
@@ -30,7 +30,7 @@
       "gradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
       "emoji": "🧵",
       "hook": "ผ้าไหมแท้ราคาโรงงาน ไม่ผ่านคนกลาง!",
-      "category": "สิ่งทอ OTOP",
+      "category": "สิ่งทอ",
       "rating": 4.9,
       "sold": 1289
     },
@@ -40,8 +40,8 @@
       "product": "น้ำพริกปลาทู สูตรโบราณ",
       "price": "฿89",
       "originalPrice": "฿120",
-      "caption": "สูตรลับ 3 ชั่วอายุคน รสชาติเข้มข้น กินกับข้าวสวยร้อนๆ อร่อยมาก #อาหารไทย #น้ำพริก #OTOP",
-      "hashtags": ["#อาหารไทย", "#น้ำพริก", "#OTOP", "#อาหารโฮมเมด"],
+      "caption": "สูตรลับ 3 ชั่วอายุคน รสชาติเข้มข้น กินกับข้าวสวยร้อนๆ อร่อยมาก #อาหารไทย #น้ำพริก",
+      "hashtags": ["#อาหารไทย", "#น้ำพริก", "#อาหารโฮมเมด"],
       "likes": 28900,
       "comments": 1200,
       "shares": 5600,
@@ -49,7 +49,7 @@
       "gradient": "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)",
       "emoji": "🌶️",
       "hook": "แม่ค้าขายมา 30 ปี สูตรไม่เคยเปิดเผย!",
-      "category": "อาหาร OTOP",
+      "category": "อาหาร",
       "rating": 4.8,
       "sold": 5621
     },
@@ -68,7 +68,7 @@
       "gradient": "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)",
       "emoji": "🌿",
       "hook": "แก้วิงเวียน หายใจไม่สะดวก ดมแล้วหายทันที!",
-      "category": "สมุนไพร OTOP",
+      "category": "สมุนไพร",
       "rating": 5.0,
       "sold": 8823
     },
@@ -98,7 +98,7 @@
       "price": "฿185",
       "originalPrice": "฿250",
       "caption": "เมล็ดกาแฟคัดพิเศษจากดอยอินทนนท์ ระดับสูง 1,500 เมตร รสชาติหอมนุ่ม #กาแฟไทย #ดอยอินทนนท์",
-      "hashtags": ["#กาแฟไทย", "#ดอยอินทนนท์", "#Arabica", "#OTOP"],
+      "hashtags": ["#กาแฟไทย", "#ดอยอินทนนท์", "#Arabica"],
       "likes": 34500,
       "comments": 1890,
       "shares": 6700,
@@ -106,7 +106,7 @@
       "gradient": "linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)",
       "emoji": "☕",
       "hook": "กาแฟจากไร่ ไม่ผ่านนายหน้า ราคาถูกกว่า 40%!",
-      "category": "เครื่องดื่ม OTOP",
+      "category": "เครื่องดื่ม",
       "rating": 4.9,
       "sold": 7456
     },
@@ -116,8 +116,8 @@
       "product": "แก้วเซรามิกลายไทย เชียงใหม่",
       "price": "฿220",
       "originalPrice": "฿320",
-      "caption": "งานปั้นมือทีละใบ ลายไทยประยุกต์ ทนความร้อน ใช้ได้จริง สวยมาก #เซรามิก #งานฝีมือ #OTOP",
-      "hashtags": ["#เซรามิก", "#งานฝีมือ", "#OTOP", "#เชียงใหม่"],
+      "caption": "งานปั้นมือทีละใบ ลายไทยประยุกต์ ทนความร้อน ใช้ได้จริง สวยมาก #เซรามิก #งานฝีมือ",
+      "hashtags": ["#เซรามิก", "#งานฝีมือ", "#เชียงใหม่"],
       "likes": 21300,
       "comments": 940,
       "shares": 3200,
@@ -125,7 +125,7 @@
       "gradient": "linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)",
       "emoji": "🏺",
       "hook": "ปั้นมือทุกใบ ไม่มีใบไหนเหมือนกัน!",
-      "category": "งานหัตถกรรม OTOP",
+      "category": "งานหัตถกรรม",
       "rating": 4.8,
       "sold": 2134
     }
@@ -133,12 +133,12 @@
   "facebookFeed": [
     {
       "id": "1",
-      "user": { "name": "ซุ้ยใจ Openthai.ai", "avatar": "👩‍💼", "time": "2 ชั่วโมงที่แล้ว", "privacy": "🌐" },
+      "user": { "name": "ซุ้ยใจ ทำแทน", "avatar": "👩‍💼", "time": "2 ชั่วโมงที่แล้ว", "privacy": "🌐" },
       "type": "product",
-      "content": "🎉 เปิดตัว Openthai.ai แล้ว! เครื่องมือ AI สร้างคอนเทนต์ TikTok สำหรับสินค้าไทย OTOP ใช้ฟรี 3 คอนเทนต์/วัน ลองเลย!",
-      "product": { "name": "Openthai.ai Pro", "price": "฿149/เดือน", "emoji": "🤖", "gradient": "linear-gradient(135deg,#667eea,#764ba2)" },
+      "content": "🎉 เปิดตัว ทำแทน แล้ว! ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ ลองให้ช่วยเลือกของขวัญได้เลยครับ",
+      "product": { "name": "ทำแทน Pro", "price": "฿149/เดือน", "emoji": "🤖", "gradient": "linear-gradient(135deg,#667eea,#764ba2)" },
       "likes": 842, "love": 312, "haha": 45, "comments": 128, "shares": 267,
-      "topComment": { "user": "สมชาย พ่อค้า OTOP", "text": "เจ๋งมากเลยครับ รอใช้อยู่!" }
+      "topComment": { "user": "สมชาย", "text": "เจ๋งมากเลยครับ รอใช้อยู่!" }
     },
     {
       "id": "2",
@@ -151,10 +151,10 @@
     },
     {
       "id": "3",
-      "user": { "name": "กลุ่ม OTOP ไทยแท้ 🇹🇭", "avatar": "🇹🇭", "time": "6 ชั่วโมงที่แล้ว", "privacy": "👥", "isGroup": true },
+      "user": { "name": "กลุ่มไอเดียของขวัญ 🎁", "avatar": "🇹🇭", "time": "6 ชั่วโมงที่แล้ว", "privacy": "👥", "isGroup": true },
       "type": "post",
-      "content": "📢 ประกาศ! งาน OTOP City 2026 วันที่ 15-25 เมษายนนี้ ที่อิมแพ็ค เมืองทองธานี มีสินค้า OTOP กว่า 30,000 รายการจากทั่วประเทศ เข้าฟรี! #OTOPCity #สินค้าไทย",
-      "image": { "emoji": "🏛️", "gradient": "linear-gradient(135deg,#4facfe,#00f2fe)", "caption": "OTOP City 2026" },
+      "content": "🎁 ใกล้วันแม่แล้ว ใครมีไอเดียของขวัญงบไม่เกิน 1,000 บาท มาแชร์กันได้นะ #ของขวัญ #สินค้าไทย",
+      "image": { "emoji": "🏛️", "gradient": "linear-gradient(135deg,#4facfe,#00f2fe)", "caption": "ไอเดียของขวัญ" },
       "likes": 5621, "love": 2100, "haha": 89, "comments": 1432, "shares": 3890,
       "topComment": { "user": "วิไล แม่ค้าออนไลน์", "text": "ไปแน่นอนค่ะ พาทีมไป 5 คน!" }
     },
@@ -189,7 +189,7 @@
   "facebookStories": [
     { "id": "1", "user": "คุณ", "avatar": "👩‍💼", "gradient": "linear-gradient(135deg,#6366f1,#8b5cf6)", "label": "สร้าง Story" },
     { "id": "2", "user": "ร้านผ้าไหม", "avatar": "🧵", "gradient": "linear-gradient(135deg,#f093fb,#f5576c)", "label": "ร้านผ้าไหม" },
-    { "id": "3", "user": "OTOP ไทย", "avatar": "🇹🇭", "gradient": "linear-gradient(135deg,#4facfe,#00f2fe)", "label": "OTOP ไทย" },
+    { "id": "3", "user": "ของขวัญ", "avatar": "🎁", "gradient": "linear-gradient(135deg,#4facfe,#00f2fe)", "label": "ของขวัญ" },
     { "id": "4", "user": "น้ำพริก", "avatar": "🌶️", "gradient": "linear-gradient(135deg,#fa709a,#fee140)", "label": "น้ำพริก" },
     { "id": "5", "user": "กาแฟดอย", "avatar": "☕", "gradient": "linear-gradient(135deg,#a18cd1,#fbc2eb)", "label": "กาแฟดอย" }
   ]

@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "Openthai.ai",
-  "short_name": "OpenThai",
-  "description": "AI ไทยแท้ สร้างคอนเทนต์ TikTok ใน 10 วินาที",
+  "name": "Thamthaen",
+  "short_name": "ทำแทน",
+  "description": "Thamthaen (ทำแทน) — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

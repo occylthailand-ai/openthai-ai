@@ -1,6 +1,6 @@
-﻿// Openthai.ai — MCP Server Handler
+﻿// Thamthaen — MCP Server Handler
 // Implements Model Context Protocol (MCP) so Claude and other AI agents
-// can discover and call Openthai.ai's tools directly.
+// can discover and call Thamthaen's tools directly.
 //
 // Endpoint: POST /mcp
 // Protocol: JSON-RPC 2.0 + MCP spec
@@ -20,7 +20,7 @@ const TOOLS = [
       required: ['product'],
       properties: {
         product:  { type: 'string',  description: 'Product name in Thai or English' },
-        category: { type: 'string',  description: 'Product category', enum: ['OTOP','อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','เฟอร์นิเจอร์','ทั่วไป'], default: 'ทั่วไป' },
+        category: { type: 'string',  description: 'Product category', enum: ['งานฝีมือ','อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','เฟอร์นิเจอร์','ทั่วไป'], default: 'ทั่วไป' },
         platform: { type: 'string',  description: 'Target platform', enum: ['TikTok','Facebook','Instagram','LINE','YouTube'], default: 'TikTok' },
         style:    { type: 'string',  description: 'Content style', enum: ['educational','entertainment','sales'], default: 'sales' },
         lang:     { type: 'string',  description: 'Output language', enum: ['ภาษาไทย','English','ไทย + อังกฤษ'], default: 'ภาษาไทย' },
@@ -89,7 +89,7 @@ const TOOLS = [
   {
     name: 'system_health',
     description:
-      'Check the health status of the Openthai.ai backend: AI engine, active agents, memory usage, watchdog status, and services.',
+      'Check the health status of the Thamthaen backend: AI engine, active agents, memory usage, watchdog status, and services.',
     inputSchema: { type: 'object', properties: {} },
   },
   {
@@ -194,7 +194,7 @@ export async function handleMcp(req, res) {
           serverInfo: {
             name: 'openthai-ai',
             version: '2.0.0',
-            description: 'Openthai.ai — Thai social media content generation platform',
+            description: 'Thamthaen — Thai social media content generation platform',
           },
         });
       }

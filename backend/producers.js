@@ -9,7 +9,7 @@ import { RATE } from './config/limits.js';
 // เดิมไม่มี 'อาหารสัตว์เลี้ยง'/'สินค้าดิจิทัล' ทั้งที่เพิ่มเข้า CATEGORIES ฝั่งผู้บริโภคแล้ว
 // (ConsumerPortalPage.jsx) — ทำให้ผู้ผลิตสินค้ากลุ่มนี้ที่สมัครผ่าน /join ไม่มีหมวดให้เลือกตรง
 // ต้องเลือก 'อื่นๆ' ทั้งที่ผู้บริโภคเลือกหมวดที่ถูกต้องได้แล้ว
-const CATEGORIES = ['OTOP', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'เฟอร์นิเจอร์', 'เกษตร', 'อาหารสัตว์เลี้ยง', 'สินค้าดิจิทัล', 'อื่นๆ'];
+const CATEGORIES = ['งานฝีมือ', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'เฟอร์นิเจอร์', 'เกษตร', 'อาหารสัตว์เลี้ยง', 'สินค้าดิจิทัล', 'อื่นๆ'];
 const clip = (s, n = 300) => (typeof s === 'string' ? s.replace(/<[^>]*>/g, '').trim().slice(0, n) : '');
 const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s || '');
 
@@ -44,7 +44,7 @@ export function createProducers(dataDir) {
       contact_name: clip(input.contact_name, 80),
       phone: clip(input.phone, 40),
       website: clip(input.website, 120),
-      category: CATEGORIES.includes(input.category) ? input.category : 'อื่นๆ',
+      category: CATEGORIES.includes(input.category) ? input.category : (input.category === 'OTOP' ? 'งานฝีมือ' : 'อื่นๆ'),
       description: clip(input.description, 500),
       product_name: clip(input.product_name, 120),
       price: Number(input.price) > 0 ? Number(input.price) : null,

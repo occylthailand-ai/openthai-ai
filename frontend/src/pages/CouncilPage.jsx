@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { apiUrl } from '../apiBase';
 
-// ── OpenThaiAi Council — ห้องที่ AI 3 เจ้าช่วยกันวิเคราะห์ + สังเคราะห์ข้อสรุป ─────
+// ── ทำแทน Council — ห้องที่ AI 3 เจ้าช่วยกันวิเคราะห์ + สังเคราะห์ข้อสรุป ─────
 // Claude (Anthropic) · Gemini (Google) · Grok (xAI) วิเคราะห์เรื่องเดียวกัน แล้วสรุปร่วม
 
 const SAMPLE_TOPICS = [
-  'ทำยังไงให้ OpenThaiAi เป็นที่ยอมรับในตลาดโลก',
+  'ทำยังไงให้ ทำแทน เป็นที่ยอมรับในตลาดโลก',
   'จะหารายได้ ฿1,000/วันจากระบบ affiliate อย่างยั่งยืนได้อย่างไร',
   'ฟีเจอร์ไหนควรทำต่อเพื่อให้แพลตฟอร์มโตเร็วที่สุด',
 ];
@@ -89,7 +89,7 @@ export default function CouncilPage() {
     <div style={{ minHeight: '100vh', background: bg, color: '#fff', fontFamily: 'system-ui, sans-serif' }}>
       <div style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', padding: '16px 24px', display: 'flex', alignItems: 'center', gap: '12px' }}>
         <button onClick={() => navigate(-1)} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer' }}>← กลับ</button>
-        <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>🏛️ OpenThaiAi Council</h1>
+        <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>🏛️ Thamthaen Council</h1>
       </div>
 
       <div style={{ maxWidth: '760px', margin: '0 auto', padding: '24px 20px', display: 'grid', gap: '18px' }}>

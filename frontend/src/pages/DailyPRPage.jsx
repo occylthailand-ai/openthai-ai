@@ -20,16 +20,16 @@ const DAYS_TH   = ['อา','จ','อ','พ','พฤ','ศ','ส'];
 // December 2026 preset topics
 const DEC_PRESETS = {
   '2026-12-01': { topic: 'เริ่มต้น December Campaign — 20 วันสู่ Launch Day', event_type: 'countdown' },
-  '2026-12-05': { topic: 'วันพ่อแห่งชาติ — Openthai.ai ขอบคุณทุกครอบครัว', event_type: 'holiday' },
+  '2026-12-05': { topic: 'วันพ่อแห่งชาติ — ทำแทน ขอบคุณทุกครอบครัว', event_type: 'holiday' },
   '2026-12-10': { topic: 'วันรัฐธรรมนูญ — AI เพื่อทุกคน', event_type: 'holiday' },
   '2026-12-15': { topic: 'Countdown 5 วัน สู่ Launch Day 20/12', event_type: 'countdown' },
   '2026-12-18': { topic: 'เปิดตัว Early Access — สมัครก่อนได้ก่อน', event_type: 'promotion' },
-  '2026-12-19': { topic: 'ก่อน Launch 1 วัน — ความพร้อมของ Openthai.ai', event_type: 'countdown' },
-  '2026-12-20': { topic: '🚀 LAUNCH DAY — Openthai.ai v10.0 · 18 Skills เปิดตัวอย่างเป็นทางการ', event_type: 'launch' },
+  '2026-12-19': { topic: 'ก่อน Launch 1 วัน — ความพร้อมของ ทำแทน', event_type: 'countdown' },
+  '2026-12-20': { topic: '🚀 LAUNCH DAY — ทำแทน v10.0 · 18 Skills เปิดตัวอย่างเป็นทางการ', event_type: 'launch' },
   '2026-12-21': { topic: 'วันแรกหลัง Launch — สรุปผลและขอบคุณทุกท่าน', event_type: 'content' },
-  '2026-12-24': { topic: 'Christmas Eve — สุขสันต์วันคริสต์มาส จาก Openthai.ai', event_type: 'holiday' },
+  '2026-12-24': { topic: 'Christmas Eve — สุขสันต์วันคริสต์มาส จาก ทำแทน', event_type: 'holiday' },
   '2026-12-25': { topic: 'Merry Christmas — โปรพิเศษสุดท้ายปี', event_type: 'promotion' },
-  '2026-12-31': { topic: 'ส่งท้ายปี 2026 — ขอบคุณที่ไว้วางใจ Openthai.ai', event_type: 'holiday' },
+  '2026-12-31': { topic: 'ส่งท้ายปี 2026 — ขอบคุณที่ไว้วางใจ ทำแทน', event_type: 'holiday' },
 };
 
 // ─── Shared styles ────────────────────────────────────────────────────────────
@@ -82,8 +82,8 @@ function TabGenerate({ plan, onPlanSave }) {
   const today = new Date();
   const [form, setForm] = useState({
     date: '2026-12-20',
-    topic: '🚀 LAUNCH DAY — Openthai.ai v10.0 · 18 Skills เปิดตัวอย่างเป็นทางการ',
-    product: 'Openthai.ai',
+    topic: '🚀 LAUNCH DAY — ทำแทน v10.0 · 18 Skills เปิดตัวอย่างเป็นทางการ',
+    product: 'Thamthaen',
     event_type: 'launch',
     channels: ['Facebook', 'TikTok', 'LINE', 'X', 'Email'],
     tone: 'สนุก/กระตุ้น',
@@ -149,7 +149,7 @@ function TabGenerate({ plan, onPlanSave }) {
           <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-2)', gap: 12 }}>
             <div>
               <label style={s.label}>สินค้า / แบรนด์</label>
-              <input style={s.input} placeholder="Openthai.ai" value={form.product} onChange={e => setForm(f => ({ ...f, product: e.target.value }))} />
+              <input style={s.input} placeholder="Thamthaen" value={form.product} onChange={e => setForm(f => ({ ...f, product: e.target.value }))} />
             </div>
             <div>
               <label style={s.label}>กลุ่มเป้าหมาย</label>
@@ -466,7 +466,7 @@ function TabBulk({ plan, onPlanSave }) {
       try {
         const res = await fetch(apiUrl('/api/pr/daily-content'), {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ date, ...preset, product: 'Openthai.ai', tone: 'สนุก/กระตุ้น', audience: 'นักการตลาด, Creator ไทย' }),
+          body: JSON.stringify({ date, ...preset, product: 'ทำแทน', tone: 'สนุก/กระตุ้น', audience: 'นักการตลาด, Creator ไทย' }),
         });
         const d = await res.json();
         newResults[date] = d;
@@ -585,7 +585,7 @@ export default function DailyPRPage() {
 
   // Load plan from API
   useEffect(() => {
-    document.title = 'Daily PR — Openthai.ai';
+    document.title = 'Daily PR — Thamthaen';
     fetch(apiUrl('/api/pr/daily-plan'))
       .then(r => r.json())
       .then(d => { if (d.plan) setPlan(d.plan); })

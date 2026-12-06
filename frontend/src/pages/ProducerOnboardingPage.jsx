@@ -48,7 +48,7 @@ export default function ProducerOnboardingPage() {
       <div className="bg-white rounded-2xl shadow-xl p-10 max-w-md text-center">
         <div className="text-6xl mb-4">✅</div>
         <h2 className="text-2xl font-bold text-green-700 mb-2">ลงทะเบียนสำเร็จ!</h2>
-        <p className="text-gray-600 mb-2">ทีมงาน OpenThai.ai จะติดต่อกลับภายใน 24 ชั่วโมง</p>
+        <p className="text-gray-600 mb-2">ทีมงาน ทำแทน จะติดต่อกลับภายใน 24 ชั่วโมง</p>
         <p className="text-sm text-gray-400">เพื่อช่วยนำข้อมูลสินค้าของท่านเข้าสู่แพลตฟอร์ม</p>
         <div className="mt-6 p-4 bg-green-50 rounded-xl text-sm text-green-700">
           📱 LINE: <strong>@326gwipr</strong><br/>
@@ -196,7 +196,7 @@ export default function ProducerOnboardingPage() {
         </div>
 
         <p className="text-center text-xs text-gray-400 mt-4">
-          OpenThai.ai © 2026 | ข้อมูลของท่านปลอดภัยตาม PDPA
+          ทำแทน © 2026 | ข้อมูลของท่านปลอดภัยตาม PDPA
         </p>
       </div>
 

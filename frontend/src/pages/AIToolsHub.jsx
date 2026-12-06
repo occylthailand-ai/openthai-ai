@@ -244,7 +244,7 @@ const AIToolsHub = () => {
         <div className="hub-content">
           <div className="hub-hero">
             <h1 className="hub-hero-title">16-Skills AI Framework<br /><span style={{ color: '#a5b4fc' }}>พัฒนาเฉพาะสำหรับสินค้าไทย</span></h1>
-            <p className="hub-hero-sub">ระบบ AI ของ Openthai.ai ถูกออกแบบมาเพื่อเข้าใจสินค้า วัฒนธรรม และตลาดไทยอย่างลึกซึ้ง · S10–S16 ใหม่ล่าสุด</p>
+            <p className="hub-hero-sub">ระบบ AI ของ ทำแทน ถูกออกแบบมาเพื่อเข้าใจสินค้า วัฒนธรรม และตลาดไทยอย่างลึกซึ้ง · S10–S16 ใหม่ล่าสุด</p>
             <div style={{ marginTop: 16 }}>
               <button
                 onClick={() => navigate('/skills')}

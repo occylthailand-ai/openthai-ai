@@ -29,7 +29,7 @@
 
   <!-- Badge pill -->
   <rect x="80" y="72" width="300" height="44" rx="22" fill="url(#pill)" stroke="#fe2c55" stroke-opacity="0.4" stroke-width="1"/>
-  <text x="230" y="100" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fca5a5" text-anchor="middle">🇹🇭 AI ไทยแท้ • OpenThai AI</text>
+  <text x="230" y="100" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#fca5a5" text-anchor="middle">🇹🇭 AI ไทยแท้ • ทำแทน</text>
 
   <!-- Main headline -->
   <text x="80" y="200" font-family="Arial,'Sarabun',sans-serif" font-size="72" font-weight="900" fill="white">สร้างคอนเทนต์ TikTok</text>
@@ -100,7 +100,7 @@
       <rect y="26" width="96" height="26" rx="13" fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/>
       <text x="48" y="44" font-family="Arial,sans-serif" font-size="12" fill="#a5b4fc" text-anchor="middle">#ผ้าไหม</text>
       <rect x="106" y="26" width="72" height="26" rx="13" fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/>
-      <text x="142" y="44" font-family="Arial,sans-serif" font-size="12" fill="#a5b4fc" text-anchor="middle">#OTOP</text>
+      <text x="142" y="44" font-family="Arial,sans-serif" font-size="12" fill="#a5b4fc" text-anchor="middle">#ของขวัญ</text>
       <rect x="188" y="26" width="100" height="26" rx="13" fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/>
       <text x="238" y="44" font-family="Arial,sans-serif" font-size="12" fill="#a5b4fc" text-anchor="middle">#สินค้าไทย</text>
       <rect x="298" y="26" width="102" height="26" rx="13" fill="rgba(99,102,241,0.15)" stroke="rgba(99,102,241,0.3)" stroke-width="1"/>

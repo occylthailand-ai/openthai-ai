@@ -5,17 +5,17 @@ import { apiUrl } from '../../apiBase';
 const T = {
   th: {
     title: 'ทางเข้ามูลนิธิเพื่อสังคม',
-    sub: 'OpenThai.ai แบ่งปันกำไรให้มูลนิธิช่วยเหลือผู้ยากไร้เมื่อกำไรรวมเกิน 10 ล้านบาท',
+    sub: 'ทำแทน แบ่งปันกำไรให้มูลนิธิช่วยเหลือผู้ยากไร้เมื่อกำไรรวมเกิน 10 ล้านบาท',
     badge: '⚡ เปิดใช้งานอัตโนมัติเมื่อกำไร > 10,000,000 ฿',
-    how: ['OpenThai.ai สร้างกำไรรวมเกิน 10 ล้านบาท','ระบบโอนเงินอัตโนมัติ 5% ของกำไรส่วนเกินไปยังกองทุนมูลนิธิ','มูลนิธิที่ลงทะเบียนไว้จะได้รับการจัดสรรตามสัดส่วน','โปร่งใส ตรวจสอบได้ผ่าน Dashboard'],
+    how: ['ทำแทน สร้างกำไรรวมเกิน 10 ล้านบาท','ระบบโอนเงินอัตโนมัติ 5% ของกำไรส่วนเกินไปยังกองทุนมูลนิธิ','มูลนิธิที่ลงทะเบียนไว้จะได้รับการจัดสรรตามสัดส่วน','โปร่งใส ตรวจสอบได้ผ่าน Dashboard'],
     benefits: ['รับเงินสนับสนุนอัตโนมัติ','เข้าถึง AI tools ฟรีสำหรับงานสังคม','ร่วมโครงการ AI เพื่อผู้ยากไร้','รายงานโปร่งใสทุกไตรมาส'],
     form: { name:'ชื่อมูลนิธิ', reg:'เลขทะเบียนมูลนิธิ', country:'ประเทศ', focus:'กลุ่มเป้าหมายที่ช่วยเหลือ', contact:'ชื่อผู้ติดต่อ', email:'อีเมล', submit:'ลงทะเบียนมูลนิธิ', ok:'ลงทะเบียนเรียบร้อย! จะได้รับการแจ้งเตือนเมื่อกองทุนเปิดใช้งาน' },
   },
   en: {
     title: 'Foundation & NGO Portal',
-    sub: 'OpenThai.ai shares profits with poverty-relief foundations when cumulative profit exceeds 10M THB',
+    sub: 'Thamthaen shares profits with poverty-relief foundations when cumulative profit exceeds 10M THB',
     badge: '⚡ Auto-activated when profit > 10,000,000 THB',
-    how: ['OpenThai.ai cumulative profit exceeds 10M THB','System auto-transfers 5% of excess profit to foundation fund','Registered foundations receive proportional allocation','Fully transparent — auditable via Dashboard'],
+    how: ['Thamthaen cumulative profit exceeds 10M THB','System auto-transfers 5% of excess profit to foundation fund','Registered foundations receive proportional allocation','Fully transparent — auditable via Dashboard'],
     benefits: ['Automatic financial support','Free AI tools for social work','Participation in AI-for-poverty programs','Quarterly transparent reports'],
     form: { name:'Foundation Name', reg:'Registration Number', country:'Country', focus:'Target Beneficiaries', contact:'Contact Person', email:'Email', submit:'Register Foundation', ok:'Registered! You will be notified when the fund activates.' },
   },

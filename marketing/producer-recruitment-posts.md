@@ -1,4 +1,7 @@
 # 📣 Producer Recruitment — Marketing Content
+
+> ⚠️ **เอกสารเก่า (ก่อนรีแบรนด์เป็น ทำแทน / Thamthaen, ธ.ค. 2569):** เนื้อหานี้อ้างอิงชื่อเดิมและกลุ่มเป้าหมาย OTOP/SME ซึ่งเลิกใช้แล้ว — ห้ามนำไปโพสต์/ใช้ภายนอก ดูชื่อและกลุ่มเป้าหมายปัจจุบันที่ `docs/BRAND.md`
+
 ## OpenThai.ai | ลงทะเบียน: openthai-ai.com/producer
 
 ---

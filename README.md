@@ -1,7 +1,15 @@
-# 🇹🇭 OpenThaiAi
+# 🇹🇭 Thamthaen (ทำแทน)
 
-**แพลตฟอร์ม AI สำหรับ SME ไทย — ตั้งแต่สร้างคอนเทนต์/การตลาดด้วย AI ไปจนถึง
-ระบบสั่งซื้อ ผู้ผลิต Affiliate และคนกลาง ครบวงจร**
+**ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ**
+
+Thamthaen is a Thai-language assistant in LINE for individuals — starting with
+helping people think through and pick gifts. The codebase also contains the
+earlier content/commerce tools listed below.
+
+> Naming note: the product is now called **Thamthaen / ทำแทน**. The repository,
+> Vercel project, production URL (`openthai-ai.vercel.app`), package names,
+> env vars, DB tables and API routes intentionally still use `openthai-ai`
+> identifiers so nothing breaks.
 
 > เนื้อหาในไฟล์นี้ตรวจสอบกับโค้ดจริงในเซสชันนี้ (2026-07-02) — สำหรับสถานะแบบละเอียด
 > (จำนวน skill/route/module จริง, env var, migration) ดู `PROJECT_STATUS.md`
@@ -14,7 +22,7 @@
 
 - 🧠 **35 AI Skills** — สร้างคอนเทนต์ TikTok, วิเคราะห์เทรนด์, SEO, sentiment,
   live-selling script, sales conversion engine ฯลฯ ผ่าน Claude/Gemini API จริง
-- 🤝 **ระบบสมาชิก 5 กลุ่ม** — ผู้ผลิต, ผู้บริโภค, คนกลาง/ตัวแทนจำหน่าย, สินค้า, Affiliate
+- 🤝 **ระบบสมาชิก (โค้ดเดิม)** — ผู้บริโภค, คนกลาง/ตัวแทนจำหน่าย, สินค้า, Affiliate
   (สมัครจริงผ่าน `/portals/*`, เก็บข้อมูลจริงใน Supabase)
 - 🛒 **ระบบสั่งซื้อ + ข้อพิพาท** — ติดตามสถานะจัดส่ง, เปิดข้อพิพาทพร้อม AI ช่วยแนะนำ,
   ผู้ดูแลระบบตัดสินใจสุดท้าย
@@ -91,4 +99,4 @@ openthai-ai/
 
 ## 📜 License
 
-© 2026 OpenThaiAi
+© 2026 Thamthaen

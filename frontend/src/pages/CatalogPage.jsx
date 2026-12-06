@@ -10,7 +10,7 @@ export default function CatalogPage() {
   const [order, setOrder] = useState(null);
 
   useEffect(() => {
-    document.title = 'ตลาดสินค้าไทย — Openthai.ai';
+    document.title = 'ตลาดสินค้าไทย — ทำแทน';
     fetch(apiUrl('/api/catalog')).then(r => r.json()).then(d => setProducts(d.products || [])).catch(() => setProducts([]));
   }, []);
 
@@ -20,8 +20,6 @@ export default function CatalogPage() {
         <button onClick={() => navigate('/')} style={navBtn}>{t('mk.nav.home')}</button>
         <span style={{ flex: 1 }} />
         <button onClick={() => navigate('/track')} style={navBtn}>{t('mk.nav.track')}</button>
-        <button onClick={() => navigate('/find-producers')} style={navBtn}>{t('mk.nav.find')}</button>
-        <button onClick={() => navigate('/join')} style={navBtn}>{t('mk.nav.sell')}</button>
       </nav>
 
       <section style={{ textAlign: 'center', padding: '48px 5% 24px' }}>
@@ -37,7 +35,6 @@ export default function CatalogPage() {
             <div style={{ fontSize: 44, marginBottom: 10 }}>🏭</div>
             <div style={{ fontWeight: 700, marginBottom: 6 }}>{t('mk.cat.empty.title')}</div>
             <p style={{ color: '#64748b', fontSize: 14, marginBottom: 18 }}>{t('mk.cat.empty.desc')}</p>
-            <button onClick={() => navigate('/join')} style={primaryBtn}>{t('mk.cat.empty.cta')}</button>
           </div>
         )}
         {products && products.length > 0 && (

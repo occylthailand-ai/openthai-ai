@@ -1,4 +1,4 @@
-// Guards the OpenThaiAi assistant voice: polite particle is ครับ, never ค่ะ/คะ.
+// Guards the Thamthaen (ทำแทน) assistant voice: polite particle is ครับ, never ค่ะ/คะ.
 // Run: node --test backend/middleware/__tests__/assistant-voice.test.mjs
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ const FILES = [
   '../frontend/src/pages/AffiliateDashboard.jsx',
 ];
 
-describe('OpenThaiAi assistant voice uses ครับ', () => {
+describe('Thamthaen assistant voice uses ครับ', () => {
   const chat = read('server.js');
 
   it('CHAT_SYSTEM requires ครับ and forbids ค่ะ/คะ', () => {

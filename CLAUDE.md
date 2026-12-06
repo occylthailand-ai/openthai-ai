@@ -1,7 +1,7 @@
 # Standing priority for this repo
 
 Every request in this repo, even when unstated, should be read against this
-goal: make OpenThaiAi a complete, useful, accessible platform — genuinely
+goal: make Thamthaen (ทำแทน, formerly OpenThaiAi) a complete, useful, accessible platform — genuinely
 beneficial to the people who actually use it, not just impressive-sounding.
 
 ## What that does NOT mean
@@ -76,7 +76,7 @@ before touching that area:
 
 | # | กลุ่ม | ครอบคลุม | Agent เจ้าของ |
 |---|---|---|---|
-| 1 | **ผู้ผลิต** | เกษตรกร โรงงาน OTOP วิสาหกิจชุมชน ผู้แปรรูป R&D | `producer-agent` |
+| 1 | **ผู้ผลิต** | เกษตรกร โรงงาน ผู้ผลิตรายย่อย วิสาหกิจชุมชน ผู้แปรรูป R&D | `producer-agent` |
 | 2 | **คนกลางทุกประเภท** | เทรดเดอร์ ยี่ปั๊ว-ซาปั๊ว ตัวแทนจำหน่าย นายหน้า ชิปปิ้ง โลจิสติกส์ ผู้นำเข้า-ส่งออก คลังสินค้า | `intermediary-agent` |
 | 3 | **แพลตฟอร์ม** | ตัวระบบ OpenThai.ai เอง + ร้านค้าออนไลน์ มาร์เก็ตเพลส Affiliate Creator | `platform-agent` |
 | 4 | **ผู้บริโภค** | ประชาชนทั่วไป ผู้ใช้สิทธิสวัสดิการ ผู้บริโภคที่ถูกละเมิดสิทธิ์ | `consumer-agent` |

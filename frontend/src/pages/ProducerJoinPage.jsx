@@ -3,19 +3,19 @@ import { useNavigate } from 'react-router-dom';
 import { apiUrl } from '../apiBase';
 import { useLang } from '../i18n';
 
-const FALLBACK_CATS = ['OTOP', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'เฟอร์นิเจอร์', 'เกษตร', 'อื่นๆ'];
+const FALLBACK_CATS = ['งานฝีมือ', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'เฟอร์นิเจอร์', 'เกษตร', 'อื่นๆ'];
 
 export default function ProducerJoinPage() {
   const navigate = useNavigate();
   const { t } = useLang();
   const [cats, setCats] = useState(FALLBACK_CATS);
-  const [form, setForm] = useState({ company: '', contact_name: '', email: '', phone: '', website: '', category: 'OTOP', product_name: '', price: '', stock: '', description: '' });
+  const [form, setForm] = useState({ company: '', contact_name: '', email: '', phone: '', website: '', category: 'งานฝีมือ', product_name: '', price: '', stock: '', description: '' });
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState('');
 
   useEffect(() => {
-    document.title = 'ผู้ผลิต/แบรนด์ มาสังกัด — Openthai.ai';
+    document.title = 'ผู้ผลิต/แบรนด์ มาสังกัด — ทำแทน';
     fetch(apiUrl('/api/producers/categories')).then(r => r.json()).then(d => { if (d.success) setCats(d.categories); }).catch(() => {});
   }, []);
 

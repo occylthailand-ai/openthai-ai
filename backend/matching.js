@@ -20,23 +20,28 @@ const ALL_VALID_TYPES = ['B2B', 'B2C', 'B2G', 'B2B2C', 'C2B', 'G2G', 'G2B', 'all
 
 // หมวดหมู่ที่ "ใกล้เคียงกัน" — ถ้าไม่ตรงแน่นะจะได้คะแนนบางส่วน
 const RELATED_CATEGORIES = {
-  'อาหาร':       ['เครื่องดื่ม', 'สมุนไพร', 'OTOP', 'เกษตร'],
-  'เครื่องดื่ม': ['อาหาร', 'สมุนไพร', 'OTOP'],
-  'สมุนไพร':     ['ความงาม', 'อาหาร', 'เกษตร', 'OTOP'],
+  'อาหาร':       ['เครื่องดื่ม', 'สมุนไพร', 'งานฝีมือ', 'เกษตร'],
+  'เครื่องดื่ม': ['อาหาร', 'สมุนไพร', 'งานฝีมือ'],
+  'สมุนไพร':     ['ความงาม', 'อาหาร', 'เกษตร', 'งานฝีมือ'],
   'ความงาม':     ['สมุนไพร', 'สิ่งทอ'],
-  'สิ่งทอ':      ['เครื่องประดับ', 'ความงาม', 'OTOP'],
-  'เครื่องประดับ': ['สิ่งทอ', 'OTOP'],
-  'เฟอร์นิเจอร์': ['OTOP'],
-  'เกษตร':       ['อาหาร', 'สมุนไพร', 'OTOP', 'อาหารสัตว์เลี้ยง'],
-  'OTOP':        ['อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องประดับ', 'เฟอร์นิเจอร์'],
+  'สิ่งทอ':      ['เครื่องประดับ', 'ความงาม', 'งานฝีมือ'],
+  'เครื่องประดับ': ['สิ่งทอ', 'งานฝีมือ'],
+  'เฟอร์นิเจอร์': ['งานฝีมือ'],
+  'เกษตร':       ['อาหาร', 'สมุนไพร', 'งานฝีมือ', 'อาหารสัตว์เลี้ยง'],
+  'งานฝีมือ':        ['อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องประดับ', 'เฟอร์นิเจอร์'],
 };
 
-function categoryScore(producerCat, leadData) {
+// แถวเก่าใน DB อาจยังมี category = 'OTOP' (ก่อนรีแบรนด์) — ถือเป็น 'งานฝีมือ' เพื่อให้จับคู่ได้เหมือนเดิม
+const LEGACY_CATEGORY_ALIASES = { 'OTOP': 'งานฝีมือ' };
+const normCat = (c) => LEGACY_CATEGORY_ALIASES[c] || c;
+
+function categoryScore(rawProducerCat, leadData) {
+  const producerCat = normCat(rawProducerCat);
   const interests = [
     leadData.category, leadData.business_type,
     leadData.interest, leadData.product_interest,
     leadData.sector,
-  ].filter(Boolean).map(s => s.toString().trim());
+  ].filter(Boolean).map(s => normCat(s.toString().trim()));
 
   if (interests.some(i => i === producerCat)) return 10;
   const related = RELATED_CATEGORIES[producerCat] || [];

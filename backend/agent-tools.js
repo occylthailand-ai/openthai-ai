@@ -1,6 +1,6 @@
 // ── Agent Tools — Thai Function Calling schema, wired to real backend functions ──
 // Uses Claude/Gemini's *native* tool-use APIs (no fine-tuning — see DECISIONS_LOG.md,
-// "OpenThaiAi described as a foundation-model / tokenizer project" for why that's not
+// "Thamthaen described as a foundation-model / tokenizer project" for why that's not
 // how this works). Tools are deliberately narrow: read-only lookups that reuse
 // existing contact-verified public endpoints, plus one write path (trigger_automation)
 // that only fires pre-registered webhooks — the model picks an event name/payload,
@@ -36,7 +36,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: 'list_skills',
-    description: 'แสดงรายการทักษะ AI (Skills) ที่ OpenThaiAi มีให้ใช้งานจริงตอนนี้ กรองตามหมวดหมู่ได้ — ใช้เมื่อผู้ใช้ถามว่า OpenThaiAi ทำอะไรได้บ้าง',
+    description: 'แสดงรายการทักษะ AI (Skills) ที่ ทำแทน มีให้ใช้งานจริงตอนนี้ กรองตามหมวดหมู่ได้ — ใช้เมื่อผู้ใช้ถามว่า ทำแทน ทำอะไรได้บ้าง',
     input_schema: {
       type: 'object',
       properties: {

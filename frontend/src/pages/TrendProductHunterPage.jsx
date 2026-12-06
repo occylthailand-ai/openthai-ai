@@ -137,7 +137,7 @@ export default function TrendProductHunterPage() {
   }, []);
 
   useEffect(() => {
-    document.title = '🔥 Trend Product Hunter — OpenThai.ai';
+    document.title = '🔥 Trend Product Hunter — Thamthaen';
     fetchTrends();
   }, []);
 
@@ -279,7 +279,7 @@ export default function TrendProductHunterPage() {
         )}
 
         <div style={{ textAlign: 'center', marginTop: 24, color: '#334155', fontSize: 12 }}>
-          OpenThai.ai Trend Product Hunter v1.0 · AI วิเคราะห์ทุกชั่วโมง · ข้อมูลอ้างอิงจาก Claude AI
+          ทำแทน Trend Product Hunter v1.0 · AI วิเคราะห์ทุกชั่วโมง · ข้อมูลอ้างอิงจาก Claude AI
         </div>
       </div>
     </div>

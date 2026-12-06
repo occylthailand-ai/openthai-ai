@@ -1,4 +1,4 @@
-﻿// Openthai.ai — Omise Payment System
+﻿// Thamthaen — Omise Payment System
 // PromptPay QR · Credit Card · Subscription Billing
 // Docs: https://docs.opn.ooo/
 

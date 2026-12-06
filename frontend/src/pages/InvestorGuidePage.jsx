@@ -9,7 +9,7 @@ const RISK_OPTIONS = [
 const GOALS = [
   { key: 'passive_income', label: '💰 รายได้ passive', desc: 'รายได้ประจำโดยไม่ต้องทำงาน' },
   { key: 'capital_growth', label: '📈 เพิ่มทุน', desc: 'ให้เงินงอกเงย long-term' },
-  { key: 'business_partner', label: '🤝 ร่วมทุนธุรกิจ', desc: 'เป็นพาร์ทเนอร์กับ OpenThai.ai' },
+  { key: 'business_partner', label: '🤝 ร่วมทุนธุรกิจ', desc: 'เป็นพาร์ทเนอร์กับ ทำแทน' },
 ];
 
 export default function InvestorGuidePage() {
@@ -48,7 +48,7 @@ export default function InvestorGuidePage() {
         <a href="/" style={{ border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, padding: '6px 14px', color: '#94a3b8', fontSize: 13, textDecoration: 'none' }}>← กลับ</a>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 15, fontWeight: 800 }}>💎 Smart Investor Guide</div>
-          <div style={{ fontSize: 11, color: '#64748b' }}>ช่องทางลงทุนใน OpenThai.ai สำหรับคนมีทุน</div>
+          <div style={{ fontSize: 11, color: '#64748b' }}>ช่องทางลงทุนใน ทำแทน สำหรับคนมีทุน</div>
         </div>
       </header>
 

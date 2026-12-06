@@ -911,7 +911,7 @@ function TabPromptBuilder() {
           <div>
             <label style={labelSt}>เป้าหมาย / สิ่งที่ต้องการให้ AI ทำ *</label>
             <textarea style={{ ...inputSt, height: 100, resize: 'vertical' }}
-              placeholder="เช่น: เขียน caption ขายสินค้าไทยบน TikTok ที่ดึงดูดและกระตุ้นการซื้อ หรือ วิเคราะห์จุดแข็ง-จุดอ่อนของธุรกิจ SME ไทย..."
+              placeholder="เช่น: เขียน caption ขายสินค้าไทยบน TikTok ที่ดึงดูดและกระตุ้นการซื้อ หรือ วิเคราะห์จุดแข็ง-จุดอ่อนของร้านค้าเล็ก ๆ ไทย..."
               value={form.goal} onChange={e => setForm(f => ({ ...f, goal: e.target.value }))} />
           </div>
 

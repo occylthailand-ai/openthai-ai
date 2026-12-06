@@ -327,7 +327,7 @@ export default function WorkflowMonitorPage() {
         </div>
 
         <div style={{ textAlign: 'center', marginTop: 20, color: '#334155', fontSize: 12 }}>
-          OpenThai.ai Workflow Monitor v2.3 · Auto Bug Hunter ทุก 5 นาที · backend: openthai-ai-1.onrender.com
+          ทำแทน Workflow Monitor v2.3 · Auto Bug Hunter ทุก 5 นาที · backend: openthai-ai-1.onrender.com
         </div>
       </div>
     </div>
