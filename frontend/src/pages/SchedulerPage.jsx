@@ -12,7 +12,7 @@ const PLATFORMS = [
   { id: 'linkedin',  icon: '💼',  label: 'LinkedIn',  color: '#0a66c2' },
 ];
 
-const AUDIENCES = ['ผู้ผลิต','ผู้ขาย','ผู้บริโภค','ตัวแทนจำหน่าย','ตัวแทนข้ามชาติ','SME ไทย','เกษตรกรรม'];
+const AUDIENCES = ['ผู้ผลิต','ผู้ขาย','ผู้บริโภค','ตัวแทนจำหน่าย','ตัวแทนข้ามชาติ','เกษตรกรรม'];
 const STATUS_COLOR = { pending: '#f59e0b', published: '#10b981', cancelled: '#ef4444' };
 const STATUS_LABEL = { pending: '⏳ รอโพสต์', published: '✅ โพสต์แล้ว', cancelled: '❌ ยกเลิก' };
 

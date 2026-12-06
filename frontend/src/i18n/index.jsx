@@ -62,7 +62,7 @@ const translations = {
     'demo.caption.label': '📝 Caption พร้อมโพสต์',
     'demo.caption.text': '✨ ผ้าไหมอุบล — สิ่งทอไทยที่ UNESCO รับรอง||💯 ทออย่างพิถีพิถัน ใช้ได้หลายร้อยปี||🚚 ส่งฟรีทั่วไทย • สั่งได้ใน Bio!',
     'demo.hashtags.label': '#️⃣ Hashtags',
-    'demo.hashtags': ['#ผ้าไหม', '#OTOP', '#สินค้าไทย', '#ของดีบ้านเรา', '#TikTokShop', '#ภูมิปัญญาไทย', '#Openthai.ai'],
+    'demo.hashtags': ['#ผ้าไหม', '#สินค้าไทย', '#ของดีบ้านเรา', '#TikTokShop', '#ภูมิปัญญาไทย', '#Openthai.ai'],
     // how it works
     'how.badge': 'วิธีใช้งาน',
     'how.title': 'สร้างคอนเทนต์ใน 4 ขั้นตอน',
@@ -87,9 +87,7 @@ const translations = {
     'reviews.badge': 'รีวิว',
     'reviews.title': 'Creator ไทยพูดว่า...',
     'reviews': [
-      { name: 'คุณแพร', role: 'เจ้าของร้าน OTOP ขอนแก่น', stars: 5, text: 'ก่อนหน้านี้เขียนแคปชั่นนึงใช้เวลา 30 นาที ตอนนี้ 10 วินาที ยอดขายดีขึ้น 3 เท่า!' },
       { name: 'คุณมิน', role: 'TikTok Creator 50k followers', stars: 5, text: 'สคริปต์ที่ได้เป็นภาษาไทยธรรมชาติมาก ไม่ได้ดูออกว่า AI เขียน คนดูรู้สึกจริง' },
-      { name: 'คุณโจ', role: 'SME เชียงใหม่', stars: 5, text: 'ทดลองฟรี 3 ครั้งแล้วสมัคร Pro ทันที คุ้มมากครับ ใช้ทุกวัน' },
     ],
     // pricing
     'pricing.badge': 'ราคา',
@@ -154,7 +152,7 @@ const translations = {
     'mk.nav.market': '🛒 ตลาดสินค้า',
     'mk.nav.aff': '💰 Affiliate',
     'mk.nav.find': '🔎 ค้นหาผู้ผลิต',
-    'mk.join.badge': '🏭 สำหรับผู้ผลิต / แบรนด์ / OTOP',
+    'mk.join.badge': '🏭 สำหรับผู้ผลิต / แบรนด์',
     'mk.join.title': 'เอาสินค้าคุณมาขายกับครีเอเตอร์ทั่วไทย',
     'mk.join.sub': 'สังกัด Openthai.ai ฟรี — ให้ครีเอเตอร์กว่า 1,200 คนช่วยสร้างคอนเทนต์ + ดันยอดขายสินค้าคุณ จ่ายค่าคอมเฉพาะเมื่อขายได้',
     'mk.join.vp1': '📣 ครีเอเตอร์ช่วยโปรโมต',
@@ -305,7 +303,7 @@ const translations = {
     'demo.caption.label': '📝 Ready-to-post caption',
     'demo.caption.text': '✨ Ubon silk — Thai textile recognized by UNESCO||💯 Meticulously woven, lasts for centuries||🚚 Free shipping nationwide • Order in Bio!',
     'demo.hashtags.label': '#️⃣ Hashtags',
-    'demo.hashtags': ['#ThaiSilk', '#OTOP', '#ThaiProducts', '#LocalGems', '#TikTokShop', '#ThaiCraft', '#Openthai.ai'],
+    'demo.hashtags': ['#ThaiSilk', '#ThaiProducts', '#LocalGems', '#TikTokShop', '#ThaiCraft', '#Openthai.ai'],
     'how.badge': 'How it works',
     'how.title': 'Create content in 4 steps',
     'steps': [
@@ -327,9 +325,7 @@ const translations = {
     'reviews.badge': 'Reviews',
     'reviews.title': 'Thai creators say...',
     'reviews': [
-      { name: 'Prae', role: 'OTOP shop owner, Khon Kaen', stars: 5, text: 'A caption used to take me 30 minutes. Now it\'s 10 seconds — and sales tripled!' },
       { name: 'Min', role: 'TikTok creator, 50k followers', stars: 5, text: 'The scripts read like natural Thai. You can\'t tell AI wrote them — viewers feel it\'s real.' },
-      { name: 'Joe', role: 'SME, Chiang Mai', stars: 5, text: 'Tried 3 free generations and subscribed to Pro right away. So worth it — I use it daily.' },
     ],
     'pricing.badge': 'Pricing',
     'pricing.title': 'Pick the plan that fits',
@@ -391,7 +387,7 @@ const translations = {
     'mk.nav.market': '🛒 Marketplace',
     'mk.nav.aff': '💰 Affiliate',
     'mk.nav.find': '🔎 Find producers',
-    'mk.join.badge': '🏭 For producers / brands / OTOP',
+    'mk.join.badge': '🏭 For producers / brands',
     'mk.join.title': 'Sell your products with creators across Thailand',
     'mk.join.sub': 'Join Openthai.ai free — 1,200+ creators make content & drive sales for your products. Pay commission only when you sell.',
     'mk.join.vp1': '📣 Creators promote you',
@@ -542,7 +538,7 @@ const translations = {
     'demo.caption.label': '📝 可直接发布的文案',
     'demo.caption.text': '✨ 乌汶丝绸 — 获 UNESCO 认证的泰国织物||💯 精工细织，可传承数百年||🚚 全泰国免邮 • 主页可下单！',
     'demo.hashtags.label': '#️⃣ 话题标签',
-    'demo.hashtags': ['#泰国丝绸', '#OTOP', '#泰国好物', '#家乡好货', '#TikTokShop', '#泰国工艺', '#Openthai.ai'],
+    'demo.hashtags': ['#泰国丝绸', '#泰国好物', '#家乡好货', '#TikTokShop', '#泰国工艺', '#Openthai.ai'],
     'how.badge': '使用方法',
     'how.title': '4 步生成内容',
     'steps': [
@@ -564,9 +560,7 @@ const translations = {
     'reviews.badge': '评价',
     'reviews.title': '泰国创作者怎么说...',
     'reviews': [
-      { name: '小芮', role: '孔敬府 OTOP 店主', stars: 5, text: '以前写一条文案要 30 分钟，现在 10 秒，销量翻了 3 倍！' },
       { name: '小敏', role: 'TikTok 创作者 5 万粉丝', stars: 5, text: '生成的脚本是非常自然的泰语，看不出是 AI 写的，观众觉得很真实。' },
-      { name: '小乔', role: '清迈中小企业', stars: 5, text: '免费试了 3 次就立刻订了 Pro，太值了，我每天都用。' },
     ],
     'pricing.badge': '价格',
     'pricing.title': '选择合适的套餐',
@@ -628,7 +622,7 @@ const translations = {
     'mk.nav.market': '🛒 商城',
     'mk.nav.aff': '💰 联盟',
     'mk.nav.find': '🔎 查找生产商',
-    'mk.join.badge': '🏭 面向生产商 / 品牌 / OTOP',
+    'mk.join.badge': '🏭 面向生产商 / 品牌',
     'mk.join.title': '让全泰国的创作者帮你卖产品',
     'mk.join.sub': '免费入驻 Openthai.ai — 1,200+ 创作者帮你做内容、冲销量，成交才付佣金。',
     'mk.join.vp1': '📣 创作者帮你推广',

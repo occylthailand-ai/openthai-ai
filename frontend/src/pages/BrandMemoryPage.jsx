@@ -103,7 +103,7 @@ export default function BrandMemoryPage() {
               <div>
                 <label style={labelSt}>หมวดหมู่หลัก</label>
                 <select style={{ ...inputSt, cursor: 'pointer' }} value={brand.category} onChange={set('category')}>
-                  {['ทั่วไป','OTOP','อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','เฟอร์นิเจอร์'].map(c => <option key={c}>{c}</option>)}
+                  {['ทั่วไป','อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','เฟอร์นิเจอร์'].map(c => <option key={c}>{c}</option>)}
                 </select>
               </div>
               <div>

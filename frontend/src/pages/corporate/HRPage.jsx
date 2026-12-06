@@ -136,7 +136,7 @@ const HRPage = () => {
             { icon: '🌏', title: 'Global First', desc: 'ทำงานจากทุกที่ทั่วโลก — Remote-first, Async culture, ทีมข้ามวัฒนธรรม' },
             { icon: '🤖', title: 'AI-Native', desc: 'ใช้ AI ในทุกกระบวนการ ทุกแผนก ทุกการตัดสินใจ เพื่อประสิทธิภาพสูงสุด' },
             { icon: '🌱', title: 'Growth Mindset', desc: 'เรียนรู้ต่อเนื่อง ทดลองสิ่งใหม่ ไม่กลัวล้มเหลว ส่งเสริมนวัตกรรม' },
-            { icon: '🤝', title: 'Impact-Driven', desc: 'ทุกงานวัดผลด้วย Impact ต่อ SME ไทยและ ASEAN ไม่ใช่แค่ metrics' },
+            { icon: '🤝', title: 'Impact-Driven', desc: 'ทุกงานวัดผลด้วย Impact ต่อผู้ใช้ไทยและ ASEAN ไม่ใช่แค่ metrics' },
             { icon: '⚡', title: 'Move Fast', desc: 'Shipping beats planning — Build, Measure, Learn ทุก 2 สัปดาห์' },
             { icon: '🌿', title: 'Sustainable', desc: 'สร้างธุรกิจที่ยั่งยืน ใส่ใจ ESG ตั้งแต่วันแรก' },
           ].map((v, i) => (

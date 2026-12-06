@@ -24,7 +24,7 @@ const GEN_TABS = [
   { id: 'news',       icon: '📰', label: 'News & Ideas' },
 ];
 
-const CATEGORIES = ['OTOP','อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','เฟอร์นิเจอร์','ทั่วไป'];
+const CATEGORIES = ['อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','เฟอร์นิเจอร์','ทั่วไป'];
 const STYLES     = [
   { id: 'educational',   label: '🎓 Educational', desc: 'สอน / บอกเล่าข้อมูล' },
   { id: 'entertainment', label: '🎭 Entertainment', desc: 'สนุก / ฮา / เทรนด์' },
@@ -437,7 +437,7 @@ const AIGeneratorPage = () => {
 
   const [genTab, setGenTab]     = useState('generate'); // generate | competitor | news
   const [form, setForm] = useState({
-    product: '', category: 'OTOP', style: 'sales',
+    product: '', category: 'ทั่วไป', style: 'sales',
     platform: 'TikTok', lang: 'ภาษาไทย', price: '', audience: 'ทั่วไป',
   });
   const [result, setResult]     = useState(null);

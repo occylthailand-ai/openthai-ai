@@ -188,7 +188,7 @@ const TikTokFeedPage = () => {
             className={`tiktok-tab ${activeTab === 'otop' ? 'active' : ''}`}
             onClick={() => setActiveTab('otop')}
           >
-            🇹🇭 OTOP
+            🇹🇭 สินค้าไทย
           </button>
         </div>
         <button className="tiktok-search-btn">🔍</button>

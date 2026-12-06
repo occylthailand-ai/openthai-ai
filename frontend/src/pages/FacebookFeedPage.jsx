@@ -258,7 +258,7 @@ const FacebookFeedPage = () => {
             { icon: '🛒', label: 'Marketplace' },
             { icon: '👥', label: 'กลุ่ม' },
             { icon: '▶️', label: 'Watch' },
-            { icon: '🇹🇭', label: 'OTOP Community' },
+            { icon: '🇹🇭', label: 'ชุมชนสินค้าไทย' },
             { icon: '📅', label: 'กิจกรรม' },
             { icon: '🔖', label: 'ที่บันทึกไว้' },
           ].map((item, i) => (
@@ -271,7 +271,7 @@ const FacebookFeedPage = () => {
           <div className="fb-sidebar-section-title">ทางลัด</div>
           {[
             { icon: '🧵', label: 'กลุ่มผ้าไหมไทย' },
-            { icon: '🌶️', label: 'ชุมชนอาหาร OTOP' },
+            { icon: '🌶️', label: 'ชุมชนอาหารไทย' },
             { icon: '☕', label: 'กาแฟดอยไทย' },
           ].map((item, i) => (
             <div key={i} className="fb-sidebar-item">
@@ -336,7 +336,7 @@ const FacebookFeedPage = () => {
           <div className="fb-sidebar-divider" style={{ margin: '16px 0' }} />
           <div className="fb-sidebar-section-title">กลุ่มของคุณ</div>
           {[
-            { icon: '🇹🇭', name: 'OTOP ไทยแท้', members: '12.4K' },
+            { icon: '🇹🇭', name: 'ของดีไทยแท้', members: '12.4K' },
             { icon: '🌿', name: 'สมุนไพรไทยออร์แกนิก', members: '8.1K' },
             { icon: '🎨', name: 'งานหัตถกรรมไทย', members: '5.6K' },
           ].map((g, i) => (
