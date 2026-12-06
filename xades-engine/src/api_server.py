@@ -1,4 +1,4 @@
-"""OpenThai eTax / XAdES Verification API Gateway — v1.5.1-dev
+"""Thamthaen eTax / XAdES Verification API Gateway — v1.5.1-dev
 
 Endpoints:
   GET  /health
@@ -26,7 +26,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message
 logger = logging.getLogger("openthai_api")
 
 app = FastAPI(
-    title="OpenThai eTax / XAdES Verification API",
+    title="Thamthaen eTax / XAdES Verification API",
     version=VERSION,
     description="Enterprise XAdES-BES/EPES/T/A signature verification for Thai e-Tax documents",
 )

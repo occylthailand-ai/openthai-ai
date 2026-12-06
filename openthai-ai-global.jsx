@@ -306,7 +306,7 @@ export default function App() {
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 18, flexWrap: "wrap" }}>
             <div style={{ width: 44, height: 44, borderRadius: 11, background: "linear-gradient(135deg,#D4A853,#C07830)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 18, fontWeight: 900, color: "#080808", flexShrink: 0 }}>OT</div>
             <div>
-              <span style={{ fontSize: 18, fontWeight: 800, color: "#fff" }}>OpenThai<span style={{ color: "#D4A853" }}>·AI</span></span>
+              <span style={{ fontSize: 18, fontWeight: 800, color: "#fff" }}>Thamthaen</span>
               <span style={{ fontSize: 10, color: "#444", marginLeft: 8, letterSpacing: "0.2em" }}>GLOBAL AI HUB 2026</span>
               <div style={{ fontSize: 10, color: "#3A3A3A", letterSpacing: "0.12em" }}>🇨🇳 CHINA · ⊞ MICROSOFT · 𝕏 GROK · G GOOGLE · ∇ NVIDIA</div>
             </div>
@@ -459,7 +459,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* OpenThai footer */}
+        {/* Thamthaen footer */}
         <div style={{ background: "linear-gradient(135deg,#100C02,#080808)", border: "1px solid rgba(212,168,83,0.18)", borderRadius: 12, padding: "16px 20px", display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
           <span style={{ fontSize: 24 }}>🇹🇭</span>
           <div>

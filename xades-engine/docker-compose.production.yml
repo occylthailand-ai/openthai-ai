@@ -1,6 +1,6 @@
 version: "3.8"
 
-# Production deployment — OpenThai eTax XAdES Verification Engine
+# Production deployment — Thamthaen eTax XAdES Verification Engine
 # ใช้งาน: docker compose -f docker-compose.production.yml up -d
 
 services:

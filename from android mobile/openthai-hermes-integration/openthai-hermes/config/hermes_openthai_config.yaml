@@ -17,7 +17,7 @@ llm:
 
 # ============================
 # Gateway — OpenAI-Compatible Server
-# (ให้ OpenThai backend เรียกได้)
+# (ให้ ทำแทน backend เรียกได้)
 # ============================
 gateway:
   openai_server:

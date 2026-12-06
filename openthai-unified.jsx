@@ -307,7 +307,7 @@ function Dashboard({ setTab }) {
         <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", flexWrap:"wrap", gap:12 }}>
           <div>
             <div style={{ fontSize:22, fontWeight:800, letterSpacing:"-0.5px", marginBottom:6 }}>
-              ✦ <span style={{ color:C.gold }}>OpenThai</span> × Claude
+              ✦ <span style={{ color:C.gold }}>Thamthaen</span> × Claude
             </div>
             <div style={{ fontSize:13, color:C.muted, maxWidth:460, lineHeight:1.6 }}>
               แพลตฟอร์มรวม AI สำหรับผู้ขายและนักพัฒนาไทย — สร้างคอนเทนต์ เขียนโค้ด และจัดการงานในที่เดียว
@@ -771,7 +771,7 @@ export default function App() {
         {/* NAV */}
         <nav style={S.nav}>
           <div style={S.logo}>
-            ✦ OpenThai<span style={S.logoSub}> × Claude</span>
+            ✦ Thamthaen<span style={S.logoSub}> × Claude</span>
           </div>
           <div style={S.navTabs}>
             {tabs.map(t => (

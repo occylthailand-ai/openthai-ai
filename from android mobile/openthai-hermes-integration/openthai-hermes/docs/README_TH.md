@@ -57,7 +57,7 @@ BRIDGE_API_KEY=openthai-bridge-key-changeme
 # Merge config กับที่มีอยู่
 cat config/hermes_openthai_config.yaml >> ~/.hermes/config.yaml
 
-# Copy OpenThai skill
+# Copy Thamthaen skill
 cp skill/openthai_tiktok.py ~/.hermes/skills/
 ```
 
@@ -173,7 +173,7 @@ openthai-hermes/
 ├── skill/
 │   └── openthai_tiktok.py       ← Hermes custom skill
 ├── bridge/
-│   ├── hermes_bridge.py         ← FastAPI Bridge (Hermes ↔ OpenThai)
+│   ├── hermes_bridge.py         ← FastAPI Bridge (Hermes ↔ Thamthaen)
 │   └── hermes_client.py         ← Client สำหรับ ทำแทน Backend
 ├── config/
 │   └── hermes_openthai_config.yaml  ← Hermes config patch

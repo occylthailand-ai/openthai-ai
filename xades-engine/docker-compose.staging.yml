@@ -1,6 +1,6 @@
 version: "3.8"
 
-# Staging environment — OpenThai eTax XAdES Engine
+# Staging environment — Thamthaen eTax XAdES Engine
 # ใช้: docker compose -f docker-compose.staging.yml up -d
 # ต่างจาก production: debug log, hot-reload, ไม่จำกัด resource, mock HSM
 

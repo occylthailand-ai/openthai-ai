@@ -144,7 +144,7 @@ export default function App() {
         <div style={{display:"flex",alignItems:"center",gap:10}}>
           <div style={{width:30,height:30,background:"linear-gradient(135deg,#00ff88,#d4a017)",borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,color:"#050a14"}}>อ</div>
           <div>
-            <div className="mono" style={{fontSize:14,color:"#00ff88",letterSpacing:1}}>OpenThai<span style={{color:"#d4a017"}}>.ai</span></div>
+            <div className="mono" style={{fontSize:14,color:"#00ff88",letterSpacing:1}}>Thamthaen</div>
             <div style={{fontSize:8,color:"#2a5a3a",letterSpacing:3,textTransform:"uppercase"}}>FinChain · Blockchain Edition</div>
           </div>
         </div>

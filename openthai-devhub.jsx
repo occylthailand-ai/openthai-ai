@@ -553,7 +553,7 @@ const ReflowTab = () => {
             ))}
           </div>
           <div style={{ marginTop:14, display:"flex", gap:6, flexWrap:"wrap" }}>
-            {["OpenThai","OTAI","DeFi","PDPA","GitHub","Ruflow","Reflow","Workflow"].map(t => <Tag key={t} label={t} />)}
+            {["Thamthaen","OTAI","DeFi","PDPA","GitHub","Ruflow","Reflow","Workflow"].map(t => <Tag key={t} label={t} />)}
           </div>
           <div style={{ marginTop:14, display:"flex", gap:10 }}>
             {[G.gold,G.cyan,G.green,G.purple,G.pink,G.orange].map((c,i) => (
