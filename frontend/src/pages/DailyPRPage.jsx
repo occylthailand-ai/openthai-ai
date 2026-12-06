@@ -87,7 +87,7 @@ function TabGenerate({ plan, onPlanSave }) {
     event_type: 'launch',
     channels: ['Facebook', 'TikTok', 'LINE', 'X', 'Email'],
     tone: 'สนุก/กระตุ้น',
-    audience: 'นักการตลาด, เจ้าของธุรกิจ SME, Creator ไทย',
+    audience: 'นักการตลาด, Creator ไทย',
   });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -153,7 +153,7 @@ function TabGenerate({ plan, onPlanSave }) {
             </div>
             <div>
               <label style={s.label}>กลุ่มเป้าหมาย</label>
-              <input style={s.input} placeholder="SME ไทย, Creator, นักการตลาด" value={form.audience} onChange={e => setForm(f => ({ ...f, audience: e.target.value }))} />
+              <input style={s.input} placeholder="Creator, นักการตลาด" value={form.audience} onChange={e => setForm(f => ({ ...f, audience: e.target.value }))} />
             </div>
           </div>
 
@@ -466,7 +466,7 @@ function TabBulk({ plan, onPlanSave }) {
       try {
         const res = await fetch(apiUrl('/api/pr/daily-content'), {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ date, ...preset, product: 'Openthai.ai', tone: 'สนุก/กระตุ้น', audience: 'นักการตลาด, SME ไทย' }),
+          body: JSON.stringify({ date, ...preset, product: 'Openthai.ai', tone: 'สนุก/กระตุ้น', audience: 'นักการตลาด, Creator ไทย' }),
         });
         const d = await res.json();
         newResults[date] = d;

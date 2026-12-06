@@ -4,10 +4,10 @@ import { apiUrl } from '../apiBase';
 import { useToast } from '../components/ToastContext';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
-const CATEGORIES = ['OTOP', 'อาหาร/เครื่องดื่ม', 'ความงาม/สกินแคร์', 'สุขภาพ/อาหารเสริม', 'เสื้อผ้า/แฟชั่น', 'อิเล็กทรอนิกส์', 'ของใช้ในบ้าน', 'สมุนไพร/ธรรมชาติ', 'หัตถกรรม', 'บริการ', 'อื่นๆ'];
+const CATEGORIES = ['อาหาร/เครื่องดื่ม', 'ความงาม/สกินแคร์', 'สุขภาพ/อาหารเสริม', 'เสื้อผ้า/แฟชั่น', 'อิเล็กทรอนิกส์', 'ของใช้ในบ้าน', 'สมุนไพร/ธรรมชาติ', 'หัตถกรรม', 'บริการ', 'อื่นๆ'];
 const PLATFORMS  = ['TikTok', 'Facebook', 'Instagram', 'Shopee', 'Lazada', 'LINE OA', 'YouTube', 'ทุกแพลตฟอร์ม'];
 const TONES      = ['สนุก/กระตุ้น', 'ดราม่า/อารมณ์', 'มืออาชีพ', 'อบอุ่น/ครอบครัว', 'เร้าใจ/Hype', 'เรียบหรู/Premium'];
-const TARGETS    = ['วัยรุ่น 15-25', 'คนทำงาน 25-40', 'แม่บ้าน/แม่ลูกอ่อน', 'ผู้สูงอายุ 50+', 'นักธุรกิจ SME', 'คนรักสุขภาพ', 'คนรักความงาม', 'ทุกเพศทุกวัย'];
+const TARGETS    = ['วัยรุ่น 15-25', 'คนทำงาน 25-40', 'แม่บ้าน/แม่ลูกอ่อน', 'ผู้สูงอายุ 50+', 'คนรักสุขภาพ', 'คนรักความงาม', 'ทุกเพศทุกวัย'];
 
 const MODULES = [
   { id: 'hook_matrix',           icon: '⚡', label: 'Hook Matrix',          color: '#ef4444', desc: '5-5 วินาทีแรก · Pattern Interrupt' },
@@ -555,7 +555,7 @@ const MODULE_RENDERERS = {
 // ─── Input Form ───────────────────────────────────────────────────────────────
 function InputForm({ onResult }) {
   const { showToast } = useToast();
-  const [form, setForm] = useState({ product: '', price: '', category: 'OTOP', usp: '', pain: '', desire: '', target: 'ทุกเพศทุกวัย', competitor: '', platform: 'ทุกแพลตฟอร์ม', tone: 'สนุก/กระตุ้น', brand_voice: 'ทันสมัย, น่าเชื่อถือ, ใกล้ชิด' });
+  const [form, setForm] = useState({ product: '', price: '', category: 'อื่นๆ', usp: '', pain: '', desire: '', target: 'ทุกเพศทุกวัย', competitor: '', platform: 'ทุกแพลตฟอร์ม', tone: 'สนุก/กระตุ้น', brand_voice: 'ทันสมัย, น่าเชื่อถือ, ใกล้ชิด' });
   const [loading, setLoading] = useState(false);
   const [progress, setProgress] = useState(0);
 

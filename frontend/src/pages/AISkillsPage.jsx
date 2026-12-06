@@ -6,7 +6,7 @@ import { getPref, syncSetPref } from '../cloudSync';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const PLATFORMS  = ['TikTok', 'Facebook', 'Instagram Reels', 'YouTube Shorts', 'LINE', 'Shopee', 'Lazada'];
-const CATEGORIES = ['OTOP', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'ทั่วไป'];
+const CATEGORIES = ['อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'ทั่วไป'];
 const DURATIONS  = [15, 30, 60, 90];
 const LANGS      = ['ภาษาไทย', 'English', '中文', 'Bahasa Melayu', 'Bahasa Indonesia'];
 
@@ -298,7 +298,7 @@ function TabLearningLayer() {
 
 // ─── Tab: Trend Analyzer ──────────────────────────────────────────────────────
 function TabTrend() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', platform: 'TikTok' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', platform: 'TikTok' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -390,7 +390,7 @@ function TabTrend() {
 
 // ─── Tab: Hashtag Generator ───────────────────────────────────────────────────
 function TabHashtag() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', platform: 'TikTok', style: 'sales' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', platform: 'TikTok', style: 'sales' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -476,7 +476,7 @@ function TabHashtag() {
 
 // ─── Tab: SEO Thai ────────────────────────────────────────────────────────────
 function TabSEO() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', platform: 'TikTok' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', platform: 'TikTok' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -659,7 +659,7 @@ function TabSentiment() {
 
 // ─── Tab: Video Script ────────────────────────────────────────────────────────
 function TabVideoScript() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', platform: 'TikTok', duration: 30, style: 'sales' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', platform: 'TikTok', duration: 30, style: 'sales' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -911,7 +911,7 @@ function TabPromptBuilder() {
           <div>
             <label style={labelSt}>เป้าหมาย / สิ่งที่ต้องการให้ AI ทำ *</label>
             <textarea style={{ ...inputSt, height: 100, resize: 'vertical' }}
-              placeholder="เช่น: เขียน caption ขายสินค้า OTOP บน TikTok ที่ดึงดูดและกระตุ้นการซื้อ หรือ วิเคราะห์จุดแข็ง-จุดอ่อนของธุรกิจ SME ไทย..."
+              placeholder="เช่น: เขียน caption ขายสินค้าไทยบน TikTok ที่ดึงดูดและกระตุ้นการซื้อ หรือ วิเคราะห์จุดแข็ง-จุดอ่อนของธุรกิจ SME ไทย..."
               value={form.goal} onChange={e => setForm(f => ({ ...f, goal: e.target.value }))} />
           </div>
 
@@ -1228,7 +1228,7 @@ const SC_SOURCING = ['ผลิตเอง', 'ในประเทศ', 'น�
 const SC_SEASONS  = ['ทั้งปี', 'ต้นปี (ม.ค.-มี.ค.)', 'สงกรานต์ (เม.ย.)', 'กลางปี (ก.ค.-ก.ย.)', 'ปลายปี (ต.ค.-ธ.ค.)', 'เทศกาล/ของฝาก'];
 
 function TabSupplyChain() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', monthly_volume: '', unit_cost: '', sourcing: 'ผสม', lead_time: '', season: 'ทั้งปี', channels: 'ออนไลน์' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', monthly_volume: '', unit_cost: '', sourcing: 'ผสม', lead_time: '', season: 'ทั้งปี', channels: 'ออนไลน์' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -1445,7 +1445,7 @@ function TabSupplyChain() {
 const PRICE_POSITIONING = ['คุ้มค่า', 'พรีเมียม', 'ราคาประหยัด', 'ระดับกลาง'];
 
 function TabPricing() {
-  const [form, setForm] = useState({ product: '', cost: '', competitor_price: '', category: 'OTOP', target_margin: '', positioning: 'คุ้มค่า' });
+  const [form, setForm] = useState({ product: '', cost: '', competitor_price: '', category: 'ทั่วไป', target_margin: '', positioning: 'คุ้มค่า' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -1629,7 +1629,7 @@ function TabCustomerService() {
 const AD_GOALS = ['ยอดขาย', 'การรับรู้ (Awareness)', 'เก็บ Leads', 'ทราฟฟิกเข้าร้าน'];
 
 function TabAdBudget() {
-  const [form, setForm] = useState({ product: '', budget: '', goal: 'ยอดขาย', platforms: 'TikTok, Facebook', duration: '30 วัน', category: 'OTOP' });
+  const [form, setForm] = useState({ product: '', budget: '', goal: 'ยอดขาย', platforms: 'TikTok, Facebook', duration: '30 วัน', category: 'ทั่วไป' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -1861,7 +1861,7 @@ function TabBreakEven() {
 const CC_PERIODS = ['ทั้งปี', 'ไตรมาส 1 (ม.ค.-มี.ค.)', 'ไตรมาส 2 (เม.ย.-มิ.ย.)', 'ไตรมาส 3 (ก.ค.-ก.ย.)', 'ไตรมาส 4 (ต.ค.-ธ.ค.)', 'ครึ่งปีหลัง'];
 
 function TabCampaignCalendar() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', period: 'ทั้งปี', platform: 'TikTok, Shopee' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', period: 'ทั้งปี', platform: 'TikTok, Shopee' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -1883,7 +1883,7 @@ function TabCampaignCalendar() {
       <div style={card()}>
         <div style={{ fontSize: 15, fontWeight: 800, color: fuchsia, marginBottom: 16 }}>📆 ปฏิทินแคมเปญตามเทศกาลไทย</div>
         <div style={{ display: 'grid', gap: 12 }}>
-          <div><label style={labelSt}>ชื่อสินค้า *</label><input style={inputSt} placeholder="เช่น ของฝากOTOP, ชาสมุนไพร" value={form.product} onChange={e => setForm(f => ({ ...f, product: e.target.value }))} /></div>
+          <div><label style={labelSt}>ชื่อสินค้า *</label><input style={inputSt} placeholder="เช่น ของฝากประจำจังหวัด, ชาสมุนไพร" value={form.product} onChange={e => setForm(f => ({ ...f, product: e.target.value }))} /></div>
           <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-2)', gap: 12 }}>
             <div><label style={labelSt}>หมวดหมู่</label>
               <select style={{ ...inputSt, cursor: 'pointer' }} value={form.category} onChange={e => setForm(f => ({ ...f, category: e.target.value }))}>
@@ -1955,7 +1955,7 @@ const LIVE_PLATFORMS = ['TikTok Live', 'Facebook Live', 'Shopee Live', 'Lazada L
 const LIVE_DURATIONS = ['30 นาที', '60 นาที', '90 นาที', '120 นาที'];
 
 function TabLiveScript() {
-  const [form, setForm] = useState({ product: '', platform: 'TikTok Live', duration: '60 นาที', goal: 'ปิดการขาย', special_offer: '', category: 'OTOP' });
+  const [form, setForm] = useState({ product: '', platform: 'TikTok Live', duration: '60 นาที', goal: 'ปิดการขาย', special_offer: '', category: 'ทั่วไป' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -2557,7 +2557,7 @@ function TabCrisis() {
 
 // ─── Tab: Customer Persona Builder (S30) ──────────────────────────────────────
 function TabPersona() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', market: 'ไทย', price: '' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', market: 'ไทย', price: '' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -2649,7 +2649,7 @@ function TabPersona() {
 const LISTING_PLATFORMS = ['Shopee', 'Lazada', 'TikTok Shop', 'Facebook'];
 
 function TabListing() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', price: '', key_features: '', platform: 'Shopee' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', price: '', key_features: '', platform: 'Shopee' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -2866,7 +2866,7 @@ function TabReviewReply() {
 
 // ─── S33 · Bundle & Upsell Designer — จัดเซ็ต + ขายพ่วง เพิ่มยอดต่อบิล ───────────
 function TabBundle() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', price: '', goal: 'เพิ่มยอดต่อบิล' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', price: '', goal: 'เพิ่มยอดต่อบิล' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -2973,7 +2973,7 @@ function TabBundle() {
 // ─── S34 · FAQ & Auto-Reply Builder — คลังคำถาม-คำตอบ + ตอบอัตโนมัติ ─────────────
 const FAQ_CHANNELS = ['LINE/Facebook', 'LINE OA', 'Facebook', 'Instagram', 'Shopee/Lazada'];
 function TabFAQ() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', channel: 'LINE/Facebook', tone: 'เป็นกันเอง สุภาพ' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', channel: 'LINE/Facebook', tone: 'เป็นกันเอง สุภาพ' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -3055,7 +3055,7 @@ function TabFAQ() {
 // ─── S35 · Broadcast & Re-engagement Writer — ดึงลูกค้าเก่ากลับมาซื้อซ้ำ ──────────
 const BROADCAST_CHANNELS = ['LINE', 'Email', 'Facebook', 'SMS'];
 function TabBroadcast() {
-  const [form, setForm] = useState({ product: '', category: 'OTOP', channel: 'LINE', goal: 'ดึงลูกค้าเก่ากลับมาซื้อซ้ำ', offer: '' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป', channel: 'LINE', goal: 'ดึงลูกค้าเก่ากลับมาซื้อซ้ำ', offer: '' });
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

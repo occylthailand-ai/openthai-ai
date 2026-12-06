@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { apiUrl } from '../apiBase';
 
-const CATEGORIES = ['สินค้าอาหาร','สินค้าเกษตร','ความงาม','สุขภาพ','แฟชัน/สิ่งทอ','หัตถกรรม','SME / ธุรกิจ','อื่นๆ'];
+const CATEGORIES = ['สินค้าอาหาร','สินค้าเกษตร','ความงาม','สุขภาพ','แฟชัน/สิ่งทอ','หัตถกรรม','ธุรกิจ','อื่นๆ'];
 const CERTS = ['GMP','HACCP','ISO 9001','Halal','Organic','GAP','GI','FDA Thailand','FDA USA','CE','Kosher'];
 
 function LangTab({ lang, active, onClick, flag }) {

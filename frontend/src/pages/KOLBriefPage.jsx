@@ -23,7 +23,7 @@ const TIERS = [
   { id: 'macro', label: 'Macro KOL', sub: '1M+ followers', color: '#ef4444' },
 ];
 
-const CATEGORIES = ['สินค้าอาหาร','สินค้าเกษตร','ความงาม','สุขภาพ','แฟชัน','หัตถกรรม','SME','OTOP'];
+const CATEGORIES = ['สินค้าอาหาร','สินค้าเกษตร','ความงาม','สุขภาพ','แฟชัน','หัตถกรรม'];
 
 function CopyBtn({ text }) {
   const [c, setC] = useState(false);

@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { apiUrl } from '../apiBase';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
-const CATEGORIES = ['OTOP', 'อาหาร/เครื่องดื่ม', 'ความงาม/สกินแคร์', 'สุขภาพ/อาหารเสริม', 'เสื้อผ้า/แฟชั่น', 'อุปกรณ์อิเล็กทรอนิกส์', 'ของใช้ในบ้าน', 'สมุนไพร/ธรรมชาติ', 'ของที่ระลึก/หัตถกรรม', 'อื่นๆ'];
+const CATEGORIES = ['อาหาร/เครื่องดื่ม', 'ความงาม/สกินแคร์', 'สุขภาพ/อาหารเสริม', 'เสื้อผ้า/แฟชั่น', 'อุปกรณ์อิเล็กทรอนิกส์', 'ของใช้ในบ้าน', 'สมุนไพร/ธรรมชาติ', 'ของที่ระลึก/หัตถกรรม', 'อื่นๆ'];
 const PLATFORMS = ['TikTok', 'Facebook', 'Instagram', 'Shopee', 'Lazada', 'LINE OA', 'ทุกแพลตฟอร์ม'];
 const TONES = ['สนุก/ขำ', 'ดราม่า/อารมณ์', 'มืออาชีพ/น่าเชื่อถือ', 'อบอุ่น/ครอบครัว', 'เร้าใจ/Hype', 'เรียบหรู/Premium'];
-const TARGETS = ['วัยรุ่น 15-25 ปี', 'คนทำงาน 25-40 ปี', 'แม่บ้าน/แม่ลูกอ่อน', 'ผู้สูงอายุ 50+', 'นักธุรกิจ SME', 'คนรักสุขภาพ', 'คนรักความงาม', 'ทุกเพศทุกวัย'];
+const TARGETS = ['วัยรุ่น 15-25 ปี', 'คนทำงาน 25-40 ปี', 'แม่บ้าน/แม่ลูกอ่อน', 'ผู้สูงอายุ 50+', 'คนรักสุขภาพ', 'คนรักความงาม', 'ทุกเพศทุกวัย'];
 
 const SECTIONS = [
   { id: 'hooks',      icon: '⚡', label: 'Hook Arsenal',        color: '#f97316', desc: '3-5 วินาทีแรกที่ชนะ' },
@@ -489,7 +489,7 @@ function SectionFunnel({ data }) {
 export default function PromoEnginePage() {
   const navigate = useNavigate();
   const [form, setForm] = useState({
-    product: '', price: '', category: 'OTOP', target: 'คนทำงาน 25-40 ปี',
+    product: '', price: '', category: 'อื่นๆ', target: 'คนทำงาน 25-40 ปี',
     usp: '', platform: 'ทุกแพลตฟอร์ม', tone: 'สนุก/ขำ', competitor: '',
   });
   const [result, setResult]   = useState(null);

@@ -45,7 +45,7 @@ export default function SupplyChainPage() {
       const monthly_volume = Number.isFinite(+p?.sold) && +p.sold > 0 ? String(p.sold) : '';
       const res = await fetch(apiUrl('/api/skills/supply-chain'), {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ product, category: p?.category || 'OTOP', monthly_volume, channels: 'ออนไลน์' }),
+        body: JSON.stringify({ product, category: p?.category || 'ทั่วไป', monthly_volume, channels: 'ออนไลน์' }),
       });
       const d = await res.json();
       if (!res.ok) setAi(a => ({ ...a, loading: false, err: d.error || 'เกิดข้อผิดพลาด' }));

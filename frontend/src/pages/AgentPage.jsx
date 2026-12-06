@@ -5,7 +5,7 @@ import { apiUrl, authHeaders } from '../apiBase';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const PLATFORMS  = ['TikTok','Facebook','Instagram Reels','YouTube Shorts','LINE'];
-const CATEGORIES = ['OTOP','อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','ทั่วไป'];
+const CATEGORIES = ['อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','ทั่วไป'];
 const STYLES     = [{id:'sales',label:'💰 Sales'},{id:'educational',label:'🎓 Educational'},{id:'entertainment',label:'🎭 Entertainment'}];
 const SCHEDULES  = [{id:'daily',label:'📅 ทุกวัน'},{id:'weekly',label:'📆 ทุกสัปดาห์'},{id:'manual',label:'🖱️ Manual'}];
 const DAYS       = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์'];
@@ -22,7 +22,7 @@ const glass   = {background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,
 const inputSt = {width:'100%',background:'rgba(255,255,255,0.05)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:10,padding:'10px 13px',color:'#f8fafc',fontSize:13,fontFamily:"'Inter','Sarabun',sans-serif",boxSizing:'border-box',outline:'none'};
 const labelSt = {display:'block',fontSize:11,fontWeight:700,color:'#94a3b8',marginBottom:5,textTransform:'uppercase',letterSpacing:0.5};
 
-const EMPTY_FORM = {name:'',task:'content',product:'',category:'OTOP',platform:'TikTok',style:'sales',lang:'ภาษาไทย',audience:'ทั่วไป',price:'',problem:'',context:'',goal:'ปิดการขายที่เป็นธรรม (win-win ทุกฝ่าย)',stakeholders:'',schedule:'daily',hour:18,weekDay:1,lineEnabled:false,lineUserId:''};
+const EMPTY_FORM = {name:'',task:'content',product:'',category:'ทั่วไป',platform:'TikTok',style:'sales',lang:'ภาษาไทย',audience:'ทั่วไป',price:'',problem:'',context:'',goal:'ปิดการขายที่เป็นธรรม (win-win ทุกฝ่าย)',stakeholders:'',schedule:'daily',hour:18,weekDay:1,lineEnabled:false,lineUserId:''};
 
 // ─── Permanent system charter (backend/data/system_charter.json) ─────────────
 function CharterStrip() {
