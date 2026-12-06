@@ -1,6 +1,6 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-06T10:14:24.455Z · branch `chore/rename-remaining-openthai` (2 commit(s) ahead of main)
+Generated: 2026-12-06T12:59:09.902Z · branch `fix/status-check-named-imports` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
@@ -793,18 +793,18 @@ endpoints, missing route components, duplicate IDs) and fails CI
   `PROJECT_STATUS.md` over it for anything about the current architecture.
 
 
-## Consistency checks (❌ 1 failing)
+## Consistency checks (✅ all passing)
 - ✅ **Skill endpoints resolve to real routes** — all 38 skill endpoints found in backend source
-- ❌ **Route components exist on disk** — /join → Navigate (no import found); /producers → Navigate (no import found); /find-producers → Navigate (no import found); /find → Navigate (no import found); /corporate → Navigate (no import found); /corporate/board → Navigate (no import found); /corporate/ir → Navigate (no import found); /corporate/compliance → Navigate (no import found); /corporate/esg → Navigate (no import found); /corporate/hr → Navigate (no import found); /corporate/finance → Navigate (no import found); /corporate/global → Navigate (no import found); /corporate/pr → Navigate (no import found); /corporate/command → Navigate (no import found)
+- ✅ **Route components exist on disk** — all 98 route components resolved
 - ✅ **No duplicate skill IDs** — all skill IDs unique
 - ✅ **No duplicate route paths** — all route paths unique
 - ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
 
 ## Recent commits
-- 0c69ae1 chore(brand): rename OpenThai eTax and standalone OpenThai in prototypes/xades docs (36 seconds ago)
-- 6f560b3 chore(brand): replace all remaining OpenThaiAi/OpenThai AI brand text with ทำแทน / Thamthaen (87 seconds ago)
-- 201e2ba feat(brand): rename to ทำแทน / Thamthaen + finish OTOP/SME removal (#118) (7 minutes ago)
-- acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (5 hours ago)
+- 1dd4df8 fix(status): parse named imports so Navigate routes resolve in PROJECT_STATUS (21 seconds ago)
+- 43ff998 chore(brand): replace all remaining OpenThaiAi brand text with ทำแทน / Thamthaen (#119) (3 hours ago)
+- 201e2ba feat(brand): rename to ทำแทน / Thamthaen + finish OTOP/SME removal (#118) (3 hours ago)
+- acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (8 hours ago)
 - ee18c43 Merge pull request #115 from occylthailand-ai/fix/assistant-voice-khrap (2 days ago)
 - efdecee chore: sync PROJECT_STATUS.md [skip ci] (2 days ago)
 - 4eb22e6 fix(voice): OpenThaiAi assistant speaks with ครับ, not ค่ะ/คะ (2 days ago)
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 0,
-  "memory_mb": "20.3",
+  "system_logs": 3,
+  "uptime_sec": 289,
+  "memory_mb": "21.5",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
