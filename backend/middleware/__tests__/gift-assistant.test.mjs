@@ -1,0 +1,35 @@
+// Run: node --test backend/middleware/__tests__/gift-assistant.test.mjs
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import { isGiftIntent, parseGiftRequest, giftReply } from '../../gift-assistant.js';
+
+describe('LINE gift assistant', () => {
+  it('detects gift intent and ignores other text', () => {
+    assert.equal(isGiftIntent('อยากได้ไอเดียของขวัญ'), true);
+    assert.equal(isGiftIntent('สวัสดีครับ'), false);
+    assert.equal(giftReply('สวัสดีครับ'), null);
+  });
+  it('parses who / budget / occasion from one message', () => {
+    assert.deepEqual(parseGiftRequest('ของขวัญให้แม่ งบ 500 บาท วันปีใหม่'), { recipient: 'แม่', budget: 500, occasion: 'ปีใหม่' });
+    assert.deepEqual(parseGiftRequest('ของขวัญจับฉลาก ไม่เกิน 1,000'), { recipient: null, budget: 1000, occasion: 'ปีใหม่' });
+    assert.equal(parseGiftRequest('ของขวัญวันเกิดให้เพื่อนร่วมงาน 300 บาท').recipient, 'เพื่อนร่วมงาน');
+    assert.equal(parseGiftRequest('ของขวัญตามงบ 300').recipient, null);
+  });
+  it('asks only for missing fields', () => {
+    const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
+    assert.equal(r.kind, 'ask');
+    assert.ok(r.text.includes('งบประมาณ'));
+    assert.ok(r.text.includes('โอกาส'));
+    assert.ok(!r.text.includes('ให้ใคร'));
+    assert.ok(r.text.trim().endsWith('ครับ'));
+  });
+  it('builds a compliant prompt and a fallback when complete', () => {
+    const r = giftReply('ของขวัญให้พ่อ งบ 800 บาท วันเกิด');
+    assert.equal(r.kind, 'ideas');
+    assert.ok(r.prompt.includes('ไอเดียของขวัญ 3 อย่าง'));
+    assert.ok(r.prompt.includes('ห้ามอ้างสรรพคุณทางการแพทย์'));
+    assert.ok(r.prompt.includes('ห้ามแต่งตัวเลข'));
+    assert.equal((r.fallback.match(/^\d\. /gm) || []).length, 3);
+    assert.ok(r.fallback.trim().endsWith('ครับ'));
+  });
+});
