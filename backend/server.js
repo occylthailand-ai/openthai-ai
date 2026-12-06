@@ -1419,47 +1419,41 @@ app.get('/api/trending', async (req, res) => {
     return res.json(trendCache.data);
   }
 
-  // ถ้ามี Gemini → ให้ AI อัพเดต trend ให้อัตโนมัติ
+  // No real platform figures are available here, so we never return view
+  // counts, growth percentages or sound usage. AI output is a suggestion only.
+  const NOTE = 'ไอเดียแฮชแท็กและหัวข้อเพื่อเป็นแนวทางเท่านั้น ไม่ใช่ยอดวิวหรือสถิติจริงจากแพลตฟอร์ม';
+  const tagOf = (x) => (typeof x === 'string' ? x : x && typeof x.tag === 'string' ? x.tag : '').trim();
+  const topicOf = (x) => (typeof x === 'string' ? x : x && typeof x.topic === 'string' ? x.topic : '').trim();
+
   if (gemini) {
     try {
       const r = await gemini.generateContent(
-        `สร้าง trending hashtags สำหรับ TikTok ไทย ณ วันที่ ${new Date().toLocaleDateString('th-TH')} ตอบ JSON เท่านั้น:
-{"hashtags":[{"tag":"#xxx","views":"xxM","hot":true/false}],"topics":[{"topic":"ชื่อ","momentum":"+xx%"}]}`
+        `แนะนำแฮชแท็กและหัวข้อคอนเทนต์ภาษาไทยที่คนไทยทั่วไปน่าจะสนใจช่วง ${new Date().toLocaleDateString('th-TH')} เช่น ของขวัญ เทศกาล ชีวิตประจำวัน ห้ามใส่ตัวเลขยอดวิวหรือเปอร์เซ็นต์ใดๆ ตอบ JSON เท่านั้น:
+{"hashtags":["#xxx"],"topics":["ชื่อหัวข้อ"]}`
       );
       const text = r.response.text().trim();
       const m = text.match(/\{[\s\S]*\}/);
       if (m) {
         const ai = JSON.parse(m[0]);
-        const payload = { ...ai, ts: new Date().toISOString(), source: 'gemini' };
-        trendCache.data = payload; trendCache.ts = Date.now();
-        return res.json(payload);
+        const hashtags = (Array.isArray(ai.hashtags) ? ai.hashtags : []).map(tagOf).filter(Boolean).slice(0, 15).map((tag) => ({ tag }));
+        const topics = (Array.isArray(ai.topics) ? ai.topics : []).map(topicOf).filter(Boolean).slice(0, 8).map((topic) => ({ topic }));
+        if (hashtags.length) {
+          const payload = { hashtags, topics, sounds: [], ts: new Date().toISOString(), source: 'ai_suggestion', note: NOTE };
+          trendCache.data = payload; trendCache.ts = Date.now();
+          return res.json(payload);
+        }
       }
     } catch (_) {}
   }
 
-  // Curated fallback
+  // Curated fallback: example tags only, no numbers
   const payload = {
-    hashtags: [
-      { tag: '#ของขวัญ', views: '2.8B', hot: true }, { tag: '#สินค้าไทย', views: '1.2B', hot: true },
-      { tag: '#TikTokShop', views: '4.1B', hot: true }, { tag: '#รีวิวสินค้า', views: '3.2B', hot: true },
-      { tag: '#แม่ค้าออนไลน์', views: '650M', hot: false }, { tag: '#ของดีราคาถูก', views: '890M', hot: false },
-      { tag: '#ผลิตภัณฑ์ไทย', views: '340M', hot: false }, { tag: '#เซลออนไลน์', views: '780M', hot: true },
-      { tag: '#ขายออนไลน์', views: '1.5B', hot: false }, { tag: '#ของกินถูก', views: '520M', hot: false },
-      { tag: '#ความงามไทย', views: '420M', hot: true }, { tag: '#สมุนไพรไทย', views: '290M', hot: false },
-      { tag: '#ผ้าทอมือ', views: '180M', hot: true }, { tag: '#ฝีมือไทย', views: '240M', hot: false },
-      { tag: '#กินง่ายทำง่าย', views: '870M', hot: true },
-    ],
-    topics: [
-      { topic: 'ของขวัญสินค้าไทย', momentum: '+35%' }, { topic: 'อาหารพื้นบ้านเหนือ', momentum: '+28%' },
-      { topic: 'ความงามธรรมชาติ', momentum: '+42%' }, { topic: 'ผ้าทอมือพื้นเมือง', momentum: '+19%' },
-      { topic: 'น้ำพริก/เครื่องแกง', momentum: '+55%' }, { topic: 'สมุนไพรล้านนา', momentum: '+31%' },
-    ],
-    sounds: [
-      { name: 'เพลงฮิต TikTok ไทย 2026', uses: '12M' },
-      { name: 'Sad Thai Pop Viral', uses: '8.5M' },
-      { name: 'Thai Hip Hop Bass', uses: '6.2M' },
-    ],
-    ts: new Date().toISOString(), source: 'curated',
+    hashtags: ['#ของขวัญ', '#ของขวัญปีใหม่', '#ไอเดียของขวัญ', '#ของขวัญวันเกิด', '#ข้อความอวยพร',
+      '#ปีใหม่2027', '#ทำแทน', '#ชีวิตประจำวัน', '#ทริคง่ายๆ', '#AIช่วยคิด'].map((tag) => ({ tag })),
+    topics: ['ไอเดียของขวัญปีใหม่ตามงบ', 'ข้อความอวยพรปีใหม่สั้นๆ', 'ของขวัญให้ผู้ใหญ่ที่เคารพ',
+      'ของขวัญจับฉลากงานเลี้ยงบริษัท', 'วางแผนวันหยุดยาวปีใหม่'].map((topic) => ({ topic })),
+    sounds: [],
+    ts: new Date().toISOString(), source: 'curated', note: NOTE,
   };
   trendCache.data = payload; trendCache.ts = Date.now();
   return res.json(payload);
