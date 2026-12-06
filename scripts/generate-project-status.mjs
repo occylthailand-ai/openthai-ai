@@ -77,6 +77,13 @@ function parseImports(src) {
   const staticRe = /import\s+([A-Za-z0-9_]+)\s+from\s+'([^']+)'/g;
   let m;
   while ((m = staticRe.exec(src))) map[m[1]] = m[2];
+  const namedRe = /import\s+(?:[A-Za-z0-9_]+\s*,\s*)?\{([^}]+)\}\s*from\s*'([^']+)'/g;
+  while ((m = namedRe.exec(src))) {
+    for (const part of m[1].split(',')) {
+      const name = part.trim().split(/\s+as\s+/).pop();
+      if (name) map[name] = m[2];
+    }
+  }
   const lazyRe = /const\s+([A-Za-z0-9_]+)\s*=\s*lazy\(\s*\(\)\s*=>\s*import\('([^']+)'\)\s*\)/g;
   while ((m = lazyRe.exec(src))) map[m[1]] = m[2];
   return map;
