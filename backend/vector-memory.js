@@ -1,4 +1,4 @@
-﻿// Openthai.ai — Vector Memory System
+﻿// Thamthaen — Vector Memory System
 // Long-term semantic memory for AI agents.
 // Each tenant gets an isolated memory space.
 //

@@ -1,4 +1,4 @@
-﻿// Openthai.ai — Webhook / Event System
+﻿// Thamthaen — Webhook / Event System
 // Push events to registered subscriber endpoints instead of polling.
 //
 // Event types:
@@ -206,7 +206,7 @@ export function createWebhookSystem(writeDir) {
         event:    'webhook.test',
         tenantId: hook.tenantId,
         ts:       new Date().toISOString(),
-        data:     { message: '✅ Openthai.ai Webhook test — connection verified!' },
+        data:     { message: '✅ Thamthaen Webhook test — connection verified!' },
       });
 
       const sig    = sign(hook.secret, payload);

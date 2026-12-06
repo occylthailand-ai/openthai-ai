@@ -99,7 +99,7 @@ export default function HopePage() {
         <a href="/" style={{ border: '1px solid rgba(255,255,255,0.15)', borderRadius: 8, padding: '6px 14px', color: '#94a3b8', fontSize: 13, textDecoration: 'none' }}>← กลับ</a>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 15, fontWeight: 800 }}>🌱 Hope — คนตกงานมีหวัง</div>
-          <div style={{ fontSize: 11, color: '#64748b' }}>AI แนะนำเส้นทางสร้างรายได้ใหม่ผ่าน OpenThai.ai</div>
+          <div style={{ fontSize: 11, color: '#64748b' }}>AI แนะนำเส้นทางสร้างรายได้ใหม่ผ่าน ทำแทน</div>
         </div>
       </header>
 
@@ -235,7 +235,7 @@ export default function HopePage() {
         )}
 
         <div style={{ textAlign: 'center', marginTop: 28, color: '#334155', fontSize: 12 }}>
-          OpenThai.ai Hope Program v1.0 · คลิกเดียว ชีวิตเปลี่ยน
+          ทำแทน Hope Program v1.0 · คลิกเดียว ชีวิตเปลี่ยน
         </div>
       </div>
     </div>

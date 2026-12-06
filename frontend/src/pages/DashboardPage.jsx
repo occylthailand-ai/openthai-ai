@@ -154,7 +154,7 @@ const QUICK_ACTIONS = [
   { icon: '🎯', label: 'Command Center', desc: 'ติดตามงานทุกแผนก · KPI Live',    route: '/corporate/command', color: '#ef4444', hot: true },
   { icon: '📣', label: 'PR & Comms',    desc: 'Press Release · Media · KOL',   route: '/corporate/pr', color: '#06b6d4' },
   { icon: '🛠️', label: 'AI Tools Hub', desc: 'เครื่องมือ AI ทั้งหมด', route: '/ai-tools', color: '#06b6d4' },
-  { icon: '▶️', label: 'TikTok Feed', desc: 'Feed สินค้า OTOP', route: '/tiktok', color: '#fe2c55' },
+  { icon: '▶️', label: 'TikTok Feed', desc: 'Feed สินค้าไทย', route: '/tiktok', color: '#fe2c55' },
   { icon: '👥', label: 'Facebook Feed', desc: 'โพสต์ + Marketplace', route: '/facebook', color: '#1877f2' },
   { icon: '💰', label: 'Affiliate', desc: 'รับ commission 20–40%', route: '/affiliate', color: '#f59e0b' },
 ];
@@ -290,7 +290,7 @@ const DashboardPage = ({ onLogout }) => {
         <div className="pro-topbar">
           <div>
             <h2 className="pro-greeting">สวัสดีผู้จัดการ 👋</h2>
-            <p className="pro-subgreeting">Openthai.ai Pro · วันนี้ระบบสร้างคอนเทนต์ไปแล้ว <strong style={{ color: '#a5b4fc' }}>{ticker.toLocaleString()}</strong> ชิ้น</p>
+            <p className="pro-subgreeting">ทำแทน Pro · วันนี้ระบบสร้างคอนเทนต์ไปแล้ว <strong style={{ color: '#a5b4fc' }}>{ticker.toLocaleString()}</strong> ชิ้น</p>
           </div>
           <button className="pro-cta-btn" onClick={() => navigate('/ai-generator')}>
             ⚡ สร้างคอนเทนต์ AI
@@ -390,7 +390,7 @@ const DashboardPage = ({ onLogout }) => {
             <div className="pro-section-title">🧠 16-Skills AI Framework</div>
             <div className="pro-skills-list glass-panel">
               <div className="pro-skills-header">
-                ระบบ AI ของ Openthai.ai ประกอบด้วย 16 ทักษะ (S1–S16) พัฒนาเฉพาะสำหรับสินค้าไทยและตลาด ASEAN
+                ระบบ AI ของ ทำแทน ประกอบด้วย 16 ทักษะ (S1–S16) พัฒนาเฉพาะสำหรับสินค้าไทยและตลาด ASEAN
               </div>
               {AI_SKILLS.map((s, i) => (
                 <div key={i} className="pro-skill-row" style={{ cursor: s.isNew ? 'pointer' : 'default' }} onClick={() => s.isNew && navigate('/skills')}>

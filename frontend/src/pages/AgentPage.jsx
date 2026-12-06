@@ -5,7 +5,7 @@ import { apiUrl, authHeaders } from '../apiBase';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const PLATFORMS  = ['TikTok','Facebook','Instagram Reels','YouTube Shorts','LINE'];
-const CATEGORIES = ['OTOP','อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','ทั่วไป'];
+const CATEGORIES = ['อาหาร','ความงาม','สิ่งทอ','เครื่องดื่ม','สมุนไพร','เครื่องประดับ','ทั่วไป'];
 const STYLES     = [{id:'sales',label:'💰 Sales'},{id:'educational',label:'🎓 Educational'},{id:'entertainment',label:'🎭 Entertainment'}];
 const SCHEDULES  = [{id:'daily',label:'📅 ทุกวัน'},{id:'weekly',label:'📆 ทุกสัปดาห์'},{id:'manual',label:'🖱️ Manual'}];
 const DAYS       = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์'];
@@ -22,7 +22,7 @@ const glass   = {background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,
 const inputSt = {width:'100%',background:'rgba(255,255,255,0.05)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:10,padding:'10px 13px',color:'#f8fafc',fontSize:13,fontFamily:"'Inter','Sarabun',sans-serif",boxSizing:'border-box',outline:'none'};
 const labelSt = {display:'block',fontSize:11,fontWeight:700,color:'#94a3b8',marginBottom:5,textTransform:'uppercase',letterSpacing:0.5};
 
-const EMPTY_FORM = {name:'',task:'content',product:'',category:'OTOP',platform:'TikTok',style:'sales',lang:'ภาษาไทย',audience:'ทั่วไป',price:'',problem:'',context:'',goal:'ปิดการขายที่เป็นธรรม (win-win ทุกฝ่าย)',stakeholders:'',schedule:'daily',hour:18,weekDay:1,lineEnabled:false,lineUserId:''};
+const EMPTY_FORM = {name:'',task:'content',product:'',category:'ทั่วไป',platform:'TikTok',style:'sales',lang:'ภาษาไทย',audience:'ทั่วไป',price:'',problem:'',context:'',goal:'ปิดการขายที่เป็นธรรม (win-win ทุกฝ่าย)',stakeholders:'',schedule:'daily',hour:18,weekDay:1,lineEnabled:false,lineUserId:''};
 
 // ─── Permanent system charter (backend/data/system_charter.json) ─────────────
 function CharterStrip() {
@@ -405,7 +405,7 @@ function TabSkills({ toast }) {
       {data.industry_ai_pulse && (
         <div style={glass}>
           <div style={{fontWeight:800,fontSize:14,marginBottom:6}}>🛰 กระแส AI ในอุตสาหกรรม vs โปรแกรมเรา</div>
-          <div style={{fontSize:12,color:'#64748b',marginBottom:14}}>เปรียบเทียบแนวผู้นำตลาดกับฟีเจอร์ Openthai.ai — ช่องว่างและวิธีบริหารจัดการ</div>
+          <div style={{fontSize:12,color:'#64748b',marginBottom:14}}>เปรียบเทียบแนวผู้นำตลาดกับฟีเจอร์ ทำแทน — ช่องว่างและวิธีบริหารจัดการ</div>
           <div style={{display:'grid',gap:12}}>
             {data.industry_ai_pulse.map((row, i) => (
               <div key={i} style={{background:'rgba(255,255,255,0.02)',borderRadius:12,padding:'12px 14px',border:'1px solid rgba(255,255,255,0.06)'}}>
@@ -446,7 +446,7 @@ function TabSkills({ toast }) {
 
       {/* Our 9 Skills */}
       <div style={glass}>
-        <div style={{fontWeight:800,fontSize:14,marginBottom:16}}>🧠 9-Skills ของ Openthai.ai</div>
+        <div style={{fontWeight:800,fontSize:14,marginBottom:16}}>🧠 9-Skills ของ ทำแทน</div>
         <div style={{display:'grid',gap:10}}>
           {data.our_skills.map(s=>(
             <div key={s.id}>
@@ -829,7 +829,7 @@ export default function AgentPage() {
   const [lineStatus, setLine] = useState(null);
 
   useEffect(() => {
-    document.title = 'AI Agent — Openthai.ai';
+    document.title = 'AI Agent — Thamthaen';
     loadAgents();
     fetch(apiUrl('/api/line/status')).then(r=>r.json()).then(setLine).catch(()=>{});
   }, []);

@@ -237,7 +237,7 @@ export default function CustomerFinderPage() {
         )}
 
         <div style={{ textAlign: 'center', marginTop: 28, color: '#334155', fontSize: 12 }}>
-          OpenThai.ai Customer Finder v1.0 · AI วิเคราะห์กลุ่มลูกค้า
+          ทำแทน Customer Finder v1.0 · AI วิเคราะห์กลุ่มลูกค้า
         </div>
       </div>
     </div>

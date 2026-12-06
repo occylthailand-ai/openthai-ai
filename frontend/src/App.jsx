@@ -21,9 +21,7 @@ const AIToolsHub = lazy(() => import('./pages/AIToolsHub'));
 const AffiliatePage = lazy(() => import('./pages/AffiliatePage'));
 const AffiliateDashboard = lazy(() => import('./pages/AffiliateDashboard'));
 const PricingPage = lazy(() => import('./pages/PricingPage'));
-const ProducerJoinPage = lazy(() => import('./pages/ProducerJoinPage'));
 const CatalogPage = lazy(() => import('./pages/CatalogPage'));
-const ProducerDirectoryPage = lazy(() => import('./pages/ProducerDirectoryPage'));
 const TrackOrderPage = lazy(() => import('./pages/TrackOrderPage'));
 const StorePage = lazy(() => import('./pages/StorePage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
@@ -193,12 +191,14 @@ function App() {
             {/* Public pages — ไม่ต้อง login */}
             <Route path="/" element={<LandingPage />} />
             <Route path="/pricing" element={<PricingPage />} />
-            <Route path="/join" element={<ProducerJoinPage />} />
-            <Route path="/producers" element={<ProducerJoinPage />} />
+            {/* /join, /producers, /find-producers, /find (หน้าผู้ผลิตแบบ OTOP เดิม) ซ่อนไว้หลังรีแบรนด์ ทำแทน —
+                redirect กลับหน้าแรก ไม่ลบไฟล์หน้า/ตารางใน DB เผื่อนำกลับมาใช้ */}
+            <Route path="/join" element={<Navigate to="/" replace />} />
+            <Route path="/producers" element={<Navigate to="/" replace />} />
             <Route path="/catalog" element={<CatalogPage />} />
             <Route path="/shop" element={<CatalogPage />} />
-            <Route path="/find-producers" element={<ProducerDirectoryPage />} />
-            <Route path="/find" element={<ProducerDirectoryPage />} />
+            <Route path="/find-producers" element={<Navigate to="/" replace />} />
+            <Route path="/find" element={<Navigate to="/" replace />} />
             <Route path="/track" element={<TrackOrderPage />} />
             <Route path="/store" element={<StorePage />} />
             <Route path="/admin" element={<AdminPage />} />

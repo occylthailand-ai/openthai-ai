@@ -2,8 +2,8 @@
 export const AF = {
   th: {
     nav: { back: '← กลับหน้าหลัก', hub: '💰 Affiliate Hub' },
-    badge: '🇹🇭 Openthai.ai Affiliate Program',
-    hero: { l1: 'แนะนำ → รับคอมมิชชั่น', l2: 'คอมมิชชั่นสูงสุด 40%', sub: 'แนะนำ Openthai.ai ให้เพื่อน Creator ไทย — เมื่อลูกค้าชำระเสร็จและแพลตฟอร์มโอนเงินส่วนต่างมาให้เรา เราโอนค่าคอมมิชชั่นให้คุณทุกวันจันทร์ โปร่งใส ไม่มีเงื่อนไขซ่อน' },
+    badge: '🇹🇭 Thamthaen Affiliate Program',
+    hero: { l1: 'แนะนำ → รับคอมมิชชั่น', l2: 'คอมมิชชั่นสูงสุด 40%', sub: 'แนะนำ ทำแทน ให้เพื่อน Creator ไทย — เมื่อลูกค้าชำระเสร็จและแพลตฟอร์มโอนเงินส่วนต่างมาให้เรา เราโอนค่าคอมมิชชั่นให้คุณทุกวันจันทร์ โปร่งใส ไม่มีเงื่อนไขซ่อน' },
     stats: [['1,200+', 'Creator ใช้แล้ว'], ['3x', 'คอนเทนต์โตไว'], ['40%', 'คอมมิชชั่นสูงสุด'], ['24ชม.', 'จ่ายทุกสัปดาห์']],
     how: { title: 'วิธีเริ่มต้น 4 ขั้นตอน' },
     steps: [
@@ -28,12 +28,12 @@ export const AF = {
     ],
     tpl: { title: '✏️ ข้อความพร้อมแชร์ (คัดลอกได้เลย)', copy: '📋 คัดลอก', copied: '✅ คัดลอกแล้ว!' },
     tpls: [
-      { key: 'tiktok', label: '📱 TikTok Caption', text: 'สร้างคอนเทนต์ TikTok ปัง ๆ ด้วย AI ไทยแท้ ใน 10 วินาที! ⚡\nไม่ต้องคิดสคริปต์ ไม่ต้องเขียนแคปชั่น ไม่ต้องหาแฮชแท็กอีกต่อไป 🔥\nใช้ฟรี 3 ครั้งวันนี้ ไม่ต้องสมัคร!\n👉 openthai-ai.com\n#Openthai.ai #AIไทย #TikTokContent #ContentCreator' },
+      { key: 'tiktok', label: '📱 TikTok Caption', text: 'สร้างคอนเทนต์ TikTok ปัง ๆ ด้วย AI ไทยแท้ ใน 10 วินาที! ⚡\nไม่ต้องคิดสคริปต์ ไม่ต้องเขียนแคปชั่น ไม่ต้องหาแฮชแท็กอีกต่อไป 🔥\nใช้ฟรี 3 ครั้งวันนี้ ไม่ต้องสมัคร!\n👉 openthai-ai.com\n#ทำแทน #AIไทย #TikTokContent #ContentCreator' },
       { key: 'fb', label: '📘 Facebook Post', text: '🚀 AI ไทยแท้ ช่วยสร้างคอนเทนต์ให้ครบเซ็ตใน 10 วินาที!\n✅ สคริปต์ ✅ แคปชั่น ✅ แฮชแท็ก\nคนไทยกว่า 1,200 คนใช้แล้ว คอนเทนต์โตไวขึ้น 3 เท่า 📈\nทดลองใช้ฟรีที่ openthai-ai.com' },
       { key: 'x', label: '🐦 Twitter/X', text: 'AI ไทยแท้ สร้างคอนเทนต์ TikTok ใน 10 วินาที 🤯\nใช้ฟรี 3 ครั้ง ไม่ต้องสมัคร 👇\nopenthai-ai.com\n#AI #Thailand #ContentCreator' },
     ],
     form: { title: '🚀 สมัคร Affiliate — ฟรี ไม่มีค่าใช้จ่าย' },
-    f: { name: 'ชื่อ-นามสกุล *', name_ph: 'สมชาย ใจดี', email: 'อีเมล *', phone: 'เบอร์โทร', platform: 'Platform หลัก', followers: 'จำนวน Followers', channel: 'ลิงก์ช่องหรือโปรไฟล์ (ถ้ามี)', channel_ph: 'https://tiktok.com/@yourhandle', note: 'แนะนำตัวสั้น ๆ (ไม่บังคับ)', note_ph: 'ทำคอนเทนต์ OTOP มา 3 ปี ...' },
+    f: { name: 'ชื่อ-นามสกุล *', name_ph: 'สมชาย ใจดี', email: 'อีเมล *', phone: 'เบอร์โทร', platform: 'Platform หลัก', followers: 'จำนวน Followers', channel: 'ลิงก์ช่องหรือโปรไฟล์ (ถ้ามี)', channel_ph: 'https://tiktok.com/@yourhandle', note: 'แนะนำตัวสั้น ๆ (ไม่บังคับ)', note_ph: 'ทำคอนเทนต์สินค้าไทยมา 3 ปี ...' },
     submit: '💰 สมัคร Affiliate ฟรี — เริ่มได้ทันที!', submitting: '⏳ กำลังสมัคร...', formnote: '✅ ฟรี 100% • ไม่มีค่าธรรมเนียม • ยกเลิกได้ทุกเมื่อ', errRequired: 'กรุณากรอกชื่อและอีเมล',
     followers: ['น้อยกว่า 1,000', '1,000 – 10,000', '10,000 – 50,000', '50,000 – 100,000', 'มากกว่า 100,000'],
     toast: { required: 'กรุณากรอกชื่อและอีเมลก่อนสมัคร', dup: 'อีเมลนี้สมัครไว้แล้ว กรุณาเช็ค Dashboard', success: '🎉 สมัคร Affiliate สำเร็จ! Ref Code: {code}', error: 'เกิดข้อผิดพลาด กรุณาลองใหม่' },
@@ -51,8 +51,8 @@ export const AF = {
 
   en: {
     nav: { back: '← Back home', hub: '💰 Affiliate Hub' },
-    badge: '🇹🇭 Openthai.ai Affiliate Program',
-    hero: { l1: 'Recommend → earn commission', l2: 'up to 40% commission', sub: 'Recommend Openthai.ai to fellow Thai creators — once the customer pays and the platform clears the net funds to us, we transfer your commission every Monday. Transparent, no hidden conditions.' },
+    badge: '🇹🇭 Thamthaen Affiliate Program',
+    hero: { l1: 'Recommend → earn commission', l2: 'up to 40% commission', sub: 'Recommend Thamthaen to fellow Thai creators — once the customer pays and the platform clears the net funds to us, we transfer your commission every Monday. Transparent, no hidden conditions.' },
     stats: [['1,200+', 'creators using it'], ['3x', 'faster content growth'], ['40%', 'max commission'], ['24h', 'weekly payouts']],
     how: { title: 'Get started in 4 steps' },
     steps: [
@@ -77,12 +77,12 @@ export const AF = {
     ],
     tpl: { title: '✏️ Ready-to-share copy', copy: '📋 Copy', copied: '✅ Copied!' },
     tpls: [
-      { key: 'tiktok', label: '📱 TikTok Caption', text: 'Create viral TikTok content with authentic Thai AI in 10 seconds! ⚡\nNo scripts, no captions, no hashtag hunting 🔥\n3 free tries today, no signup!\n👉 openthai-ai.com\n#Openthai.ai #ThaiAI #TikTokContent #ContentCreator' },
+      { key: 'tiktok', label: '📱 TikTok Caption', text: 'Create viral TikTok content with authentic Thai AI in 10 seconds! ⚡\nNo scripts, no captions, no hashtag hunting 🔥\n3 free tries today, no signup!\n👉 openthai-ai.com\n#Thamthaen #ThaiAI #TikTokContent #ContentCreator' },
       { key: 'fb', label: '📘 Facebook Post', text: '🚀 Authentic Thai AI builds a full content set in 10 seconds!\n✅ script ✅ caption ✅ hashtags\n1,200+ Thai creators already growing 3x faster 📈\nTry free at openthai-ai.com' },
       { key: 'x', label: '🐦 Twitter/X', text: 'Authentic Thai AI makes TikTok content in 10 seconds 🤯\n3 free tries, no signup 👇\nopenthai-ai.com\n#AI #Thailand #ContentCreator' },
     ],
     form: { title: '🚀 Become an Affiliate — free' },
-    f: { name: 'Full name *', name_ph: 'John Doe', email: 'Email *', phone: 'Phone', platform: 'Main platform', followers: 'Followers', channel: 'Channel / profile link (optional)', channel_ph: 'https://tiktok.com/@yourhandle', note: 'Short intro (optional)', note_ph: '3 years making OTOP content ...' },
+    f: { name: 'Full name *', name_ph: 'John Doe', email: 'Email *', phone: 'Phone', platform: 'Main platform', followers: 'Followers', channel: 'Channel / profile link (optional)', channel_ph: 'https://tiktok.com/@yourhandle', note: 'Short intro (optional)', note_ph: '3 years making Thai product content ...' },
     submit: '💰 Join Affiliate free — start now!', submitting: '⏳ Signing up...', formnote: '✅ 100% free • no fees • cancel anytime', errRequired: 'Please enter name and email',
     followers: ['under 1,000', '1,000 – 10,000', '10,000 – 50,000', '50,000 – 100,000', 'over 100,000'],
     toast: { required: 'Please enter name and email first', dup: 'This email is already registered — check your dashboard', success: '🎉 Affiliate signup complete! Ref code: {code}', error: 'Something went wrong, please try again' },
@@ -100,8 +100,8 @@ export const AF = {
 
   zh: {
     nav: { back: '← 返回首页', hub: '💰 联盟中心' },
-    badge: '🇹🇭 Openthai.ai 联盟计划',
-    hero: { l1: '推荐 → 赚取佣金', l2: '最高 40% 佣金', sub: '把 Openthai.ai 推荐给泰国创作者 — 客户付款后，待平台将净额结算给我们，每周一转账你的佣金。透明公开，无隐藏条件。' },
+    badge: '🇹🇭 Thamthaen 联盟计划',
+    hero: { l1: '推荐 → 赚取佣金', l2: '最高 40% 佣金', sub: '把 Thamthaen 推荐给泰国创作者 — 客户付款后，待平台将净额结算给我们，每周一转账你的佣金。透明公开，无隐藏条件。' },
     stats: [['1,200+', '创作者在用'], ['3x', '内容增长更快'], ['40%', '最高佣金'], ['24h', '每周结算']],
     how: { title: '4 步开始' },
     steps: [
@@ -126,12 +126,12 @@ export const AF = {
     ],
     tpl: { title: '✏️ 现成分享文案', copy: '📋 复制', copied: '✅ 已复制！' },
     tpls: [
-      { key: 'tiktok', label: '📱 TikTok 文案', text: '用正宗泰国 AI，10 秒做出爆款 TikTok 内容！⚡\n无需脚本、无需文案、无需找标签 🔥\n今天免费试 3 次，无需注册！\n👉 openthai-ai.com\n#Openthai.ai #泰国AI #TikTok内容' },
+      { key: 'tiktok', label: '📱 TikTok 文案', text: '用正宗泰国 AI，10 秒做出爆款 TikTok 内容！⚡\n无需脚本、无需文案、无需找标签 🔥\n今天免费试 3 次，无需注册！\n👉 openthai-ai.com\n#Thamthaen #泰国AI #TikTok内容' },
       { key: 'fb', label: '📘 Facebook 帖子', text: '🚀 正宗泰国 AI，10 秒生成整套内容！\n✅ 脚本 ✅ 文案 ✅ 标签\n超过 1,200 位泰国创作者已在用，增长快 3 倍 📈\n免费试用：openthai-ai.com' },
       { key: 'x', label: '🐦 Twitter/X', text: '正宗泰国 AI，10 秒生成 TikTok 内容 🤯\n免费试 3 次，无需注册 👇\nopenthai-ai.com\n#AI #泰国 #内容创作' },
     ],
     form: { title: '🚀 加入联盟 — 免费' },
-    f: { name: '姓名 *', name_ph: '张三', email: '邮箱 *', phone: '电话', platform: '主要平台', followers: '粉丝数', channel: '频道 / 主页链接（选填）', channel_ph: 'https://tiktok.com/@yourhandle', note: '简短介绍（选填）', note_ph: '做 OTOP 内容 3 年 ...' },
+    f: { name: '姓名 *', name_ph: '张三', email: '邮箱 *', phone: '电话', platform: '主要平台', followers: '粉丝数', channel: '频道 / 主页链接（选填）', channel_ph: 'https://tiktok.com/@yourhandle', note: '简短介绍（选填）', note_ph: '做泰国好物内容 3 年 ...' },
     submit: '💰 免费加入联盟 — 立即开始！', submitting: '⏳ 注册中...', formnote: '✅ 100% 免费 • 无手续费 • 随时取消', errRequired: '请填写姓名和邮箱',
     followers: ['少于 1,000', '1,000 – 10,000', '10,000 – 50,000', '50,000 – 100,000', '超过 100,000'],
     toast: { required: '请先填写姓名和邮箱', dup: '该邮箱已注册，请查看看板', success: '🎉 联盟注册成功！推荐码：{code}', error: '出错了，请重试' },

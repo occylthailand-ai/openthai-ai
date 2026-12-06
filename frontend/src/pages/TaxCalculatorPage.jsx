@@ -230,7 +230,7 @@ export default function TaxCalculatorPage() {
         )}
 
         <div style={{ textAlign: 'center', marginTop: 28, color: '#334155', fontSize: 12 }}>
-          OpenThai.ai Tax & Customs AI v1.0 · ประมาณการเบื้องต้น — ควรตรวจสอบกับผู้เชี่ยวชาญก่อนส่งออก
+          ทำแทน Tax & Customs AI v1.0 · ประมาณการเบื้องต้น — ควรตรวจสอบกับผู้เชี่ยวชาญก่อนส่งออก
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
   "name": "openthai-ai",
   "version": "1.0.0",
   "type": "module",
-  "description": "Openthai.ai — AI platform for Thai SMEs (content, commerce, matching)",
+  "description": "Thamthaen (ทำแทน) — a Thai assistant in LINE that thinks, picks and arranges things for you",
   "scripts": {
     "cde":           "node scripts/continuous-development-cli.mjs",
     "cde:sample":    "node scripts/continuous-development-cli.mjs sample",

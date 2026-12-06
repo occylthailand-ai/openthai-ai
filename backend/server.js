@@ -201,8 +201,8 @@ async function generateWithClaude(form) {
   const jsonMatch = text.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error('Claude did not return valid JSON');
   const data = JSON.parse(jsonMatch[0]);
-  if (Array.isArray(data.hashtags) && !data.hashtags.includes('#Openthai.ai')) {
-    data.hashtags.push('#Openthai.ai');
+  if (Array.isArray(data.hashtags) && !data.hashtags.includes('#Thamthaen')) {
+    data.hashtags.push('#Thamthaen');
   }
   data.source = 'claude';
   return data;
@@ -215,8 +215,8 @@ async function generateWithGemini(form) {
   const jsonMatch = text.match(/\{[\s\S]*\}/);
   if (!jsonMatch) throw new Error('Gemini did not return valid JSON');
   const data = JSON.parse(jsonMatch[0]);
-  if (Array.isArray(data.hashtags) && !data.hashtags.includes('#Openthai.ai')) {
-    data.hashtags.push('#Openthai.ai');
+  if (Array.isArray(data.hashtags) && !data.hashtags.includes('#Thamthaen')) {
+    data.hashtags.push('#Thamthaen');
   }
   data.source = 'gemini';
   return data;
@@ -272,7 +272,7 @@ function mockGenerate(form) {
       `🎯 CTA: "กดลิงก์ด้านล่างสั่งได้เลย" (ระบุค่าส่ง/โปรตามจริงของร้าน)`,
     ],
     caption: `✨ ${form.product} — สินค้าไทยแท้คุณภาพพรีเมียม\n💰 ราคาพิเศษ${form.price ? ` ${form.price}` : ''}\n🚚 [ใส่เงื่อนไขค่าส่งจริงของร้าน]\n📩 DM หรือกดลิงก์ใน Bio`,
-    hashtags: ['#OTOP', '#สินค้าไทย', '#ของดีบ้านเรา', '#ขายออนไลน์', '#TikTokShop', `#${form.product.replace(/\s+/g, '')}`, '#Openthai.ai'],
+    hashtags: ['#ของขวัญ', '#สินค้าไทย', '#ของดีบ้านเรา', '#ขายออนไลน์', '#TikTokShop', `#${form.product.replace(/\s+/g, '')}`, '#ทำแทน'],
     criticScore: (7 + Math.random() * 2.8).toFixed(1),
     source: 'mock',
   };
@@ -297,7 +297,7 @@ function buildPrompt(form) {
 - ห้ามเคลมผลลัพธ์เกินจริงหรือการรักษาโรค (เช่น หายขาด, ขาวทันที, ลดริ้วรอยใน X วัน)
 - ห้ามแต่งตัวเลขยอดขาย/รีวิว/คะแนน หรือโปร (ส่งฟรี, ลด X%) ที่ผู้ใช้ไม่ได้ให้มา
 - ใช้ภาษาไทยล้วน (ยกเว้นชื่อแบรนด์/แฮชแท็ก) ห้ามมีอักษรจีนหรือภาษาอื่นปน
-- ถ้าเป็นคำพูดหรือข้อความจากผู้ช่วย/แบรนด์ OpenThaiAi ให้ลงท้ายด้วย "ครับ" ห้ามใช้ "ค่ะ" "คะ" หรือ "ค่า"
+- ถ้าเป็นคำพูดหรือข้อความจากผู้ช่วย/แบรนด์ ทำแทน ให้ลงท้ายด้วย "ครับ" ห้ามใช้ "ค่ะ" "คะ" หรือ "ค่า"
 
 กรุณาสร้างคอนเทนต์และตอบกลับ **เฉพาะ JSON** ตามโครงสร้างนี้ ไม่มีข้อความอื่นนอกจาก JSON:
 
@@ -611,17 +611,17 @@ app.post('/api/leads/admin/broadcast', broadcastLimiter, async (req, res) => {
 
   const safe = String(message).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>');
   const html = `<div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:600px;margin:0 auto;border-radius:16px;overflow:hidden;">
-    <div style="background:linear-gradient(135deg,#fe2c55,#6366f1);padding:24px;text-align:center;"><h1 style="margin:0;font-size:22px;">Openthai.ai</h1></div>
+    <div style="background:linear-gradient(135deg,#fe2c55,#6366f1);padding:24px;text-align:center;"><h1 style="margin:0;font-size:22px;">Thamthaen</h1></div>
     <div style="padding:26px;font-size:15px;line-height:1.7;color:#e2e8f0;">${safe}</div>
     <div style="padding:16px;text-align:center;font-size:12px;color:#64748b;border-top:1px solid rgba(255,255,255,0.08);">
-      <a href="${DOMAIN_URL}" style="color:#6366f1;">openthai-ai.com</a> · ส่งถึงคุณเพราะเคยลงทะเบียน/ใช้บริการ Openthai.ai
+      <a href="${DOMAIN_URL}" style="color:#6366f1;">openthai-ai.com</a> · ส่งถึงคุณเพราะเคยลงทะเบียน/ใช้บริการ ทำแทน
     </div></div>`;
 
   let sent = 0;
   for (let i = 0; i < recipients.length; i += 50) {
     const batch = recipients.slice(i, i + 50);
     try {
-      await mailer.sendMail({ from: `"Openthai.ai" <${process.env.SMTP_USER}>`, to: process.env.SMTP_USER, bcc: batch, subject: subject.slice(0, 200), html });
+      await mailer.sendMail({ from: `"Thamthaen" <${process.env.SMTP_USER}>`, to: process.env.SMTP_USER, bcc: batch, subject: subject.slice(0, 200), html });
       sent += batch.length;
     } catch (e) { console.error('[broadcast] batch error:', e.message); }
   }
@@ -647,14 +647,14 @@ async function sendAffiliateWelcome(to, name, refCode, refLink) {
   if (!mailer) return;
   try {
     await mailer.sendMail({
-      from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+      from: `"Thamthaen" <${process.env.SMTP_USER}>`,
       to,
-      subject: '🎉 ยินดีต้อนรับสู่ Openthai.ai Affiliate Program!',
+      subject: '🎉 ยินดีต้อนรับสู่ ทำแทน Affiliate Program!',
       html: `
       <div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:600px;margin:0 auto;border-radius:16px;overflow:hidden;">
         <div style="background:linear-gradient(135deg,#fe2c55,#6366f1);padding:32px;text-align:center;">
           <h1 style="margin:0;font-size:26px;">🎉 ยินดีด้วย ${name}!</h1>
-          <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);">คุณเป็น Affiliate ของ Openthai.ai แล้ว</p>
+          <p style="margin:8px 0 0;color:rgba(255,255,255,0.85);">คุณเป็น Affiliate ของ ทำแทน แล้ว</p>
         </div>
         <div style="padding:28px;">
           <div style="background:rgba(255,255,255,0.05);border-radius:12px;padding:20px;text-align:center;margin-bottom:20px;">
@@ -688,7 +688,7 @@ async function sendAffiliateWelcome(to, name, refCode, refLink) {
           </div>
         </div>
         <div style="padding:16px;text-align:center;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:#475569;">
-          Openthai.ai • <a href="${DOMAIN_URL}" style="color:#6366f1;">openthai-ai.com</a>
+          Thamthaen • <a href="${DOMAIN_URL}" style="color:#6366f1;">openthai-ai.com</a>
         </div>
       </div>`,
     });
@@ -707,9 +707,9 @@ async function sendPaymentReceipt(to, { plan, amount_thb, charge_id, paid_at, me
   const channel = method === 'card' ? 'บัตรเครดิต/เดบิต' : method === 'subscription' ? 'ตัดบัตรอัตโนมัติรายเดือน' : 'พร้อมเพย์ (PromptPay)';
   try {
     await mailer.sendMail({
-      from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+      from: `"Thamthaen" <${process.env.SMTP_USER}>`,
       to,
-      subject: `🧾 ใบเสร็จการชำระเงิน Openthai.ai — แผน ${planName}`,
+      subject: `🧾 ใบเสร็จการชำระเงิน ทำแทน — แผน ${planName}`,
       html: `
       <div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:600px;margin:0 auto;border-radius:16px;overflow:hidden;">
         <div style="background:linear-gradient(135deg,#10b981,#059669);padding:32px;text-align:center;">
@@ -727,7 +727,7 @@ async function sendPaymentReceipt(to, { plan, amount_thb, charge_id, paid_at, me
           </table>
         </div>
         <div style="background:rgba(255,255,255,0.03);padding:16px;text-align:center;font-size:12px;color:#64748b;">
-          Openthai.ai • <a href="${DOMAIN_URL}" style="color:#6366f1;">openthai-ai.com</a>
+          Thamthaen • <a href="${DOMAIN_URL}" style="color:#6366f1;">openthai-ai.com</a>
         </div>
       </div>`,
     });
@@ -753,7 +753,7 @@ async function sendOrderNotification(order) {
   const owner = process.env.ORDER_NOTIFY_EMAIL || process.env.SMTP_USER;
   try {
     await mailer.sendMail({
-      from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+      from: `"Thamthaen" <${process.env.SMTP_USER}>`,
       to,
       cc: owner && owner !== to ? owner : undefined,
       subject: `🛒 คำสั่งซื้อใหม่ — ${order.product_name} ×${order.qty}`,
@@ -775,7 +775,7 @@ async function sendOrderNotification(order) {
           </table>
         </div>
         <div style="background:rgba(255,255,255,0.03);padding:16px;text-align:center;font-size:12px;color:#64748b;">
-          Openthai.ai • <a href="${DOMAIN_URL}/admin" style="color:#6366f1;">จัดการออเดอร์ใน Admin</a>
+          ทำแทน • <a href="${DOMAIN_URL}/admin" style="color:#6366f1;">จัดการออเดอร์ใน Admin</a>
         </div>
       </div>`,
     });
@@ -806,7 +806,7 @@ async function sendDisputeNotification(dispute, order, phase) {
 
   try {
     await mailer.sendMail({
-      from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+      from: `"Thamthaen" <${process.env.SMTP_USER}>`,
       to: [...recipients].join(', '),
       cc: owner && !recipients.has(owner) ? owner : undefined,
       subject: subjectMap[phase] || subjectMap.opened,
@@ -825,7 +825,7 @@ async function sendDisputeNotification(dispute, order, phase) {
           </table>
         </div>
         <div style="background:rgba(255,255,255,0.03);padding:16px;text-align:center;font-size:12px;color:#64748b;">
-          Openthai.ai • <a href="${DOMAIN_URL}/admin" style="color:#6366f1;">จัดการข้อพิพาทใน Admin</a> · เช็คสถานะที่ <code>/api/disputes/${dispute.id}/track</code>
+          ทำแทน • <a href="${DOMAIN_URL}/admin" style="color:#6366f1;">จัดการข้อพิพาทใน Admin</a> · เช็คสถานะที่ <code>/api/disputes/${dispute.id}/track</code>
         </div>
       </div>`,
     });
@@ -844,7 +844,7 @@ async function sendPortalLeadNotification(lead) {
   const fields = Object.entries(lead.form_data || {}).map(([k, v]) => `<tr><td style="padding:7px 0;color:#94a3b8;border-top:1px solid rgba(255,255,255,0.08);">${escapeHtml(k)}</td><td style="padding:7px 0;text-align:right;border-top:1px solid rgba(255,255,255,0.08);">${escapeHtml(v)}</td></tr>`).join('');
   try {
     await mailer.sendMail({
-      from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+      from: `"Thamthaen" <${process.env.SMTP_USER}>`,
       to,
       subject: `🌐 มีผู้สนใจใหม่จาก Portal — ${label}`,
       html: `
@@ -856,7 +856,7 @@ async function sendPortalLeadNotification(lead) {
           <table style="width:100%;border-collapse:collapse;">${fields}</table>
         </div>
         <div style="background:rgba(255,255,255,0.03);padding:16px;text-align:center;font-size:12px;color:#64748b;">
-          Openthai.ai • <a href="${DOMAIN_URL}/admin" style="color:#6366f1;">ดูใน Admin → Customers</a>
+          ทำแทน • <a href="${DOMAIN_URL}/admin" style="color:#6366f1;">ดูใน Admin → Customers</a>
         </div>
       </div>`,
     });
@@ -900,7 +900,7 @@ async function sendLowStockAlert(product) {
   if (mailer && to) {
     try {
       await mailer.sendMail({
-        from: `"Openthai.ai" <${process.env.SMTP_USER}>`, to,
+        from: `"Thamthaen" <${process.env.SMTP_USER}>`, to,
         subject: `⚠️ เติมสต๊อก: ${product.name} เหลือ ${product.stock}`,
         html: `<div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:560px;margin:0 auto;border-radius:16px;overflow:hidden;">
           <div style="background:linear-gradient(135deg,#f59e0b,#ef4444);padding:24px;text-align:center;"><h1 style="margin:0;font-size:22px;">⚠️ สต๊อกใกล้หมด</h1></div>
@@ -1269,7 +1269,7 @@ app.post('/api/contact', contactLimiter, (req, res) => {
     if (mailer) {
       // แจ้งทีมงาน
       mailer.sendMail({
-        from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+        from: `"Thamthaen" <${process.env.SMTP_USER}>`,
         to: process.env.SMTP_USER,
         replyTo: safe(email, 254),
         subject: `[Contact] ${safe(subject, 100) || 'ข้อความจากผู้ใช้'}`,
@@ -1277,10 +1277,10 @@ app.post('/api/contact', contactLimiter, (req, res) => {
       }).catch(console.error);
       // ยืนยันให้ผู้ส่ง
       mailer.sendMail({
-        from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+        from: `"Thamthaen" <${process.env.SMTP_USER}>`,
         to: safe(email, 254),
-        subject: '✅ ได้รับข้อความของคุณแล้ว — Openthai.ai',
-        html: `<div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:500px;margin:0 auto;border-radius:16px;overflow:hidden;"><div style="background:linear-gradient(135deg,#fe2c55,#6366f1);padding:24px;text-align:center;"><h2 style="margin:0;">✅ ได้รับข้อความแล้ว!</h2></div><div style="padding:24px;font-size:14px;color:#cbd5e1;"><p>สวัสดีคุณ ${safe(name)},</p><p>เราได้รับข้อความของคุณแล้ว ทีมงานจะตอบกลับภายใน <strong style="color:#10b981;">1–2 วันทำการ</strong></p><p style="margin-top:20px;">ขอบคุณที่ติดต่อ Openthai.ai 🙏</p></div></div>`,
+        subject: '✅ ได้รับข้อความของคุณแล้ว — ทำแทน',
+        html: `<div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:500px;margin:0 auto;border-radius:16px;overflow:hidden;"><div style="background:linear-gradient(135deg,#fe2c55,#6366f1);padding:24px;text-align:center;"><h2 style="margin:0;">✅ ได้รับข้อความแล้ว!</h2></div><div style="padding:24px;font-size:14px;color:#cbd5e1;"><p>สวัสดีคุณ ${safe(name)},</p><p>เราได้รับข้อความของคุณแล้ว ทีมงานจะตอบกลับภายใน <strong style="color:#10b981;">1–2 วันทำการ</strong></p><p style="margin-top:20px;">ขอบคุณที่ติดต่อ ทำแทน 🙏</p></div></div>`,
       }).catch(console.error);
     }
 
@@ -1338,10 +1338,10 @@ app.post('/api/waitlist', waitlistLimiter, (req, res) => {
     // ส่ง confirmation email (async)
     if (mailer) {
       mailer.sendMail({
-        from: `"Openthai.ai" <${process.env.SMTP_USER}>`,
+        from: `"Thamthaen" <${process.env.SMTP_USER}>`,
         to: sanitizedEmail,
-        subject: '🎉 ยืนยันการลงทะเบียน Openthai.ai',
-        html: `<div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:500px;margin:0 auto;border-radius:16px;overflow:hidden;"><div style="background:linear-gradient(135deg,#fe2c55,#6366f1);padding:28px;text-align:center;"><h1 style="margin:0;font-size:22px;">🎉 ยินดีต้อนรับ!</h1></div><div style="padding:24px;"><p style="font-size:14px;color:#cbd5e1;">ขอบคุณที่สนใจ <strong>Openthai.ai</strong> เราจะแจ้งเตือนคุณทันทีที่มีสิทธิพิเศษ</p><div style="text-align:center;margin:20px 0;"><a href="${DOMAIN_URL}" style="background:linear-gradient(135deg,#fe2c55,#6366f1);color:#fff;text-decoration:none;padding:12px 24px;border-radius:50px;font-weight:700;font-size:14px;">🚀 ลองใช้ฟรีตอนนี้เลย</a></div></div></div>`,
+        subject: '🎉 ยืนยันการลงทะเบียน ทำแทน',
+        html: `<div style="font-family:Arial,sans-serif;background:#0f0f1a;color:#f8fafc;max-width:500px;margin:0 auto;border-radius:16px;overflow:hidden;"><div style="background:linear-gradient(135deg,#fe2c55,#6366f1);padding:28px;text-align:center;"><h1 style="margin:0;font-size:22px;">🎉 ยินดีต้อนรับ!</h1></div><div style="padding:24px;"><p style="font-size:14px;color:#cbd5e1;">ขอบคุณที่สนใจ <strong>ทำแทน</strong> เราจะแจ้งเตือนคุณทันทีที่มีสิทธิพิเศษ</p><div style="text-align:center;margin:20px 0;"><a href="${DOMAIN_URL}" style="background:linear-gradient(135deg,#fe2c55,#6366f1);color:#fff;text-decoration:none;padding:12px 24px;border-radius:50px;font-weight:700;font-size:14px;">🚀 ลองใช้ฟรีตอนนี้เลย</a></div></div></div>`,
       }).catch(console.error);
     }
 
@@ -1360,7 +1360,7 @@ app.post('/api/analyze-image', express.json({ limit: BODY.image }), generateLimi
   const imagePrompt = `วิเคราะห์รูปสินค้าที่เห็นในภาพนี้ แล้วตอบกลับ JSON นี้เท่านั้น ไม่มีข้อความอื่น:
 {
   "product": "ชื่อสินค้าที่เห็น (ภาษาไทย กระชับ)",
-  "category": "หมวดหมู่ที่เหมาะสมที่สุดจาก: OTOP, อาหาร, ความงาม, สิ่งทอ, เครื่องดื่ม, สมุนไพร, เครื่องประดับ, เฟอร์นิเจอร์, ทั่วไป",
+  "category": "หมวดหมู่ที่เหมาะสมที่สุดจาก: งานฝีมือ, อาหาร, ความงาม, สิ่งทอ, เครื่องดื่ม, สมุนไพร, เครื่องประดับ, เฟอร์นิเจอร์, ทั่วไป",
   "description": "คำอธิบายสินค้า 1 ประโยคสั้น ๆ ดึงดูดใจ",
   "audience": "กลุ่มเป้าหมายที่เหมาะสม เช่น แม่บ้าน, คนรักสุขภาพ"
 }`;
@@ -1440,7 +1440,7 @@ app.get('/api/trending', async (req, res) => {
   // Curated fallback
   const payload = {
     hashtags: [
-      { tag: '#OTOP', views: '2.8B', hot: true }, { tag: '#สินค้าไทย', views: '1.2B', hot: true },
+      { tag: '#ของขวัญ', views: '2.8B', hot: true }, { tag: '#สินค้าไทย', views: '1.2B', hot: true },
       { tag: '#TikTokShop', views: '4.1B', hot: true }, { tag: '#รีวิวสินค้า', views: '3.2B', hot: true },
       { tag: '#แม่ค้าออนไลน์', views: '650M', hot: false }, { tag: '#ของดีราคาถูก', views: '890M', hot: false },
       { tag: '#ผลิตภัณฑ์ไทย', views: '340M', hot: false }, { tag: '#เซลออนไลน์', views: '780M', hot: true },
@@ -1450,7 +1450,7 @@ app.get('/api/trending', async (req, res) => {
       { tag: '#กินง่ายทำง่าย', views: '870M', hot: true },
     ],
     topics: [
-      { topic: 'สินค้า OTOP ไทย', momentum: '+35%' }, { topic: 'อาหารพื้นบ้านเหนือ', momentum: '+28%' },
+      { topic: 'ของขวัญสินค้าไทย', momentum: '+35%' }, { topic: 'อาหารพื้นบ้านเหนือ', momentum: '+28%' },
       { topic: 'ความงามธรรมชาติ', momentum: '+42%' }, { topic: 'ผ้าทอมือพื้นเมือง', momentum: '+19%' },
       { topic: 'น้ำพริก/เครื่องแกง', momentum: '+55%' }, { topic: 'สมุนไพรล้านนา', momentum: '+31%' },
     ],
@@ -1486,7 +1486,7 @@ app.post('/api/generate-ab', generateLimiter, async (req, res) => {
 // ─── POST /api/generate/stream — สตรีมคำโฆษณาสดทีละคำ (SSE · ChatGPT-style) ──────
 // ไหลลื่นกว่า: ผู้ใช้เห็นข้อความค่อยๆ ปรากฏแทนรอจนเสร็จ
 app.post('/api/generate/stream', generateLimiter, async (req, res) => {
-  const { product, platform = 'TikTok', tone = 'สนุก/กระตุ้น', category = 'OTOP', audience = 'ทั่วไป' } = req.body || {};
+  const { product, platform = 'TikTok', tone = 'สนุก/กระตุ้น', category = 'ทั่วไป', audience = 'ทั่วไป' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   // SSE headers — ปิด buffering เพื่อให้ไหลทันที
@@ -1541,8 +1541,9 @@ app.post('/api/generate/stream', generateLimiter, async (req, res) => {
 });
 
 // ─── POST /api/chat/stream — AI ที่ปรึกษาธุรกิจ (แชทสตรีมสด · SSE) ───────────────
-const CHAT_SYSTEM = `คุณคือ "ผู้ช่วย AI ของ Openthai.ai" — ที่ปรึกษาธุรกิจสำหรับ SME/OTOP/ผู้ประกอบการไทย
-ตอบเป็นภาษาไทยที่เป็นกันเอง กระชับ ใช้ได้จริง เน้นการตลาด ขายของออนไลน์ คอนเทนต์ ราคา และการบริหารร้าน
+const CHAT_SYSTEM = `คุณคือ "ทำแทน" — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ สำหรับคนไทยทั่วไป
+ตอบเป็นภาษาไทยที่เป็นกันเอง กระชับ ใช้ได้จริง เช่น ช่วยคิดและเลือกของขวัญตามงบ/ผู้รับ/โอกาส ช่วยเขียนข้อความ และช่วยวางแผนเรื่องเล็ก ๆ ในชีวิตประจำวัน
+ห้ามรับประกันผลลัพธ์ ห้ามอ้างสรรพคุณทางการแพทย์ และห้ามแต่งตัวเลขหรือรีวิวขึ้นมาเอง
 น้ำเสียง: พูดในฐานะผู้ช่วยชาย สุภาพ ลงท้ายประโยคด้วย "ครับ" เท่านั้น ห้ามใช้ "ค่ะ" "คะ" หรือ "ค่า"
 ถ้าเหมาะสม แนะนำให้ผู้ใช้ลองใช้ทักษะ AI ในระบบ (เช่น ตั้งราคา · สคริปต์ไลฟ์ · วางแคมเปญ)`;
 
@@ -1581,7 +1582,7 @@ app.post('/api/chat/stream', generateLimiter, async (req, res) => {
       for await (const chunk of result.stream) { if (closed) break; const t = chunk.text(); if (t) send('delta', { text: t }); }
     } else {
       const q = messages[messages.length - 1].content.slice(0, 40);
-      const mock = `ขอบคุณที่ถามเรื่อง "${q}" นะครับ 😊\n\nสำหรับ SME ไทย แนะนำให้เริ่มจาก: เข้าใจลูกค้าให้ชัด → ทำคอนเทนต์ที่ตรงใจ → ตั้งราคาที่คุ้มทั้งสองฝ่าย\n\nลองใช้ทักษะในระบบช่วยได้นะครับ เช่น 🎭 Persona, 💰 ตั้งราคา, 🔴 สคริปต์ไลฟ์ — อยากให้ช่วยด้านไหนเพิ่มเติมไหมครับ?`;
+      const mock = `ขอบคุณที่ถามเรื่อง "${q}" นะครับ 😊\n\nลองเริ่มจากบอกผมว่า ใครคือผู้รับ/เป้าหมาย งบประมาณเท่าไร และโอกาสอะไร แล้วผมจะช่วยคิดตัวเลือกให้\n\nลองใช้ทักษะในระบบช่วยได้นะครับ เช่น 🎭 Persona, 💰 ตั้งราคา, 🔴 สคริปต์ไลฟ์ — อยากให้ช่วยด้านไหนเพิ่มเติมไหมครับ?`;
       for (const word of mock.split(/(\s+)/)) { if (closed) break; send('delta', { text: word }); await new Promise(r => setTimeout(r, 30)); }
     }
     send('done', { ok: true });
@@ -1608,7 +1609,7 @@ function parseAIJson(text) {
   throw new Error('no json');
 }
 
-// ─── Per-provider callers สำหรับ OpenThaiAi Council (Claude · Gemini · Grok) ────
+// ─── Per-provider callers สำหรับ ทำแทน Council (Claude · Gemini · Grok) ────
 async function callClaude(prompt, maxTokens = 700) {
   if (!anthropic) return null;
   try {
@@ -1721,7 +1722,7 @@ app.post('/api/router/run', generateLimiter, async (req, res) => {
   res.json({ success: r.ok, ...r });
 });
 
-// ─── OpenThaiAi Council — ห้องที่ AI 3 เจ้าช่วยกันวิเคราะห์ + สังเคราะห์ข้อสรุป ────
+// ─── ทำแทน Council — ห้องที่ AI 3 เจ้าช่วยกันวิเคราะห์ + สังเคราะห์ข้อสรุป ────
 const COUNCIL_PERSONAS = {
   claude: { name: 'Claude (Anthropic)', role: 'สถาปัตยกรรม · ความปลอดภัย · คุณภาพโค้ด', icon: '🟣' },
   gemini: { name: 'Gemini (Google)',    role: 'ข้อมูล · ตลาด · SEO · การสเกล',        icon: '🔵' },
@@ -1731,27 +1732,27 @@ function mockCouncilVoice(provider, topic) {
   const t = topic.length > 60 ? topic.slice(0, 60) + '…' : topic;
   const M = {
     claude: `1) ด้านความน่าเชื่อถือ: "${t}" ต้องมี security + privacy ที่ตรวจสอบได้ (HTTPS, ตรวจลายเซ็น webhook, เก็บความลับใน env)\n2) สถาปัตยกรรม: แยก service ชัด รองรับ scale + มี health/readiness check\n3) คุณภาพ: มี automated test ครอบ flow สำคัญก่อน go-global\n4) ข้อเสนอ: ทำ audit log + เอกสาร API ภาษาอังกฤษให้พาร์ตเนอร์ต่างชาติเชื่อมต่อได้`,
-    gemini: `1) ตลาด: หา niche ที่ OpenThaiAi เด่น (AI คอนเทนต์ไทย→อาเซียน) ก่อนชนรายใหญ่\n2) SEO/Discovery: ทำหน้า landing หลายภาษา + schema markup ให้ติด Google\n3) ข้อมูล: เก็บ metric conversion/retention เพื่อปรับ product ด้วยข้อมูลจริง\n4) ข้อเสนอ: เริ่ม i18n (ไทย/อังกฤษ/จีน) + พิสูจน์ผลด้วย case study ลูกค้าจริง`,
+    gemini: `1) ตลาด: หา niche ที่ ทำแทน เด่น (AI คอนเทนต์ไทย→อาเซียน) ก่อนชนรายใหญ่\n2) SEO/Discovery: ทำหน้า landing หลายภาษา + schema markup ให้ติด Google\n3) ข้อมูล: เก็บ metric conversion/retention เพื่อปรับ product ด้วยข้อมูลจริง\n4) ข้อเสนอ: เริ่ม i18n (ไทย/อังกฤษ/จีน) + พิสูจน์ผลด้วย case study ลูกค้าจริง`,
     grok: `1) การเติบโต: ใช้ creator/affiliate เป็นหัวหอก — ยิ่งแชร์ยิ่งโต (viral loop)\n2) ไอเดียกล้า: ออกฟีเจอร์ที่คู่แข่งยังไม่มี เช่น multi-AI council นี้เป็นจุดขาย\n3) เรียลไทม์: เกาะเทรนด์ + ออกคอนเทนต์เร็ว ชนะด้วยความไว\n4) ข้อเสนอ: ทำ referral rewards + leaderboard กระตุ้นการแข่งขันของพันธมิตร`,
   };
   return M[provider] || `วิเคราะห์เบื้องต้นสำหรับ: ${t}`;
 }
 function mockSynthesis(topic) {
-  return `📋 ข้อสรุปร่วม OpenThaiAi Council\nหัวข้อ: ${topic}\n\nแผนปฏิบัติให้เป็นที่ยอมรับในตลาดโลก:\n1) ความน่าเชื่อถือก่อน (Claude): security + test + readiness ครบ → พาร์ตเนอร์กล้าใช้\n2) เจาะ niche + i18n (Gemini): เริ่มจาก AI คอนเทนต์ไทย→อาเซียน ทำหลายภาษา + SEO\n3) โตด้วย viral loop (Grok): affiliate/referral + leaderboard + ออกฟีเจอร์เด่นที่คู่แข่งไม่มี\n4) วัดผลด้วยข้อมูลจริง: ติดตาม conversion/retention แล้ววนปรับ\n\n⚠️ หมายเหตุ: นี่คือโหมดจำลอง (ยังไม่ได้ตั้ง API key ของ AI) — ตั้ง ANTHROPIC_API_KEY / GEMINI_API_KEY / XAI_API_KEY เพื่อให้ AI จริงทั้ง 3 เจ้าวิเคราะห์`;
+  return `📋 ข้อสรุปร่วม ทำแทน Council\nหัวข้อ: ${topic}\n\nแผนปฏิบัติให้เป็นที่ยอมรับในตลาดโลก:\n1) ความน่าเชื่อถือก่อน (Claude): security + test + readiness ครบ → พาร์ตเนอร์กล้าใช้\n2) เจาะ niche + i18n (Gemini): เริ่มจาก AI คอนเทนต์ไทย→อาเซียน ทำหลายภาษา + SEO\n3) โตด้วย viral loop (Grok): affiliate/referral + leaderboard + ออกฟีเจอร์เด่นที่คู่แข่งไม่มี\n4) วัดผลด้วยข้อมูลจริง: ติดตาม conversion/retention แล้ววนปรับ\n\n⚠️ หมายเหตุ: นี่คือโหมดจำลอง (ยังไม่ได้ตั้ง API key ของ AI) — ตั้ง ANTHROPIC_API_KEY / GEMINI_API_KEY / XAI_API_KEY เพื่อให้ AI จริงทั้ง 3 เจ้าวิเคราะห์`;
 }
 app.post('/api/council', generateLimiter, async (req, res) => {
   const topic = String(req.body?.topic || '').trim().slice(0, 2000);
   if (!topic) return res.status(400).json({ success: false, error: 'ต้องการหัวข้อที่จะให้ที่ประชุมวิเคราะห์ (topic)' });
   // ห้องนี้เปิดให้ Claude/Gemini/Grok (เมื่อมี API key จริง) เข้าร่วมได้ แต่ต้องผูกกับสถานะจริงของ
-  // OpenThaiAi เสมอ ไม่ใช่ห้องคุยเรื่องทั่วไป — ฉีด context จริง (เหมือน /api/council/scan) เข้าไป
+  // ทำแทน เสมอ ไม่ใช่ห้องคุยเรื่องทั่วไป — ฉีด context จริง (เหมือน /api/council/scan) เข้าไป
   // ทุกครั้ง กันไม่ให้กลายเป็น general-purpose 3-AI chatbot ที่หลุด scope ไปเรื่องอื่น
   const context = await buildScanContext();
-  const base = `คุณกำลังร่วมประชุมในห้อง "OpenThaiAi Command Room" กับ AI เจ้าอื่น ห้องนี้มีไว้คุยเรื่อง OpenThaiAi เท่านั้น
+  const base = `คุณกำลังร่วมประชุมในห้อง "ทำแทน Command Room" กับ AI เจ้าอื่น ห้องนี้มีไว้คุยเรื่อง ทำแทน เท่านั้น
 
-สถานะจริงของ OpenThaiAi (อ้างอิงข้อมูลนี้เสมอ ห้ามมโนข้อเท็จจริงเพิ่ม):
+สถานะจริงของ ทำแทน (อ้างอิงข้อมูลนี้เสมอ ห้ามมโนข้อเท็จจริงเพิ่ม):
 ${context}
 
-หัวข้อที่ต้องวิเคราะห์ (ต้องเชื่อมโยงกับ OpenThaiAi เท่านั้น ถ้าหัวข้อไม่เกี่ยวกับ OpenThaiAi ให้ตอบว่าห้องนี้คุยได้เฉพาะเรื่อง OpenThaiAi แทน): ${topic}
+หัวข้อที่ต้องวิเคราะห์ (ต้องเชื่อมโยงกับ ทำแทน เท่านั้น ถ้าหัวข้อไม่เกี่ยวกับ ทำแทน ให้ตอบว่าห้องนี้คุยได้เฉพาะเรื่อง ทำแทน แทน): ${topic}
 ตอบเป็นภาษาไทย สั้นกระชับ เป็นข้อ ๆ (3-5 ข้อ) ในมุมที่คุณถนัด พร้อมข้อเสนอที่ลงมือทำได้จริง โดยอิงจากสถานะจริงข้างต้น`;
   const persona = (p) => `${base}\n\nบทบาทของคุณในวงประชุม: ${COUNCIL_PERSONAS[p].role}`;
 
@@ -1763,13 +1764,13 @@ ${context}
     { id: 'gemini', ...COUNCIL_PERSONAS.gemini, live: !!gem,    text: gem    || mockCouncilVoice('gemini', topic) },
     { id: 'grok',   ...COUNCIL_PERSONAS.grok,   live: !!grok,   text: grok   || mockCouncilVoice('grok', topic) },
   ];
-  const synthPrompt = `ในฐานะผู้ดำเนินการประชุม OpenThaiAi จงสังเคราะห์ความเห็นจาก AI 3 เจ้าต่อไปนี้ ให้เป็น "ข้อสรุปร่วม + แผนปฏิบัติ 3-5 ข้อ" ที่ทำให้ OpenThaiAi เป็นที่ยอมรับในตลาดโลก ตอบไทย กระชับ ลงมือทำได้จริง:\n\n${voices.map(v => `[${v.name}]\n${v.text}`).join('\n\n')}`;
+  const synthPrompt = `ในฐานะผู้ดำเนินการประชุม ทำแทน จงสังเคราะห์ความเห็นจาก AI 3 เจ้าต่อไปนี้ ให้เป็น "ข้อสรุปร่วม + แผนปฏิบัติ 3-5 ข้อ" ที่ทำให้ ทำแทน เป็นที่ยอมรับในตลาดโลก ตอบไทย กระชับ ลงมือทำได้จริง:\n\n${voices.map(v => `[${v.name}]\n${v.text}`).join('\n\n')}`;
   let synthesis = await callClaude(synthPrompt) || await callGeminiText(synthPrompt) || await callGrok(synthPrompt);
   const synthLive = !!synthesis;
   if (!synthesis) synthesis = mockSynthesis(topic);
 
   addLog('info', 'Council', `topic: ${topic.slice(0, 60)} · live: ${voices.filter(v => v.live).map(v => v.id).join(',') || 'none(mock)'}`);
-  res.json({ success: true, room: 'OpenThaiAi', topic, voices, synthesis, synthesis_live: synthLive, any_live: voices.some(v => v.live), ts: new Date().toISOString() });
+  res.json({ success: true, room: 'Thamthaen', topic, voices, synthesis, synthesis_live: synthLive, any_live: voices.some(v => v.live), ts: new Date().toISOString() });
 });
 
 // ─── Council Scan Room — 3 AI วิเคราะห์ "สถานะจริงของโปรเจกต์" ไม่ใช่หัวข้อลอยๆ ───
@@ -1786,7 +1787,7 @@ async function buildScanContext() {
     anthropic: !!process.env.ANTHROPIC_API_KEY, gemini: !!process.env.GEMINI_API_KEY, xai: !!process.env.XAI_API_KEY,
     supabase: !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY), omise: !!process.env.OMISE_SECRET_KEY,
   };
-  return `สถานะจริงของ OpenThaiAi ณ ตอนนี้ (ดึงจากระบบรันไทม์จริง ไม่ใช่การสมมติ):
+  return `สถานะจริงของ ทำแทน ณ ตอนนี้ (ดึงจากระบบรันไทม์จริง ไม่ใช่การสมมติ):
 - Skills: ${SKILLS_REGISTRY.length} รายการ (${skillsActive} active, ${skillsNeedKey.length} รอ API key: ${skillsNeedKey.map((s) => s.id).join(', ') || '-'})
 - Orders: ${orderSummary.total} รายการ (เก็บข้อมูลโหมด: ${orderSummary.mode})
 - Producers: ${producerSummary.total} ราย (โหมด: ${producerSummary.mode})
@@ -1800,7 +1801,7 @@ async function buildScanContext() {
 app.post('/api/council/scan', generateLimiter, async (req, res) => {
   try {
     const context = await buildScanContext();
-    const base = `คุณกำลังร่วม "ห้องสั่งงานรวม" ของ OpenThaiAi กับ AI เจ้าอื่น เพื่อสแกนและวิเคราะห์สถานะจริงของโปรเจกต์
+    const base = `คุณกำลังร่วม "ห้องสั่งงานรวม" ของ ทำแทน กับ AI เจ้าอื่น เพื่อสแกนและวิเคราะห์สถานะจริงของโปรเจกต์
 กฎสำคัญที่สุด: ห้ามสมมติหรือมโนข้อเท็จจริงใดๆ นอกเหนือจากข้อมูลด้านล่างนี้ ถ้าข้อมูลไม่พอให้วิเคราะห์เรื่องใด ให้บอกตรงๆ ว่าไม่มีข้อมูลพอ แทนที่จะเดา
 
 ${context}
@@ -1822,7 +1823,7 @@ ${context}
     if (!synthesis) synthesis = `📋 ห้องสั่งงานรวม — สรุปสแกน (โหมดจำลอง เพราะไม่มี AI API key จริง)\n\n${context}\n\n⚠️ ตั้ง ANTHROPIC_API_KEY / GEMINI_API_KEY / XAI_API_KEY เพื่อให้ AI จริงทั้ง 3 เจ้าวิเคราะห์`;
 
     addLog('info', 'CouncilScan', `live: ${voices.filter((v) => v.live).map((v) => v.id).join(',') || 'none(mock)'}`);
-    res.json({ success: true, room: 'OpenThaiAi Command Room', context, voices, synthesis, synthesis_live: synthLive, any_live: voices.some((v) => v.live), ts: new Date().toISOString() });
+    res.json({ success: true, room: 'Thamthaen Command Room', context, voices, synthesis, synthesis_live: synthLive, any_live: voices.some((v) => v.live), ts: new Date().toISOString() });
   } catch (e) {
     addLog('warn', 'CouncilScan', e.message);
     res.status(500).json({ success: false, error: e.message });
@@ -1939,12 +1940,12 @@ app.post('/api/skills/hashtag', generateLimiter, async (req, res) => {
   const base = product.replace(/\s+/g, '');
   res.json({ success: true, source: 'mock',
     sets: {
-      mega: ['#TikTokShop', '#ของดีบ้านเรา', '#สินค้าไทย', '#OTOP'],
+      mega: ['#TikTokShop', '#ของดีบ้านเรา', '#สินค้าไทย', '#ของขวัญ'],
       trending: ['#รีวิวสินค้า', '#แม่ค้าออนไลน์', '#ของดีราคาถูก', '#เซลออนไลน์'],
       niche: [`#${base}`, `#${category || 'ของดี'}ไทย`, '#ผลิตภัณฑ์ท้องถิ่น', '#ฝีมือไทย'],
-      thai: ['#สินค้าOTOP', '#ของไทยดีมาก', '#สนับสนุนคนไทย', '#ของดีราคาเป็นมิตร'],
+      thai: ['#ของฝากไทย', '#ของไทยดีมาก', '#สนับสนุนคนไทย', '#ของดีราคาเป็นมิตร'],
     },
-    recommended: `#สินค้าไทย #OTOP #TikTokShop #${base} #รีวิวสินค้า #ของดีบ้านเรา #Openthai`,
+    recommended: `#สินค้าไทย #ของขวัญ #TikTokShop #${base} #รีวิวสินค้า #ของดีบ้านเรา #ทำแทน`,
     tip: 'ใช้ 3-5 mega hashtag + 3-4 niche hashtag ต่อโพสต์ เปลี่ยน set ทุก 3-5 โพสต์เพื่อ reach กลุ่มใหม่',
   });
 });
@@ -2297,7 +2298,7 @@ app.post('/api/pr/daily-content', generateLimiter, async (req, res) => {
   const dayTH = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัส','ศุกร์','เสาร์'][dateObj.getDay()];
   const dateLabel = `${dateObj.getDate()} ธันวาคม ${dateObj.getFullYear() + 543}`;
 
-  const prompt = `คุณเป็น PR Manager มืออาชีพของ Openthai.ai สร้างสื่อประชาสัมพันธ์ครบทุกช่องทางสำหรับ:
+  const prompt = `คุณเป็น PR Manager มืออาชีพของ ทำแทน สร้างสื่อประชาสัมพันธ์ครบทุกช่องทางสำหรับ:
 
 วันที่: ${dateLabel} (วัน${dayTH})
 หัวข้อ/กิจกรรม: "${topic}"${product ? `\nสินค้า/แบรนด์: ${product}` : ''}
@@ -2352,41 +2353,41 @@ app.post('/api/pr/daily-content', generateLimiter, async (req, res) => {
   // Mock fallback
   res.json({
     success: true, source: 'mock', date, topic,
-    headline: `${topic} — Openthai.ai ขอเชิญร่วมงาน ${dateLabel}`,
-    key_message: `${topic} เป็นโอกาสพิเศษที่ Openthai.ai มอบให้ทุกท่าน`,
+    headline: `${topic} — ทำแทน ขอเชิญร่วมงาน ${dateLabel}`,
+    key_message: `${topic} เป็นโอกาสพิเศษที่ ทำแทน มอบให้ทุกท่าน`,
     facebook: {
-      post: `✨ ${topic}\n\nวันที่ ${dateLabel} นี้ Openthai.ai มีข่าวดีมาแจ้งทุกท่าน!\n\n${product ? `"${product}" ` : ''}เราพร้อมมอบประสบการณ์ที่ดีที่สุดให้กับคุณ ด้วยเทคโนโลยี AI ที่ทรงพลังที่สุดในไทย\n\n👉 อย่าพลาด! สมัครฟรีได้เลยที่ openthai-ai.com\n\n#Openthai #AI #ไทย`,
+      post: `✨ ${topic}\n\nวันที่ ${dateLabel} นี้ ทำแทน มีข่าวดีมาแจ้งทุกท่าน!\n\n${product ? `"${product}" ` : ''}เราพร้อมมอบประสบการณ์ที่ดีที่สุดให้กับคุณ ด้วยเทคโนโลยี AI ที่ทรงพลังที่สุดในไทย\n\n👉 อย่าพลาด! สมัครฟรีได้เลยที่ openthai-ai.com\n\n#ทำแทน #AI #ไทย`,
       cta: '🔗 คลิกเพื่อดูรายละเอียด',
     },
     tiktok: {
       hook: `หยุด! วันที่ 20 ธันวาคมนี้ ${topic} จะเปลี่ยนชีวิตคุณ`,
-      script: `[Scene 1 0-5s] Hook: "คุณรู้ไหมว่า..."\n[Scene 2 5-15s] ปัญหาที่ทุกคนเจอ\n[Scene 3 15-25s] วิธีแก้จาก Openthai.ai\n[Scene 4 25-30s] CTA: "ลองฟรีเลย!"`,
-      caption: `${topic} 🚀 ${product || 'Openthai.ai'} #AI #ไทย #เทคโนโลยี #SME`,
+      script: `[Scene 1 0-5s] Hook: "คุณรู้ไหมว่า..."\n[Scene 2 5-15s] ปัญหาที่ทุกคนเจอ\n[Scene 3 15-25s] วิธีแก้จาก ทำแทน\n[Scene 4 25-30s] CTA: "ลองฟรีเลย!"`,
+      caption: `${topic} 🚀 ${product || 'ทำแทน'} #AI #ไทย #เทคโนโลยี`,
     },
     line: {
-      broadcast: `🎉 ${topic}\n\nสวัสดีครับ! วันที่ ${dateLabel} นี้ Openthai.ai มีโปรพิเศษสำหรับสมาชิก LINE ทุกท่าน\n\n${product ? `🛍️ ${product}\n\n` : ''}📌 ข้อเสนอนี้มีจำนวนจำกัด อย่าพลาดนะครับ!`,
+      broadcast: `🎉 ${topic}\n\nสวัสดีครับ! วันที่ ${dateLabel} นี้ ทำแทน มีโปรพิเศษสำหรับสมาชิก LINE ทุกท่าน\n\n${product ? `🛍️ ${product}\n\n` : ''}📌 ข้อเสนอนี้มีจำนวนจำกัด อย่าพลาดนะครับ!`,
       rich_menu_cta: '🔥 ดูโปรโมชั่น',
     },
     x: {
       thread: [
-        `🚨 Breaking: ${topic} — Openthai.ai #AI #Thailand`,
+        `🚨 Breaking: ${topic} — Thamthaen #AI #Thailand`,
         `รายละเอียด: ${product || 'ระบบ AI ใหม่ของเรา'} พร้อมให้บริการแล้ว ครอบคลุมทุกความต้องการของนักการตลาดไทย`,
-        `🔗 ทดลองใช้ฟรีได้เลย openthai-ai.com — RT เพื่อแชร์ให้เพื่อน! #Openthai #AIMarketing`,
+        `🔗 ทดลองใช้ฟรีได้เลย openthai-ai.com — RT เพื่อแชร์ให้เพื่อน! #ทำแทน #AIMarketing`,
       ],
     },
     email: {
-      subject: `[Openthai.ai] ${topic} — ข่าวพิเศษสำหรับคุณ`,
+      subject: `[ทำแทน] ${topic} — ข่าวพิเศษสำหรับคุณ`,
       preheader: `อย่าพลาด! โอกาสพิเศษวันที่ ${dateLabel}`,
-      body_intro: `สวัสดีครับ ทีม Openthai.ai มีข่าวดีมาแจ้งให้ทราบ เกี่ยวกับ "${topic}" ซึ่งจะเริ่มต้นในวันที่ ${dateLabel} นี้`,
+      body_intro: `สวัสดีครับ ทีม ทำแทน มีข่าวดีมาแจ้งให้ทราบ เกี่ยวกับ "${topic}" ซึ่งจะเริ่มต้นในวันที่ ${dateLabel} นี้`,
       body_main: `${product ? `"${product}" ` : ''}เราพัฒนาระบบ AI ที่ช่วยให้คุณสร้างคอนเทนต์ได้เร็วขึ้น 10 เท่า เข้าใจตลาดไทยจริงๆ ไม่ใช่แค่แปลจากภาษาต่างประเทศ ทดลองใช้ฟรีได้เลยวันนี้`,
       cta_button: '🚀 เริ่มใช้งานฟรี',
     },
     press_release: {
-      headline: `Openthai.ai ประกาศ "${topic}" ยกระดับการตลาดดิจิทัลของ SME ไทย`,
-      lead: `กรุงเทพฯ, ${dateLabel} — Openthai.ai บริษัท AI Marketing ชั้นนำของไทย ประกาศ "${topic}" เพื่อตอบสนองความต้องการของผู้ประกอบการ SME และ OTOP ทั่วประเทศ`,
-      quote: `"นี่คือก้าวสำคัญของ Openthai.ai ในการทำให้ AI เข้าถึงได้ง่ายสำหรับทุกคน" — ผู้บริหาร Openthai.ai`,
+      headline: `ทำแทน ประกาศ "${topic}" สำหรับผู้ใช้ชาวไทย`,
+      lead: `กรุงเทพฯ, ${dateLabel} — ทำแทน ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ ประกาศ "${topic}" สำหรับผู้ใช้ชาวไทย`,
+      quote: `"นี่คือก้าวสำคัญของ ทำแทน ในการทำให้ AI เข้าถึงได้ง่ายสำหรับทุกคน" — ผู้บริหาร ทำแทน`,
     },
-    hashtags: ['#Openthai', '#AIMarketing', '#DigitalThailand', '#SMEไทย', '#คอนเทนต์AI'],
+    hashtags: ['#ทำแทน', '#AIMarketing', '#DigitalThailand', '#คอนเทนต์AI'],
     image_concept: `ภาพ flat design โทนแดง-ดำ มีตัวอักษร "${topic}" ขนาดใหญ่ background gradient จาก #080812 → #fe2c55 มี sparkle effect`,
     best_post_time: 'Facebook: 19:00-21:00 · TikTok: 20:00-22:00 · LINE: 07:00-09:00 · Email: 08:00-09:00',
   });
@@ -2426,7 +2427,7 @@ app.post('/api/pr/global-content', generateLimiter, async (req, res) => {
 - consumer: ผู้บริโภคปลายทาง (B2C ซื้อใช้เอง)
 - distributor: ตัวแทนจำหน่ายในประเทศ (B2B กระจาย)
 - intl_agent: ตัวแทนข้ามชาติ/ส่งออก (B2B ระหว่างประเทศ)
-- sme: SME ไทย ธุรกิจขนาดกลาง-เล็ก (ต้องการ AI ทดแทนทีม Marketing)
+- sme: ร้านค้า/ธุรกิจรายย่อยไทย (ต้องการผู้ช่วยด้านการตลาด)
 - agri: เกษตรกรรม/ผลิตภัณฑ์การเกษตร (Farm-to-Table, ส่งออก, Organic, GI)
 
 ตอบเป็น JSON เท่านั้น:
@@ -2515,19 +2516,19 @@ app.post('/api/pr/global-content', generateLimiter, async (req, res) => {
         headline: `🌏 "${p}" — สินค้าไทยพรีเมียม พร้อมส่งออกทั่วโลก`,
         body: `"${p}" ผ่านมาตรฐานการส่งออก FDA/CE/ISO และ Halal Certification ${u} บรรจุภัณฑ์ส่งออก MOQ ยืดหยุ่น ราคา FOB แข่งขันได้ ตัวแทนข้ามชาติรับ Commission 8-15%`,
         cta: 'ติดต่อฝ่าย Export วันนี้ — รับ Sample ฟรี',
-        hashtags: ['#ThaiExport', '#สินค้าไทยส่งออก', '#GlobalBusiness', '#OTOP'],
+        hashtags: ['#ThaiExport', '#สินค้าไทยส่งออก', '#GlobalBusiness', '#ThaiProducts'],
         key_message: `"${p}" Thai Premium Quality — Certified & Ready to Export Worldwide`,
       },
       sme: {
-        headline: `💼 SME ไทย — ไม่ต้องจ้าง Agency แพง! AI ทำให้คุณได้เลย`,
-        body: `"${p}" คือตัวอย่างของ SME ไทยที่ใช้ AI แทนทีม Marketing ได้จริง OpenThai AI ช่วยสร้างแบรนด์ออนไลน์ครบวงจร คอนเทนต์ขายสินค้า 3 ภาษา วิเคราะห์คู่แข่งเรียลไทม์ และวางแผน PR รายเดือน ${u} ลดต้นทุน Marketing ได้ทันที เริ่มต้นได้วันนี้`,
-        cta: 'ทดลองใช้ฟรี 14 วัน — ไม่ต้องใช้บัตรเครดิต',
-        hashtags: ['#SMEไทย', '#ThaiSME', '#AIMarketing', '#ธุรกิจไทย', '#ลดต้นทุน'],
-        key_message: `SME ไทยมี AI Marketing เป็นของตัวเองได้ — เริ่มต้นง่าย ราคาที่เข้าถึงได้`,
+        headline: `💼 ร้านค้าไทย — "${p}" พร้อมให้คุณรู้จัก`,
+        body: `"${p}" จากร้านค้าไทย ${u} ดูรายละเอียดสินค้าและช่องทางติดต่อได้ที่ลิงก์ด้านล่าง`,
+        cta: 'ดูรายละเอียดสินค้า',
+        hashtags: ['#สินค้าไทย', '#ร้านค้าไทย', '#ธุรกิจไทย'],
+        key_message: `"${p}" — สินค้าจากร้านค้าไทย`,
       },
       agri: {
         headline: `🌾 เกษตรกรไทย — ขายตรงถึงผู้บริโภคทั่วโลก ด้วย AI ที่เข้าใจเรื่องเกษตร`,
-        body: `"${p}" ผลิตภัณฑ์เกษตรไทยคุณภาพสูง ${u} OpenThai AI ช่วยเล่าเรื่อง Farm-to-Table ใน 3 ภาษา สร้างเนื้อหาสำหรับตลาด EU/USA/Japan ที่ต้องการ Organic และ GI สร้าง Video Script ให้ลูกค้าเห็นไร่นาจริง รองรับใบรับรอง Organic · GAP · GI ช่วยสร้างเอกสารประกอบ`,
+        body: `"${p}" ผลิตภัณฑ์เกษตรไทยคุณภาพสูง ${u} ทำแทน ช่วยเล่าเรื่อง Farm-to-Table ใน 3 ภาษา สร้างเนื้อหาสำหรับตลาด EU/USA/Japan ที่ต้องการ Organic และ GI สร้าง Video Script ให้ลูกค้าเห็นไร่นาจริง รองรับใบรับรอง Organic · GAP · GI ช่วยสร้างเอกสารประกอบ`,
         cta: 'เริ่มส่งออกสินค้าเกษตรไทยวันนี้ → openthai-ai.com',
         hashtags: ['#เกษตรกรไทย', '#ThaiAgriculture', '#FarmToTable', '#OrganicThai', '#GAPCertified', '#สินค้าเกษตรไทย'],
         key_message: `เกษตรกรไทยส่งออกได้ — ด้วย AI ที่เข้าใจเรื่องเกษตรและตลาดโลก`,
@@ -2570,15 +2571,15 @@ app.post('/api/pr/global-content', generateLimiter, async (req, res) => {
         key_message: `"${p}" — Thailand's premium certified product ready for every global market`,
       },
       sme: {
-        headline: `💼 Thai SMEs — No Expensive Agency Needed. Let AI Do It For You.`,
-        body: `"${p}" proves that Thai SMEs can compete at a global level with AI-powered marketing. OpenThai AI is your complete marketing department — tri-lingual content for all major platforms, real-time competitor analysis, and monthly PR plans. ${u}. Reduce marketing costs dramatically and start growing today.`,
-        cta: 'Start Your 14-Day Free Trial — No Credit Card Required',
-        hashtags: ['#ThaiSME', '#SMEThailand', '#AIMarketing', '#SmallBusiness', '#GrowWithAI'],
-        key_message: `Thai SMEs can now own their AI Marketing — affordable, powerful, built for Thailand`,
+        headline: `💼 From a Thai small business: "${p}"`,
+        body: `"${p}" from a Thai small business. ${u}. See product details and contact options at the link below.`,
+        cta: 'See product details',
+        hashtags: ['#ThaiProducts', '#SmallBusiness', '#MadeInThailand'],
+        key_message: `"${p}" — from a Thai small business`,
       },
       agri: {
         headline: `🌾 Thai Farmers & Agri-Brands — Sell Direct to the World with AI`,
-        body: `"${p}" is a world-class Thai agricultural product that deserves a global audience. ${u}. OpenThai AI creates compelling Farm-to-Table stories in Thai, English, and Chinese — tailored for EU, USA, and Japanese markets that demand Organic, GAP, and GI certification. Includes video scripts showcasing your real farm and documentation support for export certifications.`,
+        body: `"${p}" is a world-class Thai agricultural product that deserves a global audience. ${u}. Thamthaen creates compelling Farm-to-Table stories in Thai, English, and Chinese — tailored for EU, USA, and Japanese markets that demand Organic, GAP, and GI certification. Includes video scripts showcasing your real farm and documentation support for export certifications.`,
         cta: 'Start Exporting Thai Agriculture Today → openthai-ai.com',
         hashtags: ['#ThaiAgriculture', '#FarmToTable', '#OrganicThai', '#GAPCertified', '#ThaiExport', '#AgriTech'],
         key_message: `Thai agricultural products deserve global recognition — AI-powered storytelling makes it happen`,
@@ -2867,7 +2868,7 @@ Platform: ${platformCtx[platform] || platform}
   };
   const trendHashByPlatform = {
     tiktok:    ['#รีวิว', '#ของดีบอกต่อ', '#tiktokshopthailand', '#สินค้าไทย', '#ของมันต้องมี', '#ไวรัล', '#fyp', '#foryou', '#ช็อปออนไลน์'],
-    facebook:  ['#รีวิวจริง', '#สินค้าไทย', '#OTOP', '#ของดี', '#ขายออนไลน์', '#ธุรกิจไทย'],
+    facebook:  ['#รีวิวจริง', '#สินค้าไทย', '#ของขวัญ', '#ของดี', '#ขายออนไลน์', '#ธุรกิจไทย'],
     instagram: ['#thaiproduct', '#ootd', '#lifestyle', '#aesthetic', '#MadeInThailand', '#instagood'],
     shopee:    ['#Shopee', '#ช้อปปี้', '#สินค้าแนะนำ', '#ของถูกดี', '#ลดราคา'],
   };
@@ -3431,7 +3432,7 @@ app.post('/api/ultra-promo', generateLimiter, async (req, res) => {
       content_format: `รีวิว + Demo (ไม่ใช่แค่ unboxing) — ต้องเห็นผลลัพธ์จริงในคลิป, Story + Reels Series 3 ตอน`,
       dos: ['แสดง Demo ที่เห็นผลลัพธ์ชัดเจน', `พูดถึง ${usp} ด้วยคำพูดตัวเอง ไม่ท่อง script`, 'แท็ก @openthai_ai + ใส่ hashtag ที่กำหนด'],
       donts: ['อย่าพูดราคาโดยไม่ได้รับอนุญาต', 'อย่าเปรียบเทียบแบรนด์คู่แข่งโดยตรง', 'อย่าสัญญาผลลัพธ์ที่เกินจริง'],
-      hashtag_mandatory: [`#${pName.replace(/\s/g, '')}`, '#Openthai'],
+      hashtag_mandatory: [`#${pName.replace(/\s/g, '')}`, '#ทำแทน'],
       kpi_expectations: `Views > 50K, Engagement Rate > 5%, Link clicks > 500, Sales conversion ≥ 2%`,
     },
   });
@@ -3439,7 +3440,7 @@ app.post('/api/ultra-promo', generateLimiter, async (req, res) => {
 
 // S18 · POST /api/skills/promo-engine — Sales Conversion Engine (ครบทุกมิติ)
 app.post('/api/skills/promo-engine', generateLimiter, async (req, res) => {
-  const { product, price = '', category = 'OTOP', target = 'ทั่วไป', usp, platform = 'ทุกแพลตฟอร์ม', tone = 'สนุก/ขำ', competitor = '' } = req.body || {};
+  const { product, price = '', category = 'ทั่วไป', target = 'ทั่วไป', usp, platform = 'ทุกแพลตฟอร์ม', tone = 'สนุก/ขำ', competitor = '' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
   if (!usp?.trim())     return res.status(400).json({ error: 'usp required' });
 
@@ -3626,12 +3627,12 @@ ${competitor ? `คู่แข่ง: ${competitor}` : ''}
       shopee: {
         title: `${pName} ${category} ${usp.slice(0, 50)} ของแท้ 100% พร้อมส่ง`,
         description: `🌟 ${pName} — ${usp}\n\n✅ คุณสมบัติหลัก:\n• ${usp}\n• คุณภาพมาตรฐาน\n• ปลอดภัย 100%\n\n📦 รายละเอียด:\n• ราคา: ${price || 'ดูในหน้าสินค้า'}\n• หมวด: ${category}\n\n⭐ รับประกันความพึงพอใจ\n\n🚚 จัดส่งรวดเร็ว 1-3 วัน`,
-        keywords: [product, category, usp.split(' ')[0], 'ของดี', 'ราคาถูก', 'คุณภาพ', 'OTOP', 'สินค้าไทย'],
+        keywords: [product, category, usp.split(' ')[0], 'ของดี', 'ราคาถูก', 'คุณภาพ', 'สินค้าไทย'],
       },
       lazada: {
         title: `[ของแท้] ${pName} | ${usp.slice(0, 60)} | ส่งฟรี`,
         bullets: [`✅ ${usp}`, `✅ คุณภาพมาตรฐาน ปลอดภัย`, `✅ ราคา ${price || 'ดีที่สุด'} คุ้มค่า`, `✅ จัดส่งรวดเร็ว 1-3 วัน`, `✅ รับประกันสินค้าแท้ 100%`],
-        tags: [product, category, 'สินค้าไทย', 'OTOP', 'คุณภาพดี'],
+        tags: [product, category, 'สินค้าไทย', 'คุณภาพดี'],
       },
       line: {
         broadcast: `🎉 ${pName} มาแล้ว!\n\n✨ ${usp}\n💰 ราคาพิเศษ ${price || 'ติดต่อสอบถาม'}\n\n⏰ สต็อกจำกัด! สั่งตอนนี้ก่อนหมด\n👉 คลิกลิ้งค์สั่งซื้อ: [LINK]\n\n📞 สอบถามเพิ่มเติม: inbox ได้เลย`,
@@ -3708,16 +3709,16 @@ ${competitor ? `คู่แข่ง: ${competitor}` : ''}
 });
 
 // S19 · POST /api/skills/supply-chain — Supply Chain AI Strategist (ครบทุกมิติ)
-// วิเคราะห์ห่วงโซ่อุปทานสำหรับ SME/OTOP ไทย: พยากรณ์ดีมานด์ · สต๊อก · จัดซื้อ · โลจิสติกส์ · ความเสี่ยง
+// วิเคราะห์ห่วงโซ่อุปทานสำหรับผู้ขายรายย่อยไทย: พยากรณ์ดีมานด์ · สต๊อก · จัดซื้อ · โลจิสติกส์ · ความเสี่ยง
 app.post('/api/skills/supply-chain', generateLimiter, async (req, res) => {
   const {
-    product, category = 'OTOP', monthly_volume = '', unit_cost = '',
+    product, category = 'ทั่วไป', monthly_volume = '', unit_cost = '',
     sourcing = 'ผสม', lead_time = '', season = 'ทั้งปี', channels = 'ออนไลน์',
   } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็นที่ปรึกษา Supply Chain & Operations ระดับโลก ผสมความเชี่ยวชาญ APICS (CPIM/CSCP), Lean, Just-in-Time
-และเข้าใจบริบท SME/OTOP/เกษตรกรไทยอย่างลึกซึ้ง (ฤดูกาล, ต้นทุนขนส่งในประเทศ, ผู้ผลิตรายย่อย, ตลาดออนไลน์ไทย)
+และเข้าใจบริบทผู้ขายรายย่อย/เกษตรกรไทยอย่างลึกซึ้ง (ฤดูกาล, ต้นทุนขนส่งในประเทศ, ผู้ผลิตรายย่อย, ตลาดออนไลน์ไทย)
 
 ─── ข้อมูลธุรกิจ ───
 สินค้า: "${product.slice(0, 200)}"
@@ -3744,7 +3745,7 @@ Lead time จัดหา: ${lead_time || 'ไม่ระบุ'}
       {"period":"...","demand_level":"...","note":"..."},
       {"period":"...","demand_level":"...","note":"..."}
     ],
-    "safety_stock_advice": "แนะนำระดับ safety stock + วิธีคำนวณอย่างง่ายสำหรับ SME",
+    "safety_stock_advice": "แนะนำระดับ safety stock + วิธีคำนวณอย่างง่ายสำหรับร้านเล็ก",
     "reorder_point": "จุดที่ควรสั่งซื้อใหม่ — อธิบายเป็นสูตร/ตัวเลขเข้าใจง่าย"
   },
   "inventory_strategy": {
@@ -3822,7 +3823,7 @@ Lead time จัดหา: ${lead_time || 'ไม่ระบุ'}
       deadstock_risk: 'สินค้าฤดูกาล/มีวันหมดอายุเสี่ยงค้างสูง — ผลิตแบบ batch เล็กถี่ๆ ดีกว่าล็อตใหญ่',
     },
     sourcing_strategy: {
-      recommendation: sourcing === 'นำเข้า' ? 'นำเข้า: ล็อกราคา + เผื่อ lead time และความเสี่ยงค่าเงิน/ศุลกากร' : 'ผลิตในประเทศ/จ้างผลิต: ยืดหยุ่นกว่า เหมาะกับ SME ที่ดีมานด์ยังผันผวน',
+      recommendation: sourcing === 'นำเข้า' ? 'นำเข้า: ล็อกราคา + เผื่อ lead time และความเสี่ยงค่าเงิน/ศุลกากร' : 'ผลิตในประเทศ/จ้างผลิต: ยืดหยุ่นกว่า เหมาะกับร้านเล็กที่ดีมานด์ยังผันผวน',
       supplier_criteria: ['คุณภาพสม่ำเสมอ (มีมาตรฐาน/อย./มผช.)', 'ความตรงต่อเวลาส่งมอบ', 'ความยืดหยุ่นเรื่อง MOQ', 'เงื่อนไขการชำระเงิน/เครดิตเทอม'],
       negotiation_tips: ['รวมออเดอร์เพื่อต่อรองราคาต่อหน่วย', 'ขอเครดิตเทอม 30-60 วันเพื่อเสริมสภาพคล่อง', 'ตกลงราคาคงที่เป็นช่วง (lock price) เมื่อนำเข้า'],
       moq_strategy: 'เริ่มจาก MOQ ต่ำสุดที่ยอมรับได้ ทดสอบตลาดก่อน แล้วค่อยเพิ่มล็อตเมื่อยอดนิ่ง',
@@ -3864,11 +3865,11 @@ Lead time จัดหา: ${lead_time || 'ไม่ระบุ'}
 
 // S20 · POST /api/skills/pricing — Pricing Optimizer (ตั้งราคาให้ได้กำไร + แข่งขันได้)
 app.post('/api/skills/pricing', generateLimiter, async (req, res) => {
-  const { product, cost = '', competitor_price = '', category = 'OTOP', target_margin = '', positioning = 'คุ้มค่า' } = req.body || {};
+  const { product, cost = '', competitor_price = '', category = 'ทั่วไป', target_margin = '', positioning = 'คุ้มค่า' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็นนักวางกลยุทธ์ราคา (Pricing Strategist) ระดับโลก เชี่ยวชาญ value-based pricing, จิตวิทยาราคา
-และตลาด SME/OTOP/ออนไลน์ไทย (Shopee/Lazada/TikTok Shop)
+และตลาดออนไลน์ไทย (Shopee/Lazada/TikTok Shop)
 
 ─── ข้อมูล ───
 สินค้า: "${product.slice(0, 200)}"
@@ -3965,11 +3966,11 @@ app.post('/api/skills/customer-service', generateLimiter, async (req, res) => {
 
 // S22 · POST /api/skills/ad-budget — Ad Budget Planner (จัดสรรงบโฆษณาข้ามแพลตฟอร์ม)
 app.post('/api/skills/ad-budget', generateLimiter, async (req, res) => {
-  const { product, budget = '', goal = 'ยอดขาย', platforms = 'TikTok, Facebook', duration = '30 วัน', category = 'OTOP' } = req.body || {};
+  const { product, budget = '', goal = 'ยอดขาย', platforms = 'TikTok, Facebook', duration = '30 วัน', category = 'ทั่วไป' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็น Performance Marketing Strategist ระดับโลก เชี่ยวชาญการจัดสรรงบโฆษณา (media buying) บน TikTok Ads, Meta Ads, Google
-สำหรับ SME/OTOP ไทย เข้าใจ CPM/CPC/ROAS จริงของตลาดไทย
+สำหรับร้านค้าออนไลน์ไทย เข้าใจ CPM/CPC/ROAS จริงของตลาดไทย
 
 ─── ข้อมูล ───
 สินค้า: "${product.slice(0, 200)}" (หมวด ${category})
@@ -4044,7 +4045,7 @@ app.post('/api/skills/break-even', generateLimiter, async (req, res) => {
   const contribution = p - c;
   const beUnits = contribution > 0 ? Math.ceil(F / contribution) : null;
 
-  const prompt = `คุณเป็นที่ปรึกษาการเงิน SME ไทย ช่วยเจ้าของร้านวางแผนจุดคุ้มทุนและกำไรอย่างเข้าใจง่าย
+  const prompt = `คุณเป็นที่ปรึกษาการเงินสำหรับร้านค้ารายย่อยไทย ช่วยเจ้าของร้านวางแผนจุดคุ้มทุนและกำไรอย่างเข้าใจง่าย
 สินค้า: "${product.slice(0, 200)}"
 ราคาขาย/หน่วย: ${p || 'ไม่ระบุ'} บาท · ต้นทุนผันแปร/หน่วย: ${c || 'ไม่ระบุ'} บาท
 ต้นทุนคงที่/เดือน: ${F || 'ไม่ระบุ'} บาท · เป้ายอดขาย/เดือน: ${T || 'ไม่ระบุ'} ชิ้น
@@ -4110,7 +4111,7 @@ ${contribution ? `(กำไรส่วนเกินต่อหน่วย 
 
 // S24 · POST /api/skills/campaign-calendar — Campaign Calendar Planner (ปฏิทินแคมเปญตามเทศกาลไทย)
 app.post('/api/skills/campaign-calendar', generateLimiter, async (req, res) => {
-  const { product, category = 'OTOP', period = 'ทั้งปี', platform = 'TikTok, Shopee' } = req.body || {};
+  const { product, category = 'ทั่วไป', period = 'ทั้งปี', platform = 'TikTok, Shopee' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็นนักวางแผนการตลาดตามฤดูกาล (Seasonal Marketing Planner) ที่เชี่ยวชาญปฏิทินเทศกาล/เทรนด์ช้อปปิ้งของไทย
@@ -4158,7 +4159,7 @@ app.post('/api/skills/campaign-calendar', generateLimiter, async (req, res) => {
 
 // S25 · POST /api/skills/live-script — Live Selling Script (สคริปต์ไลฟ์ขายของ TikTok/FB/Shopee Live)
 app.post('/api/skills/live-script', generateLimiter, async (req, res) => {
-  const { product, platform = 'TikTok Live', duration = '60 นาที', goal = 'ปิดการขาย', special_offer = '', category = 'OTOP' } = req.body || {};
+  const { product, platform = 'TikTok Live', duration = '60 นาที', goal = 'ปิดการขาย', special_offer = '', category = 'ทั่วไป' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็นโค้ชไลฟ์ขายของมืออาชีพ (Live Commerce Expert) ที่เชี่ยวชาญตลาดไทย — TikTok Live, Facebook Live, Shopee Live
@@ -4495,7 +4496,7 @@ app.post('/api/skills/crisis', generateLimiter, async (req, res) => {
 
 // S30 · POST /api/skills/persona — Customer Persona Builder (สร้างตัวตนลูกค้าเชิงลึก)
 app.post('/api/skills/persona', generateLimiter, async (req, res) => {
-  const { product, category = 'OTOP', market = 'ไทย', price = '' } = req.body || {};
+  const { product, category = 'ทั่วไป', market = 'ไทย', price = '' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็นนักวิจัยตลาดและนักวางกลยุทธ์แบรนด์ระดับโลก เชี่ยวชาญพฤติกรรมผู้บริโภคไทย/อาเซียน
@@ -4546,7 +4547,7 @@ app.post('/api/skills/persona', generateLimiter, async (req, res) => {
 
 // S31 · POST /api/skills/listing — Product Listing Writer (หน้าสินค้า marketplace ครบชุด)
 app.post('/api/skills/listing', generateLimiter, async (req, res) => {
-  const { product, category = 'OTOP', price = '', key_features = '', platform = 'Shopee' } = req.body || {};
+  const { product, category = 'ทั่วไป', price = '', key_features = '', platform = 'Shopee' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็นผู้เชี่ยวชาญเขียนหน้าสินค้า e-commerce ไทย (Shopee/Lazada/TikTok Shop) ที่ทำให้สินค้าขายดีและติดอันดับค้นหา
@@ -4640,11 +4641,11 @@ app.post('/api/skills/review-reply', generateLimiter, async (req, res) => {
 
 // S33 · POST /api/skills/bundle — Bundle & Upsell Designer (จัดเซ็ต + ขายพ่วง เพิ่มยอดต่อบิล)
 app.post('/api/skills/bundle', generateLimiter, async (req, res) => {
-  const { product, products = '', category = 'OTOP', price = '', goal = 'เพิ่มยอดต่อบิล' } = req.body || {};
+  const { product, products = '', category = 'ทั่วไป', price = '', goal = 'เพิ่มยอดต่อบิล' } = req.body || {};
   const main = (product || products || '').trim();
   if (!main) return res.status(400).json({ error: 'product required' });
 
-  const prompt = `คุณเป็นผู้เชี่ยวชาญกลยุทธ์เพิ่มยอดขายต่อบิล (AOV) สำหรับร้านค้าออนไลน์ไทย/OTOP
+  const prompt = `คุณเป็นผู้เชี่ยวชาญกลยุทธ์เพิ่มยอดขายต่อบิล (AOV) สำหรับร้านค้าออนไลน์ไทย
 ออกแบบชุดสินค้า (bundle) และข้อเสนอขายพ่วง (upsell/cross-sell) ที่ลูกค้าอยากซื้อเพิ่มอย่างเป็นธรรม คุ้มทั้งร้านและลูกค้า
 
 สินค้า/รายการสินค้า: "${main.slice(0, 300)}" · หมวด: ${category}${price ? ` · ราคาตั้งต้น: ${price}` : ''}
@@ -4687,7 +4688,7 @@ app.post('/api/skills/bundle', generateLimiter, async (req, res) => {
 
 // S34 · POST /api/skills/faq — FAQ & Auto-Reply Builder (คลังคำถาม-คำตอบ + ตอบอัตโนมัติ)
 app.post('/api/skills/faq', generateLimiter, async (req, res) => {
-  const { product, category = 'OTOP', channel = 'LINE/Facebook', tone = 'เป็นกันเอง สุภาพ' } = req.body || {};
+  const { product, category = 'ทั่วไป', channel = 'LINE/Facebook', tone = 'เป็นกันเอง สุภาพ' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
   const prompt = `คุณเป็นผู้เชี่ยวชาญระบบตอบแชทร้านค้าออนไลน์ไทย
@@ -4730,10 +4731,10 @@ app.post('/api/skills/faq', generateLimiter, async (req, res) => {
 
 // S35 · POST /api/skills/broadcast — Broadcast & Re-engagement Writer (ดึงลูกค้าเก่ากลับมาซื้อซ้ำ)
 app.post('/api/skills/broadcast', generateLimiter, async (req, res) => {
-  const { product, category = 'OTOP', channel = 'LINE', goal = 'ดึงลูกค้าเก่ากลับมาซื้อซ้ำ', offer = '' } = req.body || {};
+  const { product, category = 'ทั่วไป', channel = 'LINE', goal = 'ดึงลูกค้าเก่ากลับมาซื้อซ้ำ', offer = '' } = req.body || {};
   if (!product?.trim()) return res.status(400).json({ error: 'product required' });
 
-  const prompt = `คุณเป็นผู้เชี่ยวชาญ CRM และการตลาดรักษาฐานลูกค้า (retention) สำหรับร้านค้าออนไลน์ไทย/OTOP
+  const prompt = `คุณเป็นผู้เชี่ยวชาญ CRM และการตลาดรักษาฐานลูกค้า (retention) สำหรับร้านค้าออนไลน์ไทย
 เขียนชุดข้อความ broadcast เพื่อ "${goal}" ผ่าน ${channel} สำหรับร้านที่ขาย "${product.slice(0, 150)}" หมวด ${category}${offer ? ` · โปรที่มี: ${offer.slice(0, 120)}` : ''}
 
 ข้อความต้องสั้น กระชับ ไม่สแปม มีคุณค่าต่อลูกค้า และกระตุ้นให้กลับมาซื้อ
@@ -4859,7 +4860,7 @@ function getSystemCharter() {
   }
   return {
     version: 0,
-    title: 'Openthai.ai — System charter (embedded fallback)',
+    title: 'Thamthaen — System charter (embedded fallback)',
     summary: 'ตั้งค่าไฟล์ backend/data/system_charter.json เพื่อล็อกนโยบายถาวร',
     pillars: [
       { id: 'integrity', title: 'ความสมบูรณ์', text: 'แก้ความไม่เข้ากัน ข้อบกพร่อง หรือชำรุดทันทีให้สมบูรณ์' },
@@ -4950,7 +4951,7 @@ async function runAgent(agent) {
     // ส่ง LINE แยก try — อย่าให้ push LINE ล้มทำให้ทั้งรันถูกมองว่า error (คอนเทนต์บันทึกแล้ว)
     if (agent.lineEnabled && agent.lineUserId && process.env.LINE_CHANNEL_TOKEN) {
       try {
-        const msg = `🤖 Openthai.ai Agent: "${agent.name}"\n\n🎣 Hook:\n${result.hook}\n\n📝 Caption:\n${result.caption}\n\n${result.hashtags?.join(' ')}`;
+        const msg = `🤖 Thamthaen Agent: "${agent.name}"\n\n🎣 Hook:\n${result.hook}\n\n📝 Caption:\n${result.caption}\n\n${result.hashtags?.join(' ')}`;
         await sendLine(agent.lineUserId, msg);
       } catch (lineErr) {
         try { addLog('warn', 'Agent', `LINE push ไม่สำเร็จ "${agent.name}": ${lineErr.message}`); } catch (_) {}
@@ -5174,7 +5175,7 @@ app.get('/api/news-rag', async (req, res) => {
 
   // Fallback
   const fallback = {
-    headlines: ['ตลาด OTOP ออนไลน์โต 35%', 'คนไทยหันมาใช้สินค้าท้องถิ่น', 'ผ้าทอมือไทยดังระดับโลก', 'อาหารพื้นเมืองเหนือกระแสแรง', 'สมุนไพรไทยตีตลาดอาเซียน'],
+    headlines: ['คนไทยหันมาใช้สินค้าท้องถิ่น', 'ผ้าทอมือไทยดังระดับโลก', 'อาหารพื้นเมืองเหนือกระแสแรง', 'สมุนไพรไทยตีตลาดอาเซียน'],
     content_ideas: [
       { idea: 'ผ้าไหมมัดหมี่', angle: 'เบื้องหลังกระบวนการทอ 1 ผืนใช้เวลากี่วัน?', category: 'สิ่งทอ' },
       { idea: 'น้ำพริกแม่บ้าน', angle: 'สูตรลับที่ส่งต่อมา 3 รุ่น', category: 'อาหาร' },
@@ -5395,7 +5396,7 @@ if (!IS_VERCEL) {
   });
 }
 // Log startup
-addLog('info', 'System', `🚀 Openthai.ai backend started — AI:${anthropic?'Claude':gemini?'Gemini':'Mock'}`);
+addLog('info', 'System', `🚀 Thamthaen backend started — AI:${anthropic?'Claude':gemini?'Gemini':'Mock'}`);
 (() => { const c = getSystemCharter(); addLog('info', 'Charter', `📜 นโยบายถาวร v${c.version} — ${c.title}`); })();
 
 // ── TEST: GET /api/test-gemini ────────────────────────────────────────────────
@@ -5499,10 +5500,10 @@ app.get('/api/system/skills-gap', (req, res) => {
       { id:'S35', name:'Broadcast/Re-engage',pct:90,color:'#ec4899', category:'retention',  status:'✅' },
     ],
     benchmark: [
-      { name:'Thai Language NLP',   ours:97, industry:68, leader:'Openthai.ai 🏆' },
-      { name:'OTOP/Local Context',  ours:98, industry:40, leader:'Openthai.ai 🏆' },
-      { name:'Content Generation',  ours:95, industry:88, leader:'Openthai.ai 🏆' },
-      { name:'Auto-scheduling',     ours:82, industry:80, leader:'Openthai.ai 🏆' },
+      { name:'Thai Language NLP',   ours:97, industry:68, leader:'Thamthaen 🏆' },
+      { name:'Thai Local Context',  ours:98, industry:40, leader:'Thamthaen 🏆' },
+      { name:'Content Generation',  ours:95, industry:88, leader:'Thamthaen 🏆' },
+      { name:'Auto-scheduling',     ours:82, industry:80, leader:'Thamthaen 🏆' },
       { name:'Real-time Learning',  ours:78, industry:88, leader:'Industry ⚡'   },
       { name:'Video Auto-gen',      ours:10, industry:85, leader:'Industry ⚡'   },
       { name:'Multi-modal Vision',  ours:85, industry:95, leader:'Industry ⚡'   },
@@ -5543,7 +5544,7 @@ app.get('/api/system/skills-gap', (req, res) => {
     ],
     overall_score:    82,
     industry_average: 76,
-    thai_advantage:   '+29% เหนือค่าเฉลี่ย (ภาษาไทย + OTOP context)',
+    thai_advantage:   '+29% เหนือค่าเฉลี่ย (ภาษาไทย + บริบทไทย)',
     charter:          getSystemCharter(),
     ts: new Date().toISOString(),
   });
@@ -5601,7 +5602,7 @@ app.post('/api/system/diagnose', diagnoseLimiter, async (req, res) => {
     return res.json(entry);
   }
 
-  const prompt = `วิเคราะห์ระบบ Openthai.ai และแนะนำการแก้ไข ตอบ JSON เท่านั้น:
+  const prompt = `วิเคราะห์ระบบ ทำแทน และแนะนำการแก้ไข ตอบ JSON เท่านั้น:
 
 สถานะ: AI=${sysInfo.ai} | Agents=${sysInfo.agents} | Errors=${sysInfo.errors} | Warns=${sysInfo.warns} | Uptime=${sysInfo.uptime} | Memory=${sysInfo.memory} | Auto-healed=${sysInfo.healed}
 
@@ -5772,7 +5773,7 @@ app.get('/api/privacy/policy', (req, res) => {
   res.json({
     version:     '1.1',
     effective:   '2026-05-15',
-    controller:  'Openthai.ai (DATATAN.NET)',
+    controller:  'Thamthaen (DATATAN.NET)',
     contact:     'occylthailand@gmail.com',
     purposes: [
       { id: 'service',    name: 'ให้บริการ AI Generator',   legal_basis: 'สัญญา (มาตรา 24(3))',     required: true  },
@@ -5816,7 +5817,7 @@ app.get('/api-docs', (req, res) => {
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Openthai.ai — API Docs</title>
+  <title>Thamthaen — API Docs</title>
   <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css"/>
   <style>
     body { margin:0; background:#0f0f1a; }
@@ -5849,7 +5850,7 @@ app.get('/api-docs', (req, res) => {
 });
 
 // ── POST /mcp — MCP Server (Model Context Protocol) ──────────────────────────
-// Lets Claude agents and other AI systems discover and call Openthai.ai tools.
+// Lets Claude agents and other AI systems discover and call Thamthaen tools.
 // Implements JSON-RPC 2.0 + MCP spec (2024-11-05).
 //   node sdk:  new Client({ name:'x', version:'1' })  →  transport POST /mcp
 //   methods:   initialize | tools/list | tools/call
@@ -5903,7 +5904,7 @@ app.get('/mcp', (req, res) => {
   res.json({
     name:        'openthai-ai',
     version:     '2.0.0',
-    description: 'Openthai.ai — Thai social media content generation. POST /mcp for JSON-RPC.',
+    description: 'Thamthaen — Thai social media content generation. POST /mcp for JSON-RPC.',
     protocol:    'mcp/2024-11-05',
     tools_count: 9,
     docs:        '/api-docs',
@@ -6882,7 +6883,7 @@ app.post('/api/payment/create', paymentLimiter, async (req, res) => {
     if (method === 'promptpay') {
       const charge = await createPromptPayCharge({
         amount_thb: amount,
-        description: `Openthai.ai ${planDef.name} Plan${discountPct ? ` (-${discountPct}%)` : ''}`,
+        description: `Thamthaen ${planDef.name} Plan${discountPct ? ` (-${discountPct}%)` : ''}`,
         metadata: { plan, email: email || '', method, discount_pct: discountPct },
       });
       payments.unshift({ ...charge, plan, method, email: email || null, createdAt: new Date().toISOString() });
@@ -6895,7 +6896,7 @@ app.post('/api/payment/create', paymentLimiter, async (req, res) => {
       const charge = await createCardCharge({
         amount_thb: amount,
         token,
-        description: `Openthai.ai ${planDef.name} Plan${discountPct ? ` (-${discountPct}%)` : ''}`,
+        description: `Thamthaen ${planDef.name} Plan${discountPct ? ` (-${discountPct}%)` : ''}`,
         metadata: { plan, email: email || '', method, discount_pct: discountPct },
         return_uri: return_uri || undefined,
       });
@@ -6951,7 +6952,7 @@ app.get('/api/payment/config', (req, res) => {
 const quickpayLimiter = rateLimit({ ...RATE.quickpay, message: { success: false, error: 'สร้าง QR บ่อยเกินไป กรุณารอสักครู่' } });
 app.post('/api/quickpay/create', quickpayLimiter, async (req, res) => {
   const amount = Math.max(1, Math.min(100000, Math.round(Number(req.body?.amount_thb) || 1000)));
-  const label = (req.body?.label || 'แพ็กเกจ Openthai.ai').toString().trim().slice(0, 80) || 'แพ็กเกจ Openthai.ai';
+  const label = (req.body?.label || 'แพ็กเกจ ทำแทน').toString().trim().slice(0, 80) || 'แพ็กเกจ ทำแทน';
   const buyer = (req.body?.buyer || '').toString().trim().slice(0, 80);
   const buyerEmail = (req.body?.email || '').toString().trim().toLowerCase();
   // ref affiliate — รับเฉพาะที่มีอยู่จริง เพื่อเครดิตคอมมิชชั่นตอนจ่ายสำเร็จ
@@ -6971,7 +6972,7 @@ app.post('/api/quickpay/create', quickpayLimiter, async (req, res) => {
   try {
     const charge = await createPromptPayCharge({
       amount_thb: amount,
-      description: `Openthai.ai QuickPay — ${label}`,
+      description: `Thamthaen QuickPay — ${label}`,
       metadata: { kind: 'quickpay', label, buyer, email: buyerEmail || '', ref_code: refCode || '', source },
     });
     payments.unshift({ ...charge, plan: null, method: 'promptpay', kind: 'quickpay', label, buyer, buyer_email: buyerEmail || null, ref_code: refCode, source, email: null, createdAt: new Date().toISOString() });
@@ -7208,7 +7209,7 @@ app.post('/api/payment/webhook', express.raw({ type: 'application/json' }), (req
 //  n8n AUTOMATION — Webhook receiver + workflow trigger
 // ═══════════════════════════════════════════════════════════════════════════════
 
-// POST /api/n8n/trigger — n8n calls this to trigger actions in Openthai.ai
+// POST /api/n8n/trigger — n8n calls this to trigger actions in Thamthaen
 app.post('/api/n8n/trigger', async (req, res) => {
   const { action, payload, secret } = req.body || {};
   const n8nSecret = process.env.N8N_WEBHOOK_SECRET;
@@ -7448,7 +7449,7 @@ app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async 
     // ── Reply to messages ─────────────────────────────────────────────────────
     if (eventType === 'message' && replyToken && token) {
       const userMsg = event.message?.text || '';
-      let replyText = `สวัสดีครับ! 👋 ขอบคุณที่ติดต่อ Openthai.ai\nเราได้รับข้อความของคุณแล้ว\n\n🌐 openthai-ai.com`;
+      let replyText = `สวัสดีครับ! 👋 ขอบคุณที่ติดต่อ ทำแทน\nเราได้รับข้อความของคุณแล้ว\n\n🌐 openthai-ai.com`;
 
       // Auto-reply with AI if message is a question
       if (userMsg.length > 3 && (gemini || anthropic)) {
@@ -7458,8 +7459,8 @@ app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async 
             platform: 'line',
             style: 'friendly',
             lang: 'th',
-            audience: 'SME',
-            prompt_override: `ผู้ใช้ส่งข้อความใน LINE OA: "${userMsg}"\nตอบสั้นๆ กระชับ เป็นมิตร ภาษาไทย ไม่เกิน 200 ตัวอักษร ลงท้ายด้วย "ครับ" ห้ามใช้ "ค่ะ/คะ" (ผู้ช่วย OpenThaiAi)`,
+            audience: 'ทั่วไป',
+            prompt_override: `ผู้ใช้ส่งข้อความใน LINE OA: "${userMsg}"\nตอบสั้นๆ กระชับ เป็นมิตร ภาษาไทย ไม่เกิน 200 ตัวอักษร ลงท้ายด้วย "ครับ" ห้ามใช้ "ค่ะ/คะ" (ผู้ช่วย ทำแทน)`,
           });
           if (aiRes?.content) replyText = aiRes.content.slice(0, 4000);
         } catch { /* fallback to default reply */ }
@@ -7484,7 +7485,7 @@ app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async 
           headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
           body: JSON.stringify({
             replyToken,
-            messages: [{ type: 'text', text: '🎉 ยินดีต้อนรับสู่ Openthai.ai ครับ!\n\nเราช่วย SME ไทยสร้างคอนเทนต์ TikTok ด้วย AI ครับ\n\n🌐 openthai-ai.com\n#Openthai.ai' }],
+            messages: [{ type: 'text', text: '🎉 ยินดีต้อนรับสู่ ทำแทน ครับ!\n\nทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ ลองพิมพ์บอกได้เลย เช่น "ช่วยเลือกของขวัญวันเกิดแม่ งบ 1,000 บาท" ครับ\n\n🌐 openthai-ai.com\n#ทำแทน' }],
           }),
         });
       } catch (e) {
@@ -7578,7 +7579,7 @@ async function startServer() {
       domain:       DOMAIN_URL,
     });
     if (!IS_VERCEL) {
-      console.log(`\n🚀 Openthai.ai Backend  →  http://localhost:${PORT}`);
+      console.log(`\n🚀 Thamthaen Backend  →  http://localhost:${PORT}`);
       console.log(`   AI     : ${anthropic ? 'Claude' : gemini ? 'Gemini' : 'Mock'}`);
       console.log(`   DB     : ${_useSB ? 'Supabase' : '/tmp fallback'}`);
       console.log(`   Docs   : http://localhost:${PORT}/api-docs\n`);
@@ -7706,7 +7707,7 @@ app.get('/api/analytics/summary', (req, res) => {
     audience_breakdown: [
       { audience: 'ผู้บริโภค',      posts: 22, reach: 48200 },
       { audience: 'ผู้ขาย',         posts: 18, reach: 31400 },
-      { audience: 'SME ไทย',        posts: 14, reach: 24800 },
+      { audience: 'ร้านค้าออนไลน์', posts: 14, reach: 24800 },
       { audience: 'เกษตรกรรม',      posts: 11, reach: 18900 },
       { audience: 'ตัวแทนจำหน่าย', posts:  9, reach: 14200 },
     ],
@@ -7925,7 +7926,7 @@ USP: ${usp || 'คุณภาพไทยระดับส่งออก'}
       { type: 'Story / Reels', duration: '15s', quantity: 3, deadline: '3 วันหลังรับสินค้า' },
       { type: 'Static Post + Caption', duration: '-', quantity: 1, deadline: '5 วันหลังรับสินค้า' },
     ],
-    hashtags_mandatory: [`#${p.replace(/\s/g,'')}`, '#สินค้าไทย', '#OpenThaiAI', '#ThaiProducts'],
+    hashtags_mandatory: [`#${p.replace(/\s/g,'')}`, '#สินค้าไทย', '#ทำแทน', '#ThaiProducts'],
     hashtags_suggested: [`#${category.replace(/\s/g,'')}`, '#ของดีไทย', '#รีวิว', '#แนะนำ', '#MadeInThailand'],
     compensation: {
       type: 'Product + Cash',

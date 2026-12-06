@@ -1,4 +1,4 @@
-﻿// Openthai.ai — Corporate System (Public Company / บริษัทมหาชน)
+﻿// ทำแทน — Corporate System (Public Company / บริษัทมหาชน)
 // Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
@@ -72,7 +72,7 @@ export function createCorporateSystem(writeDir) {
 
     // ── IR Data ─────────────────────────────────────────────────────────────
     getIR: () => load('corp_ir.json', {
-      company: { name: 'Openthai.ai Public Company Limited', ticker: 'OTAI', market: 'MAI (planned)', founded: '2024', hq: 'Bangkok, Thailand', business: 'AI Content Generation Platform — Global' },
+      company: { name: 'Thamthaen Public Company Limited', ticker: 'OTAI', market: 'MAI (planned)', founded: '2024', hq: 'Bangkok, Thailand', business: 'AI Content Generation Platform — Global' },
       financials: {
         fiscal_year: '2025',
         revenue_thb: 0,
@@ -127,10 +127,8 @@ export function createCorporateSystem(writeDir) {
         { kpi: 'E-Waste Management',           value: 'N/A',          target: 'Policy by Q3', status: 'pending'     },
       ],
       social: [
-        { kpi: 'Local Thai SME Supported',        value: '0',    target: '10,000 SMEs/year', status: 'in_progress' },
-        { kpi: 'AI Skills Training (free)',        value: '0',    target: '1,000 people/year',status: 'pending'     },
-        { kpi: 'OTOP Digital Transformation',     value: '0',    target: '500 OTOP/year',    status: 'in_progress' },
-        { kpi: 'Gender Diversity (leadership)',    value: '0%',   target: '>30% women',       status: 'pending'     },
+                { kpi: 'AI Skills Training (free)',        value: '0',    target: '1,000 people/year',status: 'pending'     },
+                { kpi: 'Gender Diversity (leadership)',    value: '0%',   target: '>30% women',       status: 'pending'     },
         { kpi: 'Community Investment (THB)',       value: '0',    target: '1M THB/year',      status: 'pending'     },
       ],
       governance: [
@@ -143,7 +141,7 @@ export function createCorporateSystem(writeDir) {
       ],
       sdg_alignment: [
         { sdg: 4, title: 'Quality Education',        contribution: 'AI Skills Training สำหรับชาวไทย' },
-        { sdg: 8, title: 'Decent Work & Growth',     contribution: 'ช่วย SME/OTOP เพิ่มรายได้ด้วย AI' },
+        { sdg: 8, title: 'Decent Work & Growth',     contribution: 'ผู้ช่วย AI ภาษาไทยที่คนทั่วไปเข้าถึงได้' },
         { sdg: 9, title: 'Industry & Innovation',    contribution: 'AI-native platform สำหรับเอเชีย' },
         { sdg: 10, title: 'Reduced Inequalities',    contribution: 'ประชาธิปไตย AI — ทุกคนเข้าถึงได้' },
         { sdg: 17, title: 'Partnerships for Goals',  contribution: 'ร่วมมือ 241 platforms ทั่วโลก' },
@@ -165,10 +163,10 @@ export function createCorporateSystem(writeDir) {
       languages_supported: ['ไทย','中文','English','日本語','한국어','Bahasa','Tiếng Việt','हिंदी'],
       platforms_count: 241,
       entities: [
-        { name: 'Openthai.ai Co., Ltd.',               country: 'Thailand', type: 'Headquarters', status: 'active'  },
-        { name: 'Openthai.ai Singapore Pte. Ltd.',     country: 'Singapore',type: 'Regional Hub', status: 'planned' },
-        { name: 'Openthai.ai HK Ltd.',                 country: 'HongKong', type: 'Greater China',status: 'planned' },
-        { name: 'Openthai.ai USA Inc.',                country: 'USA',      type: 'Americas',    status: 'planned' },
+        { name: 'Thamthaen Co., Ltd.',               country: 'Thailand', type: 'Headquarters', status: 'active'  },
+        { name: 'Thamthaen Singapore Pte. Ltd.',     country: 'Singapore',type: 'Regional Hub', status: 'planned' },
+        { name: 'Thamthaen HK Ltd.',                 country: 'HongKong', type: 'Greater China',status: 'planned' },
+        { name: 'Thamthaen USA Inc.',                country: 'USA',      type: 'Americas',    status: 'planned' },
       ],
       updatedAt: new Date().toISOString(),
     }),

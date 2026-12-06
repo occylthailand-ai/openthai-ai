@@ -29,8 +29,8 @@ const TOOLS = [
     id: 'hashtag',
     icon: '#️⃣',
     name: 'Smart Hashtag Finder',
-    desc: 'ค้นหา Hashtag ที่กำลังเทรนด์สำหรับสินค้าไทยและ OTOP บน TikTok และ Instagram',
-    tags: ['TikTok', 'Trending', 'OTOP'],
+    desc: 'ค้นหา Hashtag ที่กำลังเทรนด์สำหรับสินค้าไทยบน TikTok และ Instagram',
+    tags: ['TikTok', 'Trending'],
     color: '#f59e0b',
     status: 'live',
     route: '/ai-generator',
@@ -62,7 +62,7 @@ const TOOLS = [
     id: 'affiliate',
     icon: '🔗',
     name: 'Affiliate Link Generator',
-    desc: 'สร้าง Affiliate link อัตโนมัติสำหรับสินค้า OTOP พร้อม UTM tracking และ analytics',
+    desc: 'สร้าง Affiliate link อัตโนมัติสำหรับสินค้าไทย พร้อม UTM tracking และ analytics',
     tags: ['Commission', 'TikTok', 'Shopee'],
     color: '#8b5cf6',
     status: 'soon',
@@ -96,7 +96,7 @@ const TOOLS = [
 const SKILLS_INFO = [
   { code: 'S1',  name: 'RCCF Prompt',       desc: 'Role · Context · Command · Format — โครงสร้าง prompt ที่ได้ผลลัพธ์ดีที่สุด', color: '#6366f1' },
   { code: 'S2',  name: 'Taste Check',        desc: 'ตรวจสอบความถูกต้องของเนื้อหา วัฒนธรรม และความเหมาะสมสำหรับตลาดไทย', color: '#10b981' },
-  { code: 'S3',  name: 'Master Prompt',      desc: 'Prompt Engineering ขั้นสูงพัฒนาเฉพาะสำหรับสินค้าไทยและ OTOP', color: '#f59e0b' },
+  { code: 'S3',  name: 'Master Prompt',      desc: 'Prompt Engineering ขั้นสูงพัฒนาเฉพาะสำหรับสินค้าไทย', color: '#f59e0b' },
   { code: 'S4',  name: 'Image Analysis',     desc: 'วิเคราะห์รูปภาพสินค้าด้วย AI Vision — ดึง product, category, audience อัตโนมัติ', color: '#06b6d4' },
   { code: 'S5',  name: 'TTS Voice',          desc: 'แปลงข้อความเป็นเสียงพากย์ภาษาไทย สำหรับวิดีโอ TikTok และ Reels', color: '#f59e0b' },
   { code: 'S6',  name: 'AI Critic',          desc: 'ประเมินคุณภาพคอนเทนต์ 0–10 พร้อมคำแนะนำเฉพาะเจาะจง', color: '#8b5cf6' },
@@ -121,7 +121,7 @@ const PRICING = [
     features: [
       '3 คอนเทนต์/วัน',
       'TikTok · Facebook',
-      'สินค้า OTOP เท่านั้น',
+      'สินค้าไทย',
       'Hashtag พื้นฐาน',
     ],
     cta: 'ใช้ฟรีเลย',
@@ -244,7 +244,7 @@ const AIToolsHub = () => {
         <div className="hub-content">
           <div className="hub-hero">
             <h1 className="hub-hero-title">16-Skills AI Framework<br /><span style={{ color: '#a5b4fc' }}>พัฒนาเฉพาะสำหรับสินค้าไทย</span></h1>
-            <p className="hub-hero-sub">ระบบ AI ของ Openthai.ai ถูกออกแบบมาเพื่อเข้าใจสินค้า วัฒนธรรม และตลาดไทยอย่างลึกซึ้ง · S10–S16 ใหม่ล่าสุด</p>
+            <p className="hub-hero-sub">ระบบ AI ของ ทำแทน ถูกออกแบบมาเพื่อเข้าใจสินค้า วัฒนธรรม และตลาดไทยอย่างลึกซึ้ง · S10–S16 ใหม่ล่าสุด</p>
             <div style={{ marginTop: 16 }}>
               <button
                 onClick={() => navigate('/skills')}
@@ -292,7 +292,7 @@ const AIToolsHub = () => {
             <div className="hub-notes-grid">
               {[
                 { icon: '🇹🇭', title: 'Thai-First AI', desc: 'เข้าใจภาษา วัฒนธรรม และพฤติกรรมผู้บริโภคไทยอย่างแท้จริง' },
-                { icon: '📊', title: 'Data-Driven', desc: 'เรียนรู้จากคอนเทนต์ที่ขายดีจริง 300+ สินค้า OTOP' },
+                { icon: '📊', title: 'Data-Driven', desc: 'เรียนรู้จากคอนเทนต์ที่ใช้ได้ผลจริง' },
                 { icon: '🔥', title: 'Trend-Aware', desc: 'S10 Trend Analyzer + S11 Hashtag Gen วิเคราะห์กระแสอัตโนมัติ' },
                 { icon: '🌏', title: 'Multi-Market', desc: 'S15 แปล 5 ภาษา เจาะตลาด ASEAN และ 35 ประเทศทั่วโลก' },
                 { icon: '⚡', title: 'Prompt Expert', desc: 'S16 Prompt Builder — Zero-shot · Few-shot · CoT · ToT ครบทุกเทคนิค' },

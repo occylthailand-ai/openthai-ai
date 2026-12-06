@@ -6,9 +6,9 @@
 import { buildContext, saveAgentMemory, recallAgentMemory } from './rag-pipeline.js'
 
 const AGENT_REGISTRY = {
-  'producer-agent':       { namespace: 'producer',      description: 'เกษตรกร โรงงาน OTOP' },
+  'producer-agent':       { namespace: 'producer',      description: 'เกษตรกร โรงงาน ผู้ผลิตรายย่อย' },
   'intermediary-agent':   { namespace: 'intermediary',  description: 'เทรดเดอร์ นายหน้า โลจิสติกส์' },
-  'platform-agent':       { namespace: 'platform',      description: 'แพลตฟอร์ม OpenThai.ai' },
+  'platform-agent':       { namespace: 'platform',      description: 'แพลตฟอร์ม ทำแทน' },
   'consumer-agent':       { namespace: 'consumer',      description: 'ผู้บริโภค สิทธิสวัสดิการ' },
   'ecosystem-agent':      { namespace: 'ecosystem',     description: 'นักพัฒนา หน่วยงานรัฐ' },
   'professional-agent':   { namespace: 'professional',  description: 'แพทย์ ทนาย นักบัญชี' },

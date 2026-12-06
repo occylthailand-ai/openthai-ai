@@ -24,7 +24,7 @@ export default function ContentBlueprintPage() {
   const [briefLoading, setBriefLoading] = useState('');
 
   useEffect(() => {
-    document.title = '🧭 Content Blueprint — Openthai.ai';
+    document.title = '🧭 Content Blueprint — Thamthaen';
     Promise.all([
       fetch(apiUrl('/api/blueprint/tree')).then((r) => r.json()),
       fetch(apiUrl('/api/blueprint/coverage')).then((r) => r.json()),
@@ -48,7 +48,7 @@ export default function ContentBlueprintPage() {
     fetch(apiUrl('/api/blueprint/develop'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ node_id: domainId, goal: 'พัฒนาต่อยอดบนแพลตฟอร์ม OpenThaiAi' }),
+      body: JSON.stringify({ node_id: domainId, goal: 'พัฒนาต่อยอดบนแพลตฟอร์ม ทำแทน' }),
     })
       .then((r) => r.json())
       .then((d) => { if (d.success) setBriefs((b) => ({ ...b, [domainId]: d })); })

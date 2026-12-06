@@ -48,7 +48,7 @@ export default function GlobalConnectPage() {
             ขายของทั่วโลก เชื่อถือได้ ปลอดภัย
           </div>
           <div style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.7 }}>
-            OpenThai.ai เชื่อมผู้ผลิตไทยกับลูกค้าทั่วโลก ผ่าน KYC verification<br />
+            ทำแทน เชื่อมผู้ผลิตไทยกับลูกค้าทั่วโลก ผ่าน KYC verification<br />
             รองรับ {data?.supported_currencies?.join(', ') || '...'} และภาษาท้องถิ่น
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function GlobalConnectPage() {
         )}
 
         <div style={{ textAlign: 'center', marginTop: 28, color: '#334155', fontSize: 12 }}>
-          OpenThai.ai Global Connect v1.0 · เชื่อมโลกเข้าหากัน
+          ทำแทน Global Connect v1.0 · เชื่อมโลกเข้าหากัน
         </div>
       </div>
     </div>

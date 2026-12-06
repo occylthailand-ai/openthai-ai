@@ -63,7 +63,7 @@ export default function LandingPage() {
   const [joining, setJoining] = useState(false);
   const [skills, setSkills] = useState(null); // live จาก /api/skills
 
-  useEffect(() => { document.title = 'Openthai.ai — สร้างคอนเทนต์ TikTok ปัง ด้วย AI ไทยแท้'; }, []);
+  useEffect(() => { document.title = 'ทำแทน — สร้างคอนเทนต์ TikTok ปัง ด้วย AI ไทยแท้'; }, []);
   useEffect(() => { fetch(apiUrl('/api/skills')).then(r => r.json()).then(d => { if (d.success) setSkills(d); }).catch(() => {}); }, []);
 
   const handleFreeStart = () => navigate('/ai-generator');
@@ -103,7 +103,7 @@ export default function LandingPage() {
       <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(8,8,18,0.85)', backdropFilter: 'blur(16px)', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '14px 5%', display: 'flex', alignItems: 'center', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
           <LogoEmblem size={32} />
-          <span style={{ fontWeight: 900, fontSize: 18, background: 'linear-gradient(90deg,#fe2c55,#6366f1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', whiteSpace: 'nowrap' }}>Openthai.ai</span>
+          <span style={{ fontWeight: 900, fontSize: 18, background: 'linear-gradient(90deg,#fe2c55,#6366f1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', whiteSpace: 'nowrap' }}>Thamthaen</span>
           <span style={{ fontSize: 11, background: 'rgba(99,102,241,0.2)', border: '1px solid rgba(99,102,241,0.4)', borderRadius: 20, padding: '2px 8px', color: '#a5b4fc', whiteSpace: 'nowrap' }}>v10.0 · 18 Skills</span>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 0 }}>
@@ -259,7 +259,8 @@ export default function LandingPage() {
         </section>
       )}
 
-      {/* ── REVIEWS ──────────────────────────────────────────────────────── */}
+      {/* ── REVIEWS (ซ่อนไว้จนกว่าจะมีรีวิวจริงที่ยืนยันได้) ─────────────── */}
+      {Array.isArray(reviews) && reviews.length > 0 && (
       <section style={{ maxWidth: 960, margin: '0 auto', padding: '0 5% 80px', textAlign: 'center' }}>
         <SectionBadge>{t('reviews.badge')}</SectionBadge>
         <SectionTitle>{t('reviews.title')}</SectionTitle>
@@ -274,6 +275,7 @@ export default function LandingPage() {
           ))}
         </div>
       </section>
+      )}
 
       {/* ── PRICING PREVIEW ──────────────────────────────────────────────── */}
       <section style={{ maxWidth: 960, margin: '0 auto', padding: '0 5% 80px', textAlign: 'center' }}>
@@ -331,7 +333,7 @@ export default function LandingPage() {
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
               <LogoEmblem size={28} />
-              <span style={{ fontWeight: 900, fontSize: 16, color: '#f8fafc' }}>Openthai.ai</span>
+              <span style={{ fontWeight: 900, fontSize: 16, color: '#f8fafc' }}>Thamthaen</span>
             </div>
             <p style={{ color: '#475569', fontSize: 12, margin: 0, maxWidth: 220, lineHeight: 1.6 }}>
               {lines('footer.tagline').map((ln, i) => <React.Fragment key={i}>{i > 0 && <br />}{ln}</React.Fragment>)}
@@ -341,7 +343,7 @@ export default function LandingPage() {
           <div style={{ display: 'flex', gap: 48, flexWrap: 'wrap' }}>
             <div>
               <div style={{ fontSize: 11, fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: 1, marginBottom: 10 }}>{t('footer.services')}</div>
-              {[[t('footer.link.generator'), '/ai-generator'], [t('footer.link.pricing'), '/pricing'], [t('mk.nav.store'), '/store'], [t('footer.link.catalog'), '/catalog'], [t('footer.link.find'), '/find-producers'], [t('footer.link.affiliate'), '/affiliate'], [t('footer.link.producer'), '/join']].map(([l, r]) => (
+              {[[t('footer.link.generator'), '/ai-generator'], [t('footer.link.pricing'), '/pricing'], [t('mk.nav.store'), '/store'], [t('footer.link.catalog'), '/catalog'], [t('footer.link.affiliate'), '/affiliate']].map(([l, r]) => (
                 <div key={r} onClick={() => navigate(r)} style={{ color: '#94a3b8', fontSize: 13, cursor: 'pointer', marginBottom: 6 }}>{l}</div>
               ))}
             </div>

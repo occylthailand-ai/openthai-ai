@@ -185,7 +185,7 @@ function mockDevelopBrief(bp, found, goal) {
   return {
     node_id: node.id,
     title_th: node.name_th,
-    goal: goal || 'พัฒนาต่อยอดบนแพลตฟอร์ม OpenThaiAi',
+    goal: goal || 'พัฒนาต่อยอดบนแพลตฟอร์ม ทำแทน',
     content_ideas: itemNames.map((t) => `คอนเทนต์ให้ความรู้: ${t} สำหรับผู้ประกอบการไทย`),
     skill_suggestions: (domain?.related_skills?.length
       ? [`ต่อยอดสกิลเดิม: ${domain.related_skills.join(', ')}`]
@@ -259,7 +259,7 @@ export function registerBlueprintRoutes(app, { limiter, getSkillsRegistry, callA
     const itemsText = found.type === 'section'
       ? node.items.map((it) => `- ${it.th}`).join('\n')
       : (node.sections || []).map((s) => `- ${s.name_th}`).join('\n');
-    const prompt = `คุณเป็นที่ปรึกษาพัฒนาแพลตฟอร์ม OpenThaiAi (AI คอนเทนต์+คอมเมิร์ซสำหรับผู้ประกอบการไทย)
+    const prompt = `คุณเป็นที่ปรึกษาพัฒนาแพลตฟอร์ม ทำแทน (AI คอนเทนต์+คอมเมิร์ซสำหรับผู้ประกอบการไทย)
 จากหัวข้อในพิมพ์เขียวเนื้อหา:
 หัวข้อ: ${node.name_th} (${node.name_en || node.id})
 รายละเอียด:

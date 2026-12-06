@@ -1,4 +1,4 @@
-// Openthai.ai — Service Worker v2
+// Thamthaen — Service Worker v2
 // Cache Strategy: Network-first for API, Cache-first for static assets
 
 const CACHE_VERSION = 2;
@@ -45,7 +45,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(e.request)
         .catch(() => caches.match('/').then((cached) => cached || new Response(
-          '<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Openthai.ai — Offline</title>' +
+          '<!doctype html><html lang="th"><head><meta charset="utf-8"><title>Thamthaen — Offline</title>' +
           '<meta name="viewport" content="width=device-width,initial-scale=1">' +
           '<style>body{font-family:system-ui,sans-serif;background:#080812;color:#f8fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:16px;text-align:center}' +
           'h1{font-size:clamp(24px,6vw,40px);margin:0 0 12px}p{color:#94a3b8;margin:0 0 24px}button{background:linear-gradient(135deg,#fe2c55,#6366f1);color:#fff;border:none;border-radius:50px;padding:12px 28px;font-size:15px;cursor:pointer}</style>' +
@@ -78,7 +78,7 @@ self.addEventListener('fetch', (e) => {
 // ── Push Notifications ────────────────────────────────────────────────────────
 self.addEventListener('push', (e) => {
   if (!e.data) return;
-  const { title = 'Openthai.ai', body = '', url = '/', icon = '/icon-192.png', badge = '/icon-192.png' } = e.data.json();
+  const { title = 'Thamthaen', body = '', url = '/', icon = '/icon-192.png', badge = '/icon-192.png' } = e.data.json();
   e.waitUntil(
     self.registration.showNotification(title, {
       body,

@@ -1,4 +1,4 @@
-﻿// Openthai.ai — PR & Global Communications System
+﻿// Thamthaen — PR & Global Communications System
 // Press Room · Media Center · Crisis Comms · KOL · Newsletter · Global Campaigns
 
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'fs';
@@ -19,16 +19,16 @@ export function createPRSystem(writeDir) {
     // ── Press Releases ────────────────────────────────────────────────────────
     getPressReleases: () => load('pr_releases.json', [
       {
-        id: 'pr001', title: 'Openthai.ai เปิดตัวระบบ AI Content Generator สำหรับ SME ไทย',
-        titleEN: 'Openthai.ai Launches AI Content Generator for Thai SMEs',
+        id: 'pr001', title: 'ทำแทน เปิดตัวผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ',
+        titleEN: 'Thamthaen Launches a Thai Assistant in LINE That Thinks, Picks and Arranges Things for You',
         date: '2026-05-20', status: 'published', category: 'product',
         languages: ['th', 'en', 'zh'],
-        summary: 'Openthai.ai เปิดตัวแพลตฟอร์ม AI สร้างคอนเทนต์ครบวงจร รองรับ 241 แพลตฟอร์มทั่วโลก',
+        summary: 'ทำแทน เปิดตัวแพลตฟอร์ม AI สร้างคอนเทนต์ครบวงจร รองรับ 241 แพลตฟอร์มทั่วโลก',
         content: '', views: 0, media_picked_up: [],
       },
       {
-        id: 'pr002', title: 'Openthai.ai ประกาศแผน IPO บน MAI ภายในปี 2027',
-        titleEN: 'Openthai.ai Announces IPO Plans on MAI by 2027',
+        id: 'pr002', title: 'ทำแทน ประกาศแผน IPO บน MAI ภายในปี 2027',
+        titleEN: 'Thamthaen Announces IPO Plans on MAI by 2027',
         date: '2026-06-01', status: 'draft', category: 'corporate',
         languages: ['th', 'en'],
         summary: 'บริษัทตั้งเป้า Market Cap ฿1,000M+ ก่อนเข้าจดทะเบียนใน MAI/SET',
@@ -57,8 +57,8 @@ export function createPRSystem(writeDir) {
         nameLocal: 'ปฏิวัติ AI ไทย',
         region: 'TH', status: 'active',
         channels: ['LINE', 'Facebook', 'TikTok', 'Press Release'],
-        audience: 'Thai SME owners, OTOP sellers',
-        message: 'AI ไม่ใช่เรื่องยาก — Openthai.ai ทำให้ทุกคนเข้าถึงได้',
+        audience: 'Thai individuals using LINE (e.g. picking gifts)',
+        message: 'AI ไม่ใช่เรื่องยาก — ทำแทน ทำให้ทุกคนเข้าถึงได้',
         kpi: { reach: 0, engagement: 0, leads: 0, target_reach: 1000000 },
         startDate: '2026-05-01', endDate: '2026-08-31',
       },
@@ -68,13 +68,13 @@ export function createPRSystem(writeDir) {
         region: 'SEA', status: 'planning',
         channels: ['LinkedIn', 'Tech Media', 'Conference'],
         audience: 'SEA entrepreneurs, investors',
-        message: 'Openthai.ai — The First AI Platform Built for Southeast Asia',
+        message: 'Thamthaen — The First AI Platform Built for Southeast Asia',
         kpi: { reach: 0, engagement: 0, leads: 0, target_reach: 5000000 },
         startDate: '2026-09-01', endDate: '2026-12-31',
       },
       {
         id: 'camp003', name: '泰国AI平台 — 进军中国市场',
-        nameLocal: 'Openthai.ai 进中国',
+        nameLocal: 'Thamthaen 进中国',
         region: 'CN', status: 'planning',
         channels: ['WeChat', 'Weibo', 'Xiaohongshu', '36Kr Media'],
         audience: '中国出海品牌, 跨境电商',
@@ -88,8 +88,8 @@ export function createPRSystem(writeDir) {
     // ── KOL / Influencer Management ───────────────────────────────────────────
     getKOLs: () => load('pr_kols.json', [
       { id: 'kol001', name: 'TBD — Thai Tech Influencer', platform: 'TikTok',    followers: '500K+', niche: 'Tech/Business', region: 'TH', status: 'prospecting', tier: 1 },
-      { id: 'kol002', name: 'TBD — SME Coach',            platform: 'Facebook',  followers: '200K+', niche: 'SME/Retail',   region: 'TH', status: 'prospecting', tier: 2 },
-      { id: 'kol003', name: 'TBD — OTOP Reviewer',        platform: 'TikTok',    followers: '300K+', niche: 'OTOP/Local',   region: 'TH', status: 'prospecting', tier: 2 },
+      { id: 'kol002', name: 'TBD — Gift Ideas Creator',   platform: 'Facebook',  followers: '200K+', niche: 'Gifts/Lifestyle',   region: 'TH', status: 'prospecting', tier: 2 },
+      { id: 'kol003', name: 'TBD — Thai Lifestyle Reviewer', platform: 'TikTok', followers: '300K+', niche: 'Lifestyle/Local',   region: 'TH', status: 'prospecting', tier: 2 },
       { id: 'kol004', name: 'TBD — SEA Tech Blogger',     platform: 'LinkedIn',  followers: '50K+',  niche: 'Tech/Startup', region: 'SEA',status: 'prospecting', tier: 1 },
       { id: 'kol005', name: 'TBD — 中文科技博主',           platform: 'Xiaohongshu',followers:'100K+', niche: 'Tech/AI',     region: 'CN', status: 'prospecting', tier: 1 },
     ]),

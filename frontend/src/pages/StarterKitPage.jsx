@@ -3,15 +3,15 @@ import { useNavigate } from 'react-router-dom';
 import { apiUrl } from '../apiBase';
 
 // ─── AI Business Starter Kit ──────────────────────────────────────────────────
-// ใส่สินค้าครั้งเดียว → มัดรวมหลายทักษะให้ชุดเริ่มต้นในหน้าเดียว (สำหรับ SME ที่ไม่รู้จะเริ่มไหน)
-const CATEGORIES = ['OTOP', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'ทั่วไป'];
+// ใส่สินค้าครั้งเดียว → มัดรวมหลายทักษะให้ชุดเริ่มต้นในหน้าเดียว (สำหรับคนที่ไม่รู้จะเริ่มไหน)
+const CATEGORIES = ['อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'ทั่วไป'];
 const card = (extra = {}) => ({ background: '#fff', border: '1px solid rgba(0,0,0,0.08)', borderRadius: 14, padding: 18, ...extra });
 const labelSt = { display: 'block', fontSize: 11, fontWeight: 700, color: '#64748b', marginBottom: 5, textTransform: 'uppercase', letterSpacing: 0.5 };
 const inputSt = { width: '100%', background: '#f8fafc', border: '1px solid rgba(0,0,0,0.1)', borderRadius: 10, padding: '11px 14px', color: '#1e293b', fontSize: 14, boxSizing: 'border-box', outline: 'none' };
 
 export default function StarterKitPage() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ product: '', category: 'OTOP' });
+  const [form, setForm] = useState({ product: '', category: 'ทั่วไป' });
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');

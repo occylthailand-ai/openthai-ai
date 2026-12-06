@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { apiUrl } from '../apiBase';
 import { useLang } from '../i18n';
 
-const CATS = ['ทั้งหมด', 'OTOP', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'เฟอร์นิเจอร์', 'เกษตร', 'อื่นๆ'];
+const CATS = ['ทั้งหมด', 'งานฝีมือ', 'อาหาร', 'ความงาม', 'สิ่งทอ', 'เครื่องดื่ม', 'สมุนไพร', 'เครื่องประดับ', 'เฟอร์นิเจอร์', 'เกษตร', 'อื่นๆ'];
 
 export default function ProducerDirectoryPage() {
   const navigate = useNavigate();
@@ -27,7 +27,7 @@ export default function ProducerDirectoryPage() {
     finally { setLoading(false); }
   }, []);
 
-  useEffect(() => { document.title = 'ค้นหาผู้ผลิต — Openthai.ai'; search('', 'ทั้งหมด'); }, [search]);
+  useEffect(() => { document.title = 'ค้นหาผู้ผลิต — ทำแทน'; search('', 'ทั้งหมด'); }, [search]);
 
   useEffect(() => {
     if (timer.current) clearTimeout(timer.current);

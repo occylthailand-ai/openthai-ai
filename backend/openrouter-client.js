@@ -19,7 +19,7 @@ export function mapOpenRouterModel(model = '') {
   return OPENROUTER_MODEL_MAP[model] || (model.startsWith('claude') ? `anthropic/${model}` : model);
 }
 
-export function createOpenRouterClient({ apiKey, fetchImpl = globalThis.fetch, referer = 'https://www.openthai-ai.com', title = 'Openthai.ai' } = {}) {
+export function createOpenRouterClient({ apiKey, fetchImpl = globalThis.fetch, referer = 'https://www.openthai-ai.com', title = 'Thamthaen' } = {}) {
   async function complete({ model, max_tokens, messages, system }) {
     const msgs = system ? [{ role: 'system', content: system }, ...messages] : messages;
     const res = await fetchImpl('https://openrouter.ai/api/v1/chat/completions', {

@@ -1,4 +1,4 @@
-﻿// Openthai.ai — Voice Commander
+﻿// Thamthaen — Voice Commander
 // รับ transcript จาก Web Speech API → AI แปล intent → รัน command → คืน speak_text
 //
 // Endpoint: POST /api/voice/command
@@ -8,7 +8,7 @@
 import { AI as _AI } from './config/limits.js';
 
 // ── Intent definitions ────────────────────────────────────────────────────────
-const INTENT_PROMPT = (transcript, lang) => `คุณเป็น AI ผู้ช่วยของ Openthai.ai ระบบสร้างคอนเทนต์ไทย รองรับ 3 ภาษา: ไทย, จีน, อังกฤษ
+const INTENT_PROMPT = (transcript, lang) => `คุณเป็น AI ผู้ช่วยของ ทำแทน ระบบสร้างคอนเทนต์ไทย รองรับ 3 ภาษา: ไทย, จีน, อังกฤษ
 
 คำสั่งเสียงที่ได้รับ: "${transcript}"
 ภาษา Input: ${lang || 'th-TH'}
@@ -119,24 +119,24 @@ export async function processVoiceCommand({ transcript, lang = 'th-TH', tenantId
 
       case 'get_trending': {
         result = {
-          hashtags: ['#OTOP','#สินค้าไทย','#TikTokShop','#รีวิวสินค้า','#ของดีราคาถูก'],
-          topics:   ['สินค้า OTOP ไทย', 'ความงามธรรมชาติ', 'น้ำพริก/เครื่องแกง'],
+          hashtags: ['#ของขวัญ','#สินค้าไทย','#TikTokShop','#รีวิวสินค้า','#ของดีราคาถูก'],
+          topics:   ['ไอเดียของขวัญ', 'ความงามธรรมชาติ', 'น้ำพริก/เครื่องแกง'],
         };
         speak_text = isZh(lang)
-          ? '今日热门话题：OTOP泰国产品，泰国美妆，泰国辣酱'
+          ? '今日热门话题：礼物创意，泰国美妆，泰国辣酱'
           : isEn(lang)
-            ? 'Today\'s top trends: OTOP, Thai products, TikTok Shop'
-            : 'เทรนด์วันนี้ แฮชแท็กแรงสุดคือ OTOP, สินค้าไทย, และ TikTok Shop';
+            ? 'Today\'s top trends: gift ideas, Thai products, TikTok Shop'
+            : 'เทรนด์วันนี้ แฮชแท็กแรงสุดคือ ของขวัญ, สินค้าไทย, และ TikTok Shop';
         break;
       }
 
       case 'system_health': {
         result = { status: 'ok', message: 'ระบบทำงานปกติ' };
         speak_text = isZh(lang)
-          ? 'Openthai.ai 系统运行正常，未发现错误'
+          ? 'Thamthaen 系统运行正常，未发现错误'
           : isEn(lang)
-            ? 'Openthai.ai system is healthy, no errors found'
-            : 'ระบบ Openthai.ai ทำงานปกติ ไม่พบข้อผิดพลาด';
+            ? 'Thamthaen system is healthy, no errors found'
+            : 'ระบบ ทำแทน ทำงานปกติ ไม่พบข้อผิดพลาด';
         break;
       }
 

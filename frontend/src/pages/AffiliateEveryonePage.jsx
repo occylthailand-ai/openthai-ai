@@ -154,7 +154,7 @@ export default function AffiliateEveryonePage() {
         )}
 
         <div style={{ textAlign: 'center', marginTop: 28, color: '#334155', fontSize: 12 }}>
-          OpenThai.ai Affiliate Program v1.0 · แนะนำสินค้า รับค่าคอม ไม่ต้องสต็อก
+          ทำแทน Affiliate Program v1.0 · แนะนำสินค้า รับค่าคอม ไม่ต้องสต็อก
         </div>
       </div>
     </div>

@@ -2,8 +2,8 @@
   "meta": {
     "id": "content-blueprint",
     "version": 1,
-    "title_th": "พิมพ์เขียวโครงสร้างเนื้อหา OpenThaiAi",
-    "title_en": "OpenThaiAi Content Blueprint",
+    "title_th": "พิมพ์เขียวโครงสร้างเนื้อหา ทำแทน",
+    "title_en": "Thamthaen Content Blueprint",
     "description_th": "โครงสร้างเนื้อหา 8 หมวดที่จัดหมวดหมู่ใหม่เป็นลำดับขั้น — กรอบ Maslow + มิติดิจิทัล เชื่อมกับ 7 กลุ่มอุตสาหกรรม ใช้เป็นแผนที่พัฒนาต่อยอดคอนเทนต์ สกิล และหมวดสินค้าของแพลตฟอร์ม",
     "description_en": "8-part hierarchical content structure — Maslow framework + digital dimension linked to 7 industry domains. Machine-readable map for developing platform content, skills, and catalog categories.",
     "source": "Integrated content structure provided 2026-09-07 (re-categorized, de-duplicated)",
@@ -144,7 +144,7 @@
       "development": {
         "next_steps_th": [
           "เพิ่มหมวดสินค้าเกษตร/อาหารแปรรูปใน catalog พร้อมข้อมูลตรวจสอบย้อนกลับของผู้ผลิต",
-          "สร้างชุดคอนเทนต์ให้ผู้ผลิต OTOP เล่าเรื่องต้นน้ำ-ปลายน้ำของสินค้าตนเอง",
+          "สร้างชุดคอนเทนต์ให้ผู้ผลิตรายย่อยเล่าเรื่องต้นน้ำ-ปลายน้ำของสินค้าตนเอง",
           "ต่อยอด Supply Chain AI (S19) ให้ครอบคลุม cold chain และ FEFO สำหรับสินค้าอาหารสด"
         ]
       }
@@ -272,7 +272,7 @@
       "development": {
         "next_steps_th": [
           "ชุดคอนเทนต์สินค้าสุขภาพ/สมุนไพรไทยที่เชื่อมเทรนด์ HealthTech",
-          "หมวดสิ่งทอ OTOP + เรื่องเล่านวัตกรรมผ้าไทย (ต่อยอดจุดแข็งผ้าไหมของแพลตฟอร์ม)"
+          "หมวดสิ่งทอไทย + เรื่องเล่านวัตกรรมผ้าไทย (ต่อยอดจุดแข็งผ้าไหมของแพลตฟอร์ม)"
         ]
       }
     },

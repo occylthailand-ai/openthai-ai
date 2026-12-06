@@ -271,7 +271,7 @@ export default function IntermediaryPortalPage() {
                 <div className="text-center py-8">
                   <div className="text-5xl mb-4">✅</div>
                   <h3 className="text-xl font-bold text-gray-800">ลงทะเบียนสำเร็จ!</h3>
-                  <p className="text-gray-500 mt-2">ทีมงาน OpenThai.ai จะติดต่อกลับภายใน 1-2 วันทำการ</p>
+                  <p className="text-gray-500 mt-2">ทีมงาน ทำแทน จะติดต่อกลับภายใน 1-2 วันทำการ</p>
                   <p className="text-gray-400 text-sm mt-1">หรือ LINE: <strong>@326gwipr</strong></p>
                 </div>
               ) : (
@@ -368,7 +368,7 @@ export default function IntermediaryPortalPage() {
         </div>
 
         <div className="mt-10 bg-white rounded-2xl shadow p-6">
-          <h2 className="font-bold text-gray-800 mb-3">🌐 ทำไมต้องใช้ OpenThai Intermediary Portal?</h2>
+          <h2 className="font-bold text-gray-800 mb-3">🌐 ทำไมต้องใช้ ทำแทน Intermediary Portal?</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-gray-600">
             {[
               { icon: '🇹🇭', title: 'Thai-First', desc: 'เครื่องมือออกแบบมาสำหรับธุรกิจไทยโดยเฉพาะ รองรับ ภ.พ.20, ใบกำกับภาษี, และกฎหมายท้องถิ่น' },

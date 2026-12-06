@@ -27,7 +27,7 @@ const ROLES = [
     border: 'border-blue-500/30',
     badge: 'bg-blue-500/20 text-blue-300',
     glow: 'shadow-blue-500/20',
-    desc: 'แต่งเพลง Jingle สินค้า BGM คลิปโปรโมท และ Sound Branding ให้ OpenThai.ai ด้วย Suno AI',
+    desc: 'แต่งเพลง Jingle สินค้า BGM คลิปโปรโมท และ Sound Branding ให้ ทำแทน ด้วย Suno AI',
     tools: ['Suno AI', 'Udio', 'FL Studio', 'ElevenLabs', 'Audacity'],
     kpi: 'เพลง ≥5/เดือน · ใช้งานจริง ≥3 ชิ้น',
     pay: 'ค่าจ้าง + Royalty ทุกครั้งที่ใช้งาน',
@@ -117,7 +117,7 @@ export default function CreativeGuildPage() {
             Creative Strike Force Guild
           </h1>
           <p className="text-gray-400 text-base max-w-xl mx-auto mb-2">
-            OpenThai.ai กำลังมองหาคนมีพรสวรรค์ ที่จะช่วยขับเคลื่อนแพลตฟอร์ม AI Commerce ไทย-จีน-ASEAN
+            ทำแทน กำลังมองหาคนมีพรสวรรค์ ที่จะช่วยขับเคลื่อนแพลตฟอร์ม AI Commerce ไทย-จีน-ASEAN
           </p>
           <p className="text-gray-500 text-sm mb-8">
             创意精英部队 · Remote-first · AI Tools ครบ · Revenue Share

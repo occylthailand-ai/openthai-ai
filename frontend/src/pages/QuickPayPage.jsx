@@ -25,7 +25,7 @@ const QuickPayPage = () => {
 
   const qpAmount = parseInt(searchParams.get('amount'), 10);
   const [amount, setAmount] = useState(Number.isFinite(qpAmount) && qpAmount > 0 ? qpAmount : 1000);
-  const [label, setLabel] = useState(searchParams.get('label') || 'แพ็กเกจ Openthai.ai — เริ่มต้นทำการตลาดด้วย AI');
+  const [label, setLabel] = useState(searchParams.get('label') || 'แพ็กเกจ ทำแทน — เริ่มต้นทำการตลาดด้วย AI');
   const [buyer, setBuyer] = useState('');
   // ref affiliate — มาจาก ?ref= บนลิงก์ที่ affiliate แชร์ → ใช้เครดิตคอมมิชชั่นตอนจ่าย
   const ref = (searchParams.get('ref') || '').replace(/[^A-Z0-9a-z_-]/g, '').slice(0, 40);
