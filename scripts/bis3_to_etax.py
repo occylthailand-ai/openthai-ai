@@ -1,5 +1,5 @@
 """
-BIS 3 → e-Tax XML Generator — OpenThai AI
+BIS 3 → e-Tax XML Generator — Thamthaen
 แปลงข้อมูลใบกำกับภาษีที่ผ่านการตรวจสอบ (OCR Validated) → UBL 2.1 Invoice
 ตามมาตรฐาน Peppol BIS Billing 3.0 + ETDA Thailand
 
@@ -276,7 +276,7 @@ def _load_from_json(path: Path) -> InvoiceData:
 
 def _parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(
-        description="BIS 3 → e-Tax UBL 2.1 XML Generator (OpenThai AI)"
+        description="BIS 3 → e-Tax UBL 2.1 XML Generator (Thamthaen)"
     )
     mode = p.add_mutually_exclusive_group(required=True)
     mode.add_argument("--demo", action="store_true",
@@ -297,7 +297,7 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--total",         type=float, default=0.0)
     p.add_argument("--note",          default="")
     p.add_argument("--out", type=Path,
-                   default=Path(r"E:\OPENTHAI AI\docs\etax_output"),
+                   default=Path(r"E:\THAMTHAEN\docs\etax_output"),
                    help="โฟลเดอร์ output (default: docs/etax_output/)")
     p.add_argument("--no-validate", action="store_true",
                    help="ข้าม check digit + amount validation")

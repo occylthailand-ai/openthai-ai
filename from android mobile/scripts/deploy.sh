@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ════════════════════════════════════════════════════════
-#  OpenThai AI × Claude — Deploy Script
+#  Thamthaen × Claude — Deploy Script
 #  ใช้งาน: bash scripts/deploy.sh
 #  ต้องการ: git, node, npm (Railway CLI จะ install ให้)
 # ════════════════════════════════════════════════════════
@@ -18,7 +18,7 @@ error()   { echo -e "${RED}❌ $1${NC}"; exit 1; }
 divider() { echo -e "${GOLD}════════════════════════════════════════${NC}"; }
 
 divider
-echo -e "${GOLD}  ✦ OpenThai AI × Claude — Deploy v6${NC}"
+echo -e "${GOLD}  ✦ Thamthaen × Claude — Deploy v6${NC}"
 divider
 
 # ── 0. Preflight checks ──────────────────────────────────
@@ -58,7 +58,7 @@ if ! git remote get-url origin >/dev/null 2>&1; then
 fi
 
 git add .
-git commit -m "feat: OpenThai AI × Claude Unified v6 — Auth + Rate Limit + SEO + Notifications" \
+git commit -m "feat: Thamthaen × Claude Unified v6 — Auth + Rate Limit + SEO + Notifications" \
   --allow-empty
 
 info "กำลัง push ไป GitHub..."

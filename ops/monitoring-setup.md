@@ -1,4 +1,4 @@
-# คู่มือติดตั้ง Monitoring Stack — OpenThai.ai
+# คู่มือติดตั้ง Monitoring Stack — ทำแทน
 
 **Stack:** uptime-kuma (self-hosted, ไม่ส่งข้อมูลออกนอก)  
 **รองรับ:** Ubuntu 22.04, Raspberry Pi 4, Windows WSL2  
@@ -64,7 +64,7 @@ docker compose -f ops/docker-compose.monitoring.yml up -d
 ### ขั้น 8 — ตรวจสอบ Status Page
 
 Settings → **Status Page** → สร้างหน้าสาธารณะ (หรือ internal)  
-ชื่อ: "OpenThai.ai System Status"
+ชื่อ: "ทำแทน System Status"
 
 ### ขั้น 9 — Backup ข้อมูล
 

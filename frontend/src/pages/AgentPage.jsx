@@ -381,13 +381,10 @@ function TabSkills({ toast }) {
         </div>
       )}
 
-      {/* Overall score */}
+      {/* สถานะเอนจิน (ตัดคะแนนเทียบ industry ที่ยืนยันไม่ได้ออกแล้ว) */}
       <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))',gap:10}}>
         {[
-          {label:'Overall Score',val:`${data.overall_score}/100`,color:'#6366f1',icon:'🏆'},
-          {label:'Industry Avg',val:`${data.industry_average}/100`,color:'#64748b',icon:'📊'},
           {label:'AI Engine',val:data.ts?'Active':'—',color:'#10b981',icon:'🤖'},
-          {label:'Thai Advantage',val:`+${Math.max(0, (data.overall_score ?? 0) - (data.industry_average ?? 0))} vs avg`,color:'#f59e0b',icon:'🇹🇭'},
         ].map((s,i)=>(
           <div key={i} style={{...glass,padding:'14px 16px',textAlign:'center'}}>
             <div style={{fontSize:24,marginBottom:6}}>{s.icon}</div>
@@ -395,11 +392,6 @@ function TabSkills({ toast }) {
             <div style={{fontSize:11,color:'#64748b'}}>{s.label}</div>
           </div>
         ))}
-      </div>
-
-      <div style={{...glass,padding:'14px 16px',background:'rgba(99,102,241,0.06)',border:'1px solid rgba(99,102,241,0.2)'}}>
-        <span style={{color:'#a5b4fc',fontSize:13,fontWeight:700}}>🇹🇭 Thai Advantage: </span>
-        <span style={{color:'#cbd5e1',fontSize:13}}>{data.thai_advantage}</span>
       </div>
 
       {data.industry_ai_pulse && (
@@ -457,31 +449,6 @@ function TabSkills({ toast }) {
                 <span style={{fontSize:13,fontWeight:700,color:s.color,width:38,textAlign:'right'}}>{s.pct}%</span>
               </div>
               <ScoreBar value={s.pct} color={s.color} />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* vs Industry benchmark */}
-      <div style={glass}>
-        <div style={{fontWeight:800,fontSize:14,marginBottom:16}}>📊 เทียบกับ Industry Benchmark</div>
-        <div style={{display:'grid',gap:8}}>
-          {data.benchmark.map((b,i)=>(
-            <div key={i} style={{background:'rgba(255,255,255,0.02)',borderRadius:10,padding:'10px 14px'}}>
-              <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:7,flexWrap:'wrap',gap:6}}>
-                <span style={{fontSize:13,fontWeight:600}}>{b.name}</span>
-                <span style={{fontSize:11,padding:'3px 8px',background:b.ours>=b.industry?'rgba(16,185,129,0.15)':'rgba(239,68,68,0.1)',border:`1px solid ${b.ours>=b.industry?'rgba(16,185,129,0.3)':'rgba(239,68,68,0.25)'}`,borderRadius:20,color:b.ours>=b.industry?'#34d399':'#f87171'}}>
-                  {b.leader}
-                </span>
-              </div>
-              <div style={{display:'flex',gap:6,alignItems:'center'}}>
-                <span style={{fontSize:11,color:'#a5b4fc',width:58}}>เรา: {b.ours}%</span>
-                <div style={{flex:1,position:'relative',height:6,background:'rgba(255,255,255,0.06)',borderRadius:99,overflow:'hidden'}}>
-                  <div style={{position:'absolute',height:'100%',width:`${b.industry}%`,background:'rgba(100,116,139,0.4)',borderRadius:99}} />
-                  <div style={{position:'absolute',height:'100%',width:`${b.ours}%`,background:b.ours>=b.industry?'#6366f1':'#fe2c55',borderRadius:99,transition:'width .6s ease'}} />
-                </div>
-                <span style={{fontSize:11,color:'#64748b',width:58,textAlign:'right'}}>Industry: {b.industry}%</span>
-              </div>
             </div>
           ))}
         </div>

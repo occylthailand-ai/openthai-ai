@@ -1,4 +1,4 @@
-"""OpenThai eTax / XAdES Verification Engine."""
+"""Thamthaen eTax / XAdES Verification Engine."""
 
 VERSION = "1.5.1-dev"  # Rust C14N v0.2.1 — 4 W3C spec fixes
 

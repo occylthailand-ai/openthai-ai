@@ -1,4 +1,4 @@
-﻿# ✦ Openthai.ai Platform v2.0
+﻿# ✦ Thamthaen Platform v2.0
 
 AI-powered multilingual commerce platform for Thai OTOP sellers.
 

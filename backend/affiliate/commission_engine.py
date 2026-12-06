@@ -1,5 +1,5 @@
 """
-OpenThai.ai — Affiliate Commission Engine (Wave 8, Task 8.6)
+Thamthaen — Affiliate Commission Engine (Wave 8, Task 8.6)
 commission_engine.py
 
 Non-MLM 2-tier commission logic ตาม docs/affiliate-legal-check.md

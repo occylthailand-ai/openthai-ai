@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Load docs/ai-memory/core-philosophy.json into OpenThaiAi's existing vector
+"""Load docs/ai-memory/core-philosophy.json into Thamthaen's existing vector
 memory store (backend/vector-memory.js via /api/memory/store) — no new RAG
 infrastructure, this reuses what's already deployed.
 

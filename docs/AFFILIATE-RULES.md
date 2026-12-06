@@ -10,7 +10,7 @@ Affiliate ชั้น 1 (Direct Referrer)  → รับ 20% commission
     ↓
 Affiliate ชั้น 2 (Upline)           → รับ 5% override
     ↓
-OpenThai.ai                          → รับส่วนที่เหลือ
+ทำแทน                          → รับส่วนที่เหลือ
 ```
 
 ## KPI Growth Guild

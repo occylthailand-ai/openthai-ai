@@ -50,7 +50,7 @@ function sign(secret, payload) {
 
 // ── HTTP delivery with retry ──────────────────────────────────────────────────
 
-async function deliverOnce(url, payload, sig, timeoutMs = _TIMEOUT.webhookDelivery) {
+export async function deliverOnce(url, payload, sig, timeoutMs = _TIMEOUT.webhookDelivery) {
   const ctrl = new AbortController();
   const tid  = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -59,9 +59,12 @@ async function deliverOnce(url, payload, sig, timeoutMs = _TIMEOUT.webhookDelive
       signal:  ctrl.signal,
       headers: {
         'Content-Type':          'application/json',
+        // ชื่อ header ใหม่ (Thamthaen) + ชื่อเดิม (X-OpenThai-*) ส่งคู่กันเพื่อให้ผู้รับเดิมไม่พัง
+        'X-Thamthaen-Signature': sig,
+        'X-Thamthaen-Event':     JSON.parse(payload).event,
         'X-OpenThai-Signature':  sig,
         'X-OpenThai-Event':      JSON.parse(payload).event,
-        'User-Agent':            'Openthai.ai-Webhook/2.0',
+        'User-Agent':            'Thamthaen-Webhook/2.0 (compatible; Openthai.ai-Webhook/2.0)',
       },
       body: payload,
     });

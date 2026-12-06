@@ -1,5 +1,5 @@
 """
-OpenThai.ai — Error Hunter 🔍
+Thamthaen — Error Hunter 🔍
 ชอนไชยค้นหาปัญหาทั่วระบบ แล้วแจ้งทีมที่เกี่ยวข้องแก้ไขอัตโนมัติ
 
 ตรวจสอบ:
@@ -357,7 +357,7 @@ async def ai_analyze_issues(issues: list[Issue]) -> str:
             messages=[{
                 "role": "user",
                 "content": (
-                    f"วิเคราะห์ปัญหาต่อไปนี้ของ OpenThai.ai platform (ภาษาไทย):\n\n{issue_text}\n\n"
+                    f"วิเคราะห์ปัญหาต่อไปนี้ของ ทำแทน platform (ภาษาไทย):\n\n{issue_text}\n\n"
                     "สรุปใน 3-5 ประโยค: root cause ที่น่าจะเป็น, ความเสี่ยง, และ action ที่เร่งด่วนที่สุด"
                 )
             }]

@@ -181,7 +181,7 @@ class TestLanguageDetection(unittest.TestCase):
         self.assertEqual(detect_language("Hello World this is English text"), "english")
 
     def test_mixed(self):
-        self.assertEqual(detect_language("OpenThaiAI แพลตฟอร์ม AI"), "mixed")
+        self.assertEqual(detect_language("ทำแทน แพลตฟอร์ม AI"), "mixed")
 
     def test_empty(self):
         self.assertEqual(detect_language(""), "unknown")

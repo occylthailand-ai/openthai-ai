@@ -26,7 +26,7 @@ Register-ScheduledTask -TaskName $TaskName -Action $Action -Trigger $Trigger -Se
 
 Write-Host ""
 Write-Host "[สำเร็จ] ติดตั้งระบบซิงค์อัตโนมัติเรียบร้อย" -ForegroundColor Green
-Write-Host "         เครื่องจะซิงค์ C:\OPENTHAI AI ขึ้น Google Drive ทุก 30 นาที" -ForegroundColor Green
+Write-Host "         เครื่องจะซิงค์ C:\ทำแทน ขึ้น Google Drive ทุก 30 นาที" -ForegroundColor Green
 Write-Host ""
 Write-Host "ยกเลิกได้ทุกเมื่อด้วยคำสั่ง:" -ForegroundColor DarkGray
 Write-Host "  Unregister-ScheduledTask -TaskName $TaskName" -ForegroundColor DarkGray

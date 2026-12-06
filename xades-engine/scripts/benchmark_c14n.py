@@ -27,7 +27,7 @@ _SAMPLE_XML = (
 def run(iterations: int = 500) -> None:
     root = etree.fromstring(_SAMPLE_XML.encode())
     print("=" * 60)
-    print("  OpenThai eTax C14N Engine — Performance Benchmark")
+    print("  Thamthaen eTax C14N Engine — Performance Benchmark")
     print("=" * 60)
     print(f"  Backend   : {engine_version()}")
     print(f"  Rust core : {is_rust_active()}")

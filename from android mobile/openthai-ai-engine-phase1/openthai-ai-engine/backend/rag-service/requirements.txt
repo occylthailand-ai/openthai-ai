@@ -1,4 +1,4 @@
-# OpenThai.ai RAG Service Dependencies | Dependencies สำหรับ RAG Service
+# ทำแทน RAG Service Dependencies | Dependencies สำหรับ RAG Service
 # Date: May 21, 2026
 
 # Core | หลัก

@@ -111,7 +111,7 @@ const QuickPayPage = () => {
         {step === 'offer' && (
           <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '20px', padding: '28px' }}>
             <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-              <div style={{ fontSize: '13px', color: '#a5b4fc', fontWeight: 700, letterSpacing: '1px', marginBottom: '8px' }}>OPENTHAI.AI</div>
+              <div style={{ fontSize: '13px', color: '#a5b4fc', fontWeight: 700, letterSpacing: '1px', marginBottom: '8px' }}>THAMTHAEN</div>
               <div style={{ fontSize: '40px', fontWeight: 900, marginBottom: '4px' }}>
                 <span style={{ fontSize: '20px', fontWeight: 400 }}>฿</span>{Number(amount).toLocaleString()}
               </div>

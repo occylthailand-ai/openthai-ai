@@ -1,5 +1,5 @@
 """
-XAdES-T Stamper — OpenThai AI
+XAdES-T Stamper — Thamthaen
 ขอ RFC 3161 TimeStampToken จาก TSA และยกระดับ XAdES-BES → XAdES-T
 
 Pipeline Step 4b (optional upgrade):

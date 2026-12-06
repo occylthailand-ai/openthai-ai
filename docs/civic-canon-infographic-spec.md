@@ -1,4 +1,4 @@
-# OpenThai.ai Civic Canon — Infographic Specification
+# Thamthaen Civic Canon — Infographic Specification
 
 > สร้างโดย: content-localization | วันที่: 8 กันยายน 2569 | Wave 6 งาน 6.4
 > อ้างอิง: `docs/platform-philosophy.md` (Sovereign Civic Canon framework)
@@ -7,7 +7,7 @@
 
 ## วัตถุประสงค์
 
-สร้าง infographic 1 ชิ้นที่อธิบาย DNA ของ OpenThai.ai ผ่านกรอบ 3 ศาสนา
+สร้าง infographic 1 ชิ้นที่อธิบาย DNA ของ ทำแทน ผ่านกรอบ 3 ศาสนา
 สำหรับใช้ใน:
 - Investor Presentation (Slide ที่ 3–4 ส่วน "Why This Survives")
 - Innovation Board Briefing (พิมพ์ A3)
@@ -31,11 +31,11 @@
 ```
 ┌────────────────────────────────────────────────────────────────────┐
 │  HEADER ZONE (15% height)                                          │
-│  "OpenThai.ai — Sovereign Civic Canon"                             │
+│  "Thamthaen — Sovereign Civic Canon"                             │
 │  副标题: รัตนตรัยที่กลายเป็นระบบปฏิบัติการของรัฐ                      │
 ├───────────────┬───────────────┬───────────────┬────────────────────┤
 │  PILLAR 1     │  PILLAR 2     │  PILLAR 3     │  CENTER CORE       │
-│  พุทธศาสนา   │  คริสต์       │  อิสลาม       │  OpenThai.ai       │
+│  พุทธศาสนา   │  คริสต์       │  อิสลาม       │  ทำแทน       │
 │  (25%)        │  (25%)        │  (25%)        │  (25%)             │
 ├───────────────┴───────────────┴───────────────┴────────────────────┤
 │  MAPPING BRIDGE ZONE (20% height) — เส้นเชื่อมโยง                  │
@@ -56,7 +56,7 @@
 พุทธศาสนา (Pillar 1):   #C5A028  (ทอง สีพระ)
 คริสต์ (Pillar 2):      #1A4F9D  (น้ำเงินเข้ม สีกษัตริย์)
 อิสลาม (Pillar 3):      #1A7D4F  (เขียว สีอิสลาม)
-OpenThai.ai Core:        #2D2D5E  (กรมท่า สีธง)
+ทำแทน Core:        #2D2D5E  (กรมท่า สีธง)
 Background:              #FAFAF5  (ขาวนวล)
 Text Primary:            #1A1A2E
 Text Secondary:          #6B6B8A
@@ -79,11 +79,11 @@ Code/Monospace:   JetBrains Mono, 400, 13px
 
 ### HEADER ZONE
 
-**TH:** "OpenThai.ai — Sovereign Civic Canon"
+**TH:** "Thamthaen — Sovereign Civic Canon"
 **EN:** "Thailand's Digital Operating System"
 **Tagline:** รัตนตรัยที่กลายเป็นระบบปฏิบัติการของรัฐ
 
-Logo: OpenThai.ai logo (ถ้ามี) + สัญลักษณ์ 3 ศาสนาขนาดเล็ก (เพื่อความสุภาพ ไม่เน้น)
+Logo: ทำแทน logo (ถ้ามี) + สัญลักษณ์ 3 ศาสนาขนาดเล็ก (เพื่อความสุภาพ ไม่เน้น)
 
 ---
 
@@ -138,7 +138,7 @@ Logo: OpenThai.ai logo (ถ้ามี) + สัญลักษณ์ 3 ศา�
 
 ---
 
-### CENTER CORE — OpenThai.ai (สีกรมท่า)
+### CENTER CORE — ทำแทน (สีกรมท่า)
 
 **Header:** 🇹🇭 Sovereign Civic Canon
 
@@ -166,7 +166,7 @@ Logo: OpenThai.ai logo (ถ้ามี) + สัญลักษณ์ 3 ศา�
 
 ### MAPPING BRIDGE ZONE
 
-แสดงเส้นเชื่อม (Chord Diagram สไตล์ Arc) จาก 3 ศาสนา → Core OpenThai.ai
+แสดงเส้นเชื่อม (Chord Diagram สไตล์ Arc) จาก 3 ศาสนา → Core ทำแทน
 
 **3 คำที่ยืมมา:**
 - จากพุทธ: **โครงสร้างสามขา** (ผู้รู้ / ความจริง / ผู้สืบทอด)
@@ -194,7 +194,7 @@ Logo: OpenThai.ai logo (ถ้ามี) + สัญลักษณ์ 3 ศา�
 
 ```
 ⚠️ Infographic นี้แสดงการเปรียบเทียบโครงสร้างเท่านั้น
-ไม่ใช่การยก OpenThai.ai เป็นศาสนาหรือการเทียบตนเองกับพระผู้สถาปนาศาสนาใด ๆ
+ไม่ใช่การยก ทำแทน เป็นศาสนาหรือการเทียบตนเองกับพระผู้สถาปนาศาสนาใด ๆ
 ```
 
 Font: ขนาดเล็ก, italic, สีเทา
@@ -234,7 +234,7 @@ Font: ขนาดเล็ก, italic, สีเทา
 |---|---|
 | `docs/platform-philosophy.md` | Content ทั้งหมด |
 | `docs/dev-glossary.md` | คำศัพท์ที่ใช้ใน caption |
-| โลโก้ OpenThai.ai | Header zone |
+| โลโก้ ทำแทน | Header zone |
 | Font: Noto Serif Thai | CDN: fonts.googleapis.com |
 | Font: Noto Sans Thai | CDN: fonts.googleapis.com |
 

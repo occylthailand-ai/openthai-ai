@@ -1,5 +1,5 @@
 """
-OpenThai AI — AI Task Router 24/7
+Thamthaen — AI Task Router 24/7
 รับข้อความจาก LINE OA / Email / Web Form / GitHub
 → Claude AI วิเคราะห์ → จัดทีมงาน → LINE Notify อัตโนมัติ
 
@@ -71,7 +71,7 @@ client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY", ""))
 
 # ── AI Classifier ──────────────────────────────────────────────────────────────
 
-CLASSIFY_PROMPT = """คุณคือ AI Task Router ของ OpenThai AI
+CLASSIFY_PROMPT = """คุณคือ AI Task Router ของ ทำแทน
 วิเคราะห์ข้อความที่ได้รับและจัดหมวดหมู่ให้ทีมงานที่เหมาะสม
 
 แผนกที่มี:

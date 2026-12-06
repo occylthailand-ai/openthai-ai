@@ -1,9 +1,9 @@
 """
-OpenThai.ai MCP Server | MCP Server สำหรับ OpenThai.ai
+ทำแทน MCP Server | MCP Server สำหรับ ทำแทน
 ======================================================
 
-Custom Model Context Protocol server for OpenThai.ai platform
-MCP Server เฉพาะสำหรับแพลตฟอร์ม OpenThai.ai
+Custom Model Context Protocol server for Thamthaen platform
+MCP Server เฉพาะสำหรับแพลตฟอร์ม ทำแทน
 
 Features:
 - Product catalog search | ค้นหาสินค้า
@@ -11,7 +11,7 @@ Features:
 - Analytics and insights | วิเคราะห์และข้อมูลเชิงลึก
 - Multi-currency support (USDT, OTAI, THB) | รองรับหลายสกุลเงิน
 
-Author: OpenThai.ai Team
+Author: Thamthaen Team
 Date: May 21, 2026
 """
 
@@ -72,11 +72,11 @@ class AffiliateCommission:
 
 class OpenThaiMCPServer:
     """
-    MCP Server for OpenThai.ai
-    MCP Server สำหรับ OpenThai.ai
+    MCP Server for Thamthaen
+    MCP Server สำหรับ ทำแทน
     
-    This server provides tools for Claude Code to interact with OpenThai.ai platform.
-    Server นี้ให้เครื่องมือสำหรับ Claude Code เชื่อมกับแพลตฟอร์ม OpenThai.ai
+    This server provides tools for Claude Code to interact with Thamthaen platform.
+    Server นี้ให้เครื่องมือสำหรับ Claude Code เชื่อมกับแพลตฟอร์ม ทำแทน
     """
     
     def __init__(self, db_connection: Any):
@@ -111,8 +111,8 @@ class OpenThaiMCPServer:
         limit: int = 10
     ) -> Dict[str, Any]:
         """
-        Search OpenThai.ai product catalog
-        ค้นหาสินค้าใน OpenThai.ai
+        Search Thamthaen product catalog
+        ค้นหาสินค้าใน ทำแทน
         
         Args:
             query: Search query | คำค้นหา
@@ -427,8 +427,8 @@ class OpenThaiMCPServer:
         return [
             {
                 "name": "search_products",
-                "description": "Search OpenThai.ai product catalog with filters for market and category",
-                "description_th": "ค้นหาสินค้าใน OpenThai.ai พร้อมกรองตามตลาดและหมวดหมู่",
+                "description": "Search Thamthaen product catalog with filters for market and category",
+                "description_th": "ค้นหาสินค้าใน ทำแทน พร้อมกรองตามตลาดและหมวดหมู่",
                 "input_schema": {
                     "type": "object",
                     "properties": {
@@ -545,7 +545,7 @@ def main():
     """Demo MCP server | สาธิต MCP server"""
     
     print("\n" + "="*60)
-    print("🚀 OpenThai.ai MCP Server Demo")
+    print("🚀 Thamthaen MCP Server Demo")
     print("="*60 + "\n")
     
     # Initialize server

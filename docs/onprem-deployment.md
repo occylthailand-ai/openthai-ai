@@ -1,4 +1,4 @@
-# คู่มือติดตั้ง On-Premise — OpenThai.ai
+# คู่มือติดตั้ง On-Premise — ทำแทน
 
 **เอกสาร:** `docs/onprem-deployment.md`
 **งาน Backlog:** 2.6 คลื่นงานที่ 2

@@ -1,5 +1,5 @@
 # ════════════════════════════════════════════════════════
-#  OpenThai AI × Claude — ONE-COMMAND LAUNCH (Windows)
+#  Thamthaen × Claude — ONE-COMMAND LAUNCH (Windows)
 #  ใช้งาน: pwsh scripts/launch.ps1
 # ════════════════════════════════════════════════════════
 $ErrorActionPreference = "Stop"
@@ -10,7 +10,7 @@ function warn { Write-Host "⚠️  $args" -ForegroundColor Yellow }
 
 Clear-Host
 Write-Host "════════════════════════════════════════" -ForegroundColor Yellow
-Write-Host "   ✦ OpenThai AI × Claude — AUTO LAUNCH 🚀" -ForegroundColor Yellow
+Write-Host "   ✦ Thamthaen × Claude — AUTO LAUNCH 🚀" -ForegroundColor Yellow
 Write-Host "════════════════════════════════════════" -ForegroundColor Yellow
 Write-Host ""
 
@@ -77,7 +77,7 @@ if ($remotes -notcontains "origin") {
 git add --all
 $status = git status --porcelain
 if ($status) {
-  git commit -q -m "feat: OpenThai AI x Claude LAUNCH $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+  git commit -q -m "feat: Thamthaen x Claude LAUNCH $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
 }
 
 info "Push to GitHub..."
@@ -114,7 +114,7 @@ ok "Railway deploy เริ่มแล้ว!"
 # ── Done ─────────────────────────────────────────────────
 Write-Host "════════════════════════════════════════" -ForegroundColor Yellow
 Write-Host ""
-Write-Host "   🎉 OpenThai AI × Claude — LIVE!" -ForegroundColor Green
+Write-Host "   🎉 Thamthaen × Claude — LIVE!" -ForegroundColor Green
 Write-Host ""
 Write-Host "   🐙 https://github.com/$GH_USER/openthai-unified"
 Write-Host "   🚂 https://railway.app/dashboard"

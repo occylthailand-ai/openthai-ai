@@ -1,4 +1,4 @@
-# OpenThai.ai API Gateway Dependencies | Dependencies สำหรับ API Gateway
+# ทำแทน API Gateway Dependencies | Dependencies สำหรับ API Gateway
 # Date: May 21, 2026
 
 # Core | หลัก

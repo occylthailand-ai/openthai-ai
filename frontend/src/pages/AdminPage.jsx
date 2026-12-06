@@ -1169,7 +1169,7 @@ function ProductFormModal({ product, onSave, onClose }) {
       <div onClick={(e) => e.stopPropagation()} style={{ ...glass, width: '100%', maxWidth: 460, maxHeight: '90vh', overflowY: 'auto', position: 'relative' }}>
         <button onClick={onClose} style={{ position: 'absolute', top: 12, right: 14, background: 'none', border: 'none', color: '#475569', fontSize: 22, cursor: 'pointer' }}>×</button>
         <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 14 }}>{product.id ? '✏️ แก้ไขสินค้า' : '＋ เพิ่มสินค้า'}</div>
-        <L t="ชื่อสินค้า *"><input value={f.name} onChange={set('name')} placeholder="เช่น เสื้อยืด Openthai" style={inputSt} /></L>
+        <L t="ชื่อสินค้า *"><input value={f.name} onChange={set('name')} placeholder="เช่น เสื้อยืด ทำแทน" style={inputSt} /></L>
         <Two><L t="SKU"><input value={f.sku} onChange={set('sku')} placeholder="auto" style={inputSt} /></L><L t="หมวด"><input value={f.category} onChange={set('category')} placeholder="ทั่วไป" style={inputSt} /></L></Two>
         <Two><L t="ราคาขาย (฿)">{num('price', '0')}</L><L t="ต้นทุน (฿)">{num('cost', '0')}</L></Two>
         <Two><L t="สต๊อก">{num('stock', '0')}</L><L t="เตือนเมื่อต่ำกว่า">{num('low_stock', '5')}</L></Two>

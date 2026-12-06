@@ -1,5 +1,5 @@
 # 🚀 Quick Start Guide | คู่มือเริ่มต้นอย่างรวดเร็ว
-## OpenThai.ai AI Engine - Phase 1 | เครื่องมือ AI OpenThai.ai - ระยะที่ 1
+## ทำแทน AI Engine - Phase 1 | เครื่องมือ AI ทำแทน - ระยะที่ 1
 
 **Date:** May 21, 2026  
 **Status:** ✅ Active Development | กำลังพัฒนา  

@@ -1,7 +1,7 @@
 ﻿import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Openthai.ai — Multilingual Commerce Platform',
+  title: 'Thamthaen — Multilingual Commerce Platform',
   description: 'AI-powered platform for Thai OTOP sellers to reach global markets',
 }
 

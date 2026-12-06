@@ -318,7 +318,7 @@ Fixes ทั้งหมดพร้อมแล้วใน local — แต่
 # 1. สร้าง repo ที่ github.com/new
 
 # 2. เพิ่ม remote (รันใน terminal):
-cd "C:\Openthai.ai"
+cd "C:\Thamthaen"
 git remote add origin https://github.com/YOUR_USERNAME/openthai-ai.git
 git push -u origin master
 

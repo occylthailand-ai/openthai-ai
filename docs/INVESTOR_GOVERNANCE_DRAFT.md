@@ -1,4 +1,4 @@
-# OpenThaiAi — Governance Statement (ร่างสำหรับใช้ภายใน)
+# ทำแทน — Governance Statement (ร่างสำหรับใช้ภายใน)
 
 > **สถานะ:** ภายในเท่านั้น — อย่าโพสต์ต่อสาธารณะจนกว่าจะมีนิติบุคคลและทนายเซ็น  
 > **ความเสี่ยงที่ตัดออกแล้ว:** ไม่มีคำว่า "หุ้น + ราคา + นักลงทุนทั่วโลก" เพื่อหลีกเลี่ยง พ.ร.บ. หลักทรัพย์  
@@ -8,21 +8,21 @@
 
 ## ข้อความสาธารณะ (ภาษาไทย)
 
-> **OpenThaiAi เป็นของสมาชิก ไม่ใช่ของรายใดรายหนึ่ง**
+> **ทำแทน เป็นของสมาชิก ไม่ใช่ของรายใดรายหนึ่ง**
 >
 > สิทธิกำหนดทิศทางเป็นของสมาชิกตามสัดส่วน  
 > ห้ามกว้านสิทธิเพื่อครอบครองระบบแต่ผู้เดียว  
 > เราไม่เสนอขายหุ้น และไม่รับเงินโดยอ้างว่าจะได้หุ้นหรือเงินปันผล  
-> ผู้สนใจร่วมงานติดต่อช่องทางทางการของ OpenThaiAi
+> ผู้สนใจร่วมงานติดต่อช่องทางทางการของ ทำแทน
 
 ## Public Statement (English)
 
-> **OpenThaiAi is member-stewarded, not single-owner property.**
+> **Thamthaen is member-stewarded, not single-owner property.**
 >
 > Governance belongs to members in proportion.  
 > No accumulation of rights to capture the system alone.  
 > We are not offering shares or accepting money for equity.  
-> To collaborate, contact OpenThaiAi through official channels.
+> To collaborate, contact Thamthaen through official channels.
 
 ---
 
@@ -47,4 +47,4 @@
 
 ---
 
-*เอกสารนี้จัดทำโดย OpenThaiAi Chief-of-Staff | ไม่ใช่ความเห็นทางกฎหมาย*
+*เอกสารนี้จัดทำโดย ทำแทน Chief-of-Staff | ไม่ใช่ความเห็นทางกฎหมาย*

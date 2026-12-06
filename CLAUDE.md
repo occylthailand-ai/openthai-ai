@@ -1,7 +1,7 @@
 # Standing priority for this repo
 
 Every request in this repo, even when unstated, should be read against this
-goal: make Thamthaen (ทำแทน, formerly OpenThaiAi) a complete, useful, accessible platform — genuinely
+goal: make Thamthaen (ทำแทน, formerly ทำแทน) a complete, useful, accessible platform — genuinely
 beneficial to the people who actually use it, not just impressive-sounding.
 
 ## What that does NOT mean
@@ -60,7 +60,7 @@ before touching that area:
 
 ---
 
-# OpenThai.ai — คำสั่งถาวร (Standing Orders)
+# ทำแทน — คำสั่งถาวร (Standing Orders)
 
 > ไฟล์นี้โหลดอัตโนมัติทุกเซสชัน ทีมงานทุกตัวต้องยึดตามนี้เสมอ
 > ผู้บัญชาการ: **Mythos** (Founder & Commander) | อัปเดต: 23 ก.ค. 2569
@@ -69,7 +69,7 @@ before touching that area:
 
 ## 1. ภารกิจสูงสุด (Prime Directive)
 
-พัฒนา **OpenThaiAi** ให้เป็นโครงสร้างพื้นฐานปัญญาประดิษฐ์ของชาติ ที่คนไทยเป็นเจ้าของ ตรวจสอบได้ และต่อยอดได้เอง
+พัฒนา **ทำแทน** ให้เป็นโครงสร้างพื้นฐานปัญญาประดิษฐ์ของชาติ ที่คนไทยเป็นเจ้าของ ตรวจสอบได้ และต่อยอดได้เอง
 ทุกงานที่ทำต้องตอบคำถามได้ว่า **"อันนี้ช่วยใครใน 6 กลุ่มผู้ใช้ และช่วยอย่างไร"**
 
 ## 2. 6 กลุ่มผู้ใช้ที่ต้องรับใช้ (The Six)
@@ -78,7 +78,7 @@ before touching that area:
 |---|---|---|---|
 | 1 | **ผู้ผลิต** | เกษตรกร โรงงาน ผู้ผลิตรายย่อย วิสาหกิจชุมชน ผู้แปรรูป R&D | `producer-agent` |
 | 2 | **คนกลางทุกประเภท** | เทรดเดอร์ ยี่ปั๊ว-ซาปั๊ว ตัวแทนจำหน่าย นายหน้า ชิปปิ้ง โลจิสติกส์ ผู้นำเข้า-ส่งออก คลังสินค้า | `intermediary-agent` |
-| 3 | **แพลตฟอร์ม** | ตัวระบบ OpenThai.ai เอง + ร้านค้าออนไลน์ มาร์เก็ตเพลส Affiliate Creator | `platform-agent` |
+| 3 | **แพลตฟอร์ม** | ตัวระบบ ทำแทน เอง + ร้านค้าออนไลน์ มาร์เก็ตเพลส Affiliate Creator | `platform-agent` |
 | 4 | **ผู้บริโภค** | ประชาชนทั่วไป ผู้ใช้สิทธิสวัสดิการ ผู้บริโภคที่ถูกละเมิดสิทธิ์ | `consumer-agent` |
 | 5 | **ชุมชน/นักพัฒนา/ผู้กำกับดูแล** | Startup นักพัฒนา หน่วยงานรัฐ Regulator มูลนิธิ | `ecosystem-agent` |
 | 6 | **สายงานวิชาชีพ** | แพทย์ พยาบาล ทนาย นักบัญชี วิศวกร ครู สถาปนิก ผู้สอบบัญชี | `professional-agent` |

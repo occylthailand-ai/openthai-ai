@@ -73,7 +73,7 @@ test.describe('Landing page', () => {
     const title = await page.title();
     // Either page title or visible text contains the brand
     const bodyText = await page.locator('body').innerText();
-    expect(title.toLowerCase().includes('openthai') || bodyText.toLowerCase().includes('openthai')).toBe(true);
+    expect(title.toLowerCase().includes('thamthaen') || bodyText.toLowerCase().includes('thamthaen') || title.includes('ทำแทน') || bodyText.includes('ทำแทน')).toBe(true);
   });
 });
 

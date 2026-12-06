@@ -1,5 +1,5 @@
 """
-XAdES-BES Signer — OpenThai AI
+XAdES-BES Signer — Thamthaen
 ลงลายเซ็นดิจิทัลบนไฟล์ UBL 2.1 XML ตามมาตรฐาน XAdES-BES (ETDA Thailand)
 
 Pipeline Step 4:
@@ -236,7 +236,7 @@ def sign_peppol_ubl_xades_bes(
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(
-        description="XAdES-BES Signer — OpenThai AI e-Tax Pipeline"
+        description="XAdES-BES Signer — Thamthaen e-Tax Pipeline"
     )
     p.add_argument("--xml",  required=True,  type=Path, help="ไฟล์ UBL 2.1 XML จาก bis3_to_etax.py")
     p.add_argument("--key",  required=True,  type=Path, help="RSA Private Key (PEM)")

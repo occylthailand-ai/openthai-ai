@@ -9,7 +9,7 @@
 | Tagline | ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ |
 | กลุ่มเป้าหมาย | คนไทยทั่วไปที่ใช้ LINE และต้องการตัวช่วยเลือกของขวัญ |
 | น้ำเสียงผู้ช่วย | สุภาพ ลงท้าย "ครับ" |
-| ชื่อเดิม | OpenThaiAi / OpenThai AI / Openthai.ai (เลิกใช้ใน UI แล้ว) |
+| ชื่อเดิม | OpenThaiAi (เดิม — เลิกใช้แล้วทั้งใน UI, เอกสาร และโค้ดคอมเมนต์) |
 
 ## ใช้ชื่อไหนที่ไหน
 - ข้อความภาษาไทยใน UI → **ทำแทน**
@@ -17,16 +17,20 @@
   (ใส่ "ทำแทน" คู่กันได้)
 
 ## สิ่งที่ตั้งใจ "ไม่" เปลี่ยน (เพื่อไม่ให้ระบบพัง)
-- ชื่อ repo `openthai-ai`, ชื่อโปรเจกต์ Vercel, production URL `openthai-ai.vercel.app`
-- ชื่อ env var, ชื่อตาราง/คอลัมน์ใน DB, package name / import path, API routes
+- ชื่อ repo `openthai-ai`, ชื่อโปรเจกต์ Vercel, production URL `openthai-ai.vercel.app` และโดเมนจริง (`openthai-ai.com` ฯลฯ)
+- ชื่อ env var, ชื่อตาราง/คอลัมน์ใน DB, package name / import path, API routes (เช่น `/openthaiai`), logger names ใน Python
 - LINE OA `@117rouni`
-- HTTP header ภายใน เช่น `X-OpenThai-Signature`, User-Agent ของ webhook, class `OpenThaiClient`
+- ชื่อไฟล์/โฟลเดอร์เดิม (เช่น `OpenThaiAi-Website-index.html`, `from android mobile/openthai-*`) เพราะมีลิงก์อ้างถึง
+- ชื่อ CN ของใบรับรองใน `scripts/gen-certs.sh` และ fixture ของ xades-engine
+- `OpenThaiGPT` / OpenThai (NECTEC) คือผลิตภัณฑ์ของผู้อื่น ไม่ใช่ของเรา
+
+## Backward compatibility
+- Webhook ส่ง header ใหม่ `X-Thamthaen-Signature` / `X-Thamthaen-Event` คู่กับ `X-OpenThai-*` เดิม (User-Agent ระบุทั้งสองชื่อ)
+- SDK export `ThamthaenClient` และ alias `OpenThaiClient` (deprecated)
 
 ## งานค้าง (follow-up)
-- ยังไม่มีโดเมนใหม่ — สตริงโดเมนเดิม (`openthai-ai.com`, `www.openthai-ai.com`, `api.openthai-ai.com`,
-  อีเมล `*@openthai-ai.com`, `*@Openthai.ai.com`, `DOMAIN_URL` default ใน `backend/server.js`,
-  canonical/og:url ใน `frontend/index.html`, `landing/index.html`) ยังคงเดิม จนกว่าจะจดโดเมนใหม่
-- แฮนเดิลโซเชียล (`twitter:site` = `@Openthai.ai`, TikTok `@Openthai.ai` ใน backlog) ยังไม่เปลี่ยน เพราะยังไม่ได้จดแฮนเดิลใหม่
+- ยังไม่มีโดเมนใหม่ — สตริงโดเมนเดิมคงไว้จนกว่าจะจดโดเมนใหม่
+- ยังไม่ได้จดแฮนเดิลโซเชียลใหม่ (เอา `twitter:site` ปลอมออกแล้ว)
 - ตรวจเครื่องหมายการค้ากับกรมทรัพย์สินทางปัญญา (DIP) ก่อนประกาศชื่อสาธารณะ
 
 ## หลักการเนื้อหา

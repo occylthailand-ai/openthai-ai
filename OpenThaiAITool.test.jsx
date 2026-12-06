@@ -1,6 +1,6 @@
 ﻿/**
  * Openthai.aiTool.test.jsx
- * Unit Tests สำหรับ React Frontend ของ Openthai.ai
+ * Unit Tests สำหรับ React Frontend ของ ทำแทน
  *
  * Stack: Vitest + React Testing Library
  * คำสั่งติดตั้ง:

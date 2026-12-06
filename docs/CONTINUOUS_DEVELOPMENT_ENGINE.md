@@ -1,7 +1,7 @@
 # Continuous Development Engine
 
 เครื่องมือ control plane สำหรับรับ จัดลำดับ วางแผน ตรวจ และติดตาม improvement
-proposal ของ OpenThaiAi อย่างต่อเนื่อง โดยตั้งค่าเริ่มต้นเป็น **dry-run** และไม่
+proposal ของ ทำแทน อย่างต่อเนื่อง โดยตั้งค่าเริ่มต้นเป็น **dry-run** และไม่
 push, merge, deploy, อ่าน secret หรืออนุมัติงานความเสี่ยงสูงเอง
 
 > Canonical truth ไม่ได้มาจาก dashboard, report หรือ model output เครื่องมือนี้

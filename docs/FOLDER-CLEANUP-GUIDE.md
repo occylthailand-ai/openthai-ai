@@ -1,8 +1,8 @@
-# คู่มือจัดระเบียบโฟลเดอร์ E:\OPENTHAI AI
+# คู่มือจัดระเบียบโฟลเดอร์ E:\ทำแทน
 
 **วันที่:** 14 สิงหาคม 2569
 
-โฟลเดอร์ root มีไฟล์หลายพันไฟล์ ส่วนใหญ่ **ไม่ใช่ส่วนของโปรเจกต์ OpenThaiAi** แต่ถูกคัดลอกมาจาก Python, Vim, npm, Windows logs ฯลฯ
+โฟลเดอร์ root มีไฟล์หลายพันไฟล์ ส่วนใหญ่ **ไม่ใช่ส่วนของโปรเจกต์ ทำแทน** แต่ถูกคัดลอกมาจาก Python, Vim, npm, Windows logs ฯลฯ
 
 ---
 
@@ -66,7 +66,7 @@ MVP-AI-Income-Starter.md
 
 ## ขั้นตอนแนะนำ
 
-1. สร้าง `E:\OPENTHAI AI\_archive_junk\`
+1. สร้าง `E:\ทำแทน\_archive_junk\`
 2. ย้ายกลุ่ม A + B ไป `_archive_junk\` (ไม่ลบทันที)
 3. จัดการกลุ่ม C (secrets) ตามด้านบน
 4. ใช้ `00-OPENTHAI-AI-INDEX.md` เป็น entry point

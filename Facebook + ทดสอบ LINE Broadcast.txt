@@ -16,7 +16,7 @@ SMS ผ่านทาง Facebook  มักไม่ค่อยเด้ง�
 ถ้ายังไม่ได้รับ มีทางเลือกอื่น:
 
 ใช้เบอร์โทรอื่น ที่ SMS ปกติ
-สร้าง Facebook account ใหม่ ด้วย occylthailand@gmail.com ไปเลย — ไม่ต้องง้อ account เก่า แล้วสร้าง Page "Openthai.ai" ใหม่
+สร้าง Facebook account ใหม่ ด้วย occylthailand@gmail.com ไปเลย — ไม่ต้องง้อ account เก่า แล้วสร้าง Page "ทำแทน" ใหม่
 ข้ามไปทำ Facebook ทีหลัง แล้วไปทำ platform อื่นก่อน
 LINE พร้อมแล้ว 100% — จะลองทดสอบ broadcast ผ่าน LINE ก่อนได้เลยครับ
 
@@ -31,7 +31,7 @@ Recalled 2 memories, saved 2 memories
 ✅ เสร็จแล้ว
 
 Real AI (Gemini) ทำงานแล้ว
-Admin login ใช้ได้แล้ว (admin/openthai2025)
+Admin login ใช้ได้แล้ว (รหัสผ่านถูกลบออกจากเอกสาร — ควรเปลี่ยนรหัสผ่านเดิมทันที)
 LINE OA @326gwipr พร้อม broadcast แล้ว ✅
 🔧 ค้างพรุ่งนี้
 

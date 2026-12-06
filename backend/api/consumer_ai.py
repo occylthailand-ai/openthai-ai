@@ -1,5 +1,5 @@
 """
-OpenThai.ai — Consumer AI Integration (Wave 8, Task 8.1)
+Thamthaen — Consumer AI Integration (Wave 8, Task 8.1)
 consumer_ai.py
 
 เชื่อม Consumer Portal กับ Anthropic API จริง:

@@ -11,7 +11,7 @@ export default function StorePage() {
   const [buy, setBuy] = useState(null);
 
   useEffect(() => {
-    document.title = 'Openthai Store';
+    document.title = 'Thamthaen Store';
     fetch(apiUrl('/api/shop/products')).then(r => r.json()).then(d => setProducts(d.products || [])).catch(() => setProducts([]));
   }, []);
 
@@ -102,7 +102,7 @@ function BuyModal({ product, t, onClose }) {
         ) : (
           <form onSubmit={submit}>
             <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 2 }}>{t('mk.store.buy')}: {product.name}</div>
-            <div style={{ fontSize: 12, color: '#64748b', marginBottom: 14 }}>฿{Number(product.price).toLocaleString('th-TH')} · {t('mk.cat.by')} Openthai</div>
+            <div style={{ fontSize: 12, color: '#64748b', marginBottom: 14 }}>฿{Number(product.price).toLocaleString('th-TH')} · {t('mk.cat.by')} ทำแทน</div>
             <label style={lab}>{t('mk.ord.name')}</label><input style={inp} value={form.customer_name} onChange={set('customer_name')} placeholder={t('mk.ord.name.ph')} />
             <label style={lab}>{t('mk.ord.contact')}</label><input style={inp} value={form.contact} onChange={set('contact')} placeholder={t('mk.ord.contact.ph')} />
             <label style={lab}>{t('mk.ord.qty')}</label><input style={inp} type="number" min="1" value={form.qty} onChange={set('qty')} />

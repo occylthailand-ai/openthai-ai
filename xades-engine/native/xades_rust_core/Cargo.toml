@@ -2,7 +2,7 @@
 name = "xades_rust_core"
 version = "0.2.1"
 edition = "2021"
-authors = ["OpenThai AI"]
+authors = ["Thamthaen"]
 description = "W3C Exclusive C14N for XAdES/eTax — native extension"
 
 [lib]

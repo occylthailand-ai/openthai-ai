@@ -1,4 +1,4 @@
-# OpenThai.ai AI Engine | เครื่องมือ AI OpenThai.ai
+# ทำแทน AI Engine | เครื่องมือ AI ทำแทน
 # Docker Compose Configuration | การตั้งค่า Docker Compose
 #
 # Complete stack including:
@@ -9,7 +9,7 @@
 # - MCP Server
 # - API Gateway
 #
-# Author: OpenThai.ai Team
+# Author: Thamthaen Team
 # Date: May 21, 2026
 
 version: '3.8'

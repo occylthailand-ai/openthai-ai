@@ -1,6 +1,6 @@
 import { createHmac } from 'crypto';
 
-// ── E2E รวมระบบหารายได้ OpenThaiAi ─────────────────────────────────────────────
+// ── E2E รวมระบบหารายได้ ทำแทน ─────────────────────────────────────────────
 // รัน: เปิด server (OMISE_WEBHOOK_SECRET=testsecret ADMIN_KEY=testadmin) แล้ว
 //      node scripts/test-revenue-system.mjs
 const BASE = process.env.TEST_BASE || 'http://localhost:8000';
@@ -42,7 +42,7 @@ ok(typeof r.data.budget_usd === 'number' && typeof r.data.eco_mode === 'boolean'
 r = await j('POST', '/api/router/run', { prompt: 'hi', task_type: 'bulk' });
 ok(r.data && r.data.tier === 'bulk' && Array.isArray(r.data.tried), 'run: เลือก tier bulk + tried');
 
-console.log('\n=== OpenThaiAi Council ===');
+console.log('\n=== Thamthaen Council ===');
 r = await j('POST', '/api/council', { topic: 'ทดสอบ' });
 ok(r.data?.success && r.data.voices?.length === 3 && r.data.synthesis, 'council: 3 เสียง + สังเคราะห์');
 ok((await j('POST', '/api/council', {})).status === 400, 'ไม่มี topic → 400');

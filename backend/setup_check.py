@@ -1,5 +1,5 @@
 """
-OpenThai AI — Setup Validator
+Thamthaen — Setup Validator
 ตรวจสอบ environment variables และ connectivity ทั้ง 4 integration
 """
 import os

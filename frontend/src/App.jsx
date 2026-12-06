@@ -227,17 +227,17 @@ function App() {
             <Route path="/openthaiai" element={<CouncilPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/router" element={<RouterStatusPage />} />
-            {/* Corporate System — Public Company */}
-            <Route path="/corporate"             element={isAuthenticated ? <CorporateDashboard />    : <Navigate to="/login" />} />
-            <Route path="/corporate/board"       element={isAuthenticated ? <BoardPage />             : <Navigate to="/login" />} />
-            <Route path="/corporate/ir"          element={isAuthenticated ? <InvestorRelationsPage /> : <Navigate to="/login" />} />
-            <Route path="/corporate/compliance"  element={isAuthenticated ? <CompliancePage />        : <Navigate to="/login" />} />
-            <Route path="/corporate/esg"         element={isAuthenticated ? <ESGPage />               : <Navigate to="/login" />} />
-            <Route path="/corporate/hr"          element={isAuthenticated ? <HRPage />                : <Navigate to="/login" />} />
-            <Route path="/corporate/finance"     element={isAuthenticated ? <FinancePage />           : <Navigate to="/login" />} />
-            <Route path="/corporate/global"      element={isAuthenticated ? <GlobalOpsPage />         : <Navigate to="/login" />} />
-            <Route path="/corporate/pr"          element={isAuthenticated ? <PRCommsPage />           : <Navigate to="/login" />} />
-            <Route path="/corporate/command"     element={isAuthenticated ? <CommandCenterPage />     : <Navigate to="/login" />} />
+            {/* Corporate System (บริษัทมหาชน/IPO/บริษัทในเครือ) — ซ่อนไว้: ข้อมูลเป็น mock ที่ยืนยันไม่ได้ redirect ไป /dashboard ไฟล์หน้ายังอยู่ */}
+            <Route path="/corporate"             element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/board"       element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/ir"          element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/compliance"  element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/esg"         element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/hr"          element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/finance"     element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/global"      element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/pr"          element={<Navigate to="/dashboard" replace />} />
+            <Route path="/corporate/command"     element={<Navigate to="/dashboard" replace />} />
             <Route path="/progress" element={<ProgressDashboard />} />
             {/* Portal Hub & Individual Portals */}
             <Route path="/portals" element={<PortalHubPage />} />

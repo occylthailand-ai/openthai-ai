@@ -1,5 +1,5 @@
 """
-OpenThai AI Backend — Hermes Integration Patch
+Thamthaen Backend — Hermes Integration Patch
 ================================================
 แทนที่การเรียก Claude API โดยตรงด้วยการเรียกผ่าน Hermes Bridge
 
@@ -19,7 +19,7 @@ from dataclasses import dataclass
 
 logger = logging.getLogger("openthai-hermes-client")
 
-# ตั้งค่าใน .env ของ OpenThai AI
+# ตั้งค่าใน .env ของ ทำแทน
 HERMES_BRIDGE_URL = os.getenv("HERMES_BRIDGE_URL", "http://localhost:8001")
 BRIDGE_API_KEY = os.getenv("BRIDGE_API_KEY", "openthai-bridge-key")
 
@@ -131,7 +131,7 @@ async def _fallback_direct_claude(
     message = client.messages.create(
         model="claude-sonnet-4-20250514",
         max_tokens=1000,
-        system="""คุณคือ OpenThai AI สร้าง TikTok Script ตอบเป็น JSON:
+        system="""คุณคือ ทำแทน สร้าง TikTok Script ตอบเป็น JSON:
 {"hook":"...","content":"...","cta":"...","hashtags":["#..."],"score":85,"tips":"..."}""",
         messages=[{
             "role": "user",

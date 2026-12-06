@@ -1,5 +1,5 @@
 """
-OpenThai AI — News Monitor 24/7
+Thamthaen — News Monitor 24/7
 ติดตามข่าว AI จาก 10+ แหล่งอัตโนมัติ ทุก 30 นาที
 - บันทึกใน DB
 - แจ้งเตือน LINE Notify (เฉพาะข่าวสำคัญ)
@@ -281,7 +281,7 @@ async def send_daily_digest() -> None:
         html = f"""
         <div style="font-family:'Noto Sans Thai',Arial,sans-serif;max-width:700px;margin:0 auto;">
           <div style="background:linear-gradient(135deg,#1A1A2E,#0F3460);color:white;padding:24px;border-radius:12px 12px 0 0;text-align:center;">
-            <h1 style="margin:0;font-size:1.5rem;">🇹🇭 OpenThai AI — Daily AI Digest</h1>
+            <h1 style="margin:0;font-size:1.5rem;">🇹🇭 Thamthaen — Daily AI Digest</h1>
             <p style="margin:8px 0 0;color:rgba(255,255,255,0.7);font-size:0.9rem;">{datetime.utcnow().strftime('%d %B %Y')} · {len(articles)} ข่าวใหม่</p>
           </div>
           <div style="background:white;padding:20px;border-radius:0 0 12px 12px;border:1px solid #e0e0e0;">

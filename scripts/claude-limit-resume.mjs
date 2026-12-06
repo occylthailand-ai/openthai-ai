@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * OpenThaiAi — Claude usage-limit resume tool
+ * Thamthaen — Claude usage-limit resume tool
  *
  * ผู้ใช้: ทีมพัฒนา/ผู้ดูแล (กลุ่ม 5 ชุมชน/นักพัฒนา) ที่รันหลายเซสชัน Claude Code แล้วติด
  * "weekly limit" — เครื่องมือนี้ "ไม่ได้ปลดล็อกลิมิต" (ทำไม่ได้) แต่ช่วย:

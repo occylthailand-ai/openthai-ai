@@ -7,9 +7,9 @@
 {
   "common": {
     "platform_name": {
-      "th": "OpenThai AI",
-      "zh": "OpenThai AI",
-      "en": "OpenThai AI"
+      "th": "Thamthaen",
+      "zh": "Thamthaen",
+      "en": "Thamthaen"
     },
     "tagline": {
       "th": "ไร้พรมแดน ทั่วโลก",

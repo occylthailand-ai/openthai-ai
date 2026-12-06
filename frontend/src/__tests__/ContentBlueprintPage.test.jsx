@@ -7,7 +7,7 @@ import ContentBlueprintPage from '../pages/ContentBlueprintPage';
 // ── mock ผลลัพธ์ API ให้ตรง shape จริงของ /api/blueprint/tree และ /coverage ─────
 const TREE = {
   success: true,
-  meta: { title_en: 'OpenThaiAi Content Blueprint', version: 1, description_th: 'พิมพ์เขียวทดสอบ' },
+  meta: { title_en: 'ทำแทน Content Blueprint', version: 1, description_th: 'พิมพ์เขียวทดสอบ' },
   maslow_levels: [
     { id: 'L1', name_th: 'กายภาพ', name_en: 'Physiological', items_th: ['อาหาร'], digital_th: ['Food Delivery'] },
   ],

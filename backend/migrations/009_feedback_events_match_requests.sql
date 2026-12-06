@@ -1,4 +1,4 @@
--- Openthai.ai — Learning Layer feedback + match requests (Supabase / Postgres)
+-- Thamthaen — Learning Layer feedback + match requests (Supabase / Postgres)
 -- รันใน Supabase SQL editor (หรือ psql) ครั้งเดียว — idempotent (if not exists)
 --
 -- ก่อนหน้านี้ทั้งสองอย่างเก็บเป็นไฟล์ JSON ใน /tmp บน Vercel → หายทุกครั้งที่ cold start:

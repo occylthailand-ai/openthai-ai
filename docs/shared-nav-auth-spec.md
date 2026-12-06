@@ -1,4 +1,4 @@
-# Shared Navigation + Auth Layer Spec — OpenThai.ai
+# Shared Navigation + Auth Layer Spec — Thamthaen
 
 **Wave 8, Task 8.5 | สร้าง: 14 ก.ย. 2569**  
 เสิร์ฟกลุ่มผู้ใช้: ทุกกลุ่ม (UX ที่ดีขึ้นสำหรับทุกคน)  
@@ -21,14 +21,14 @@
 
 ```
 ┌────────────────────────────────────────────────────────────┐
-│  [🏠 OpenThai.ai]  [▼ เลือก Portal]  TH ZH EN  [👤 Login] │
+│  [🏠 ทำแทน]  [▼ เลือก Portal]  TH ZH EN  [👤 Login] │
 └────────────────────────────────────────────────────────────┘
         ^                    ^              ^          ^
      Logo + home       Portal Switcher  Lang Switch  Auth
 ```
 
 **สิ่งที่แสดงในทุก Portal:**
-- Logo: `OpenThai.ai` + ชื่อ Portal ปัจจุบัน (เช่น `— ผู้บริโภค`)
+- Logo: `ทำแทน` + ชื่อ Portal ปัจจุบัน (เช่น `— ผู้บริโภค`)
 - Portal Switcher: dropdown รายชื่อ 7 Portal
 - Language: TH (default) / ZH / EN
 - Auth: แสดงชื่อผู้ใช้ถ้า login แล้ว / ปุ่ม "เข้าสู่ระบบ" ถ้ายังไม่ login

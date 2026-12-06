@@ -155,6 +155,7 @@ export default function LandingPage() {
         </div>
 
         {/* Stats row */}
+        {Array.isArray(stats) && stats.length > 0 && (
         <div style={{ display: 'flex', gap: 32, justifyContent: 'center', flexWrap: 'wrap' }}>
           {stats.map((s) => (
             <div key={s.l} style={{ textAlign: 'center' }}>
@@ -163,6 +164,7 @@ export default function LandingPage() {
             </div>
           ))}
         </div>
+        )}
       </section>
 
       {/* ── DEMO PREVIEW ─────────────────────────────────────────────────── */}

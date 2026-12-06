@@ -1,4 +1,4 @@
-# 🤖 Operations & Automation — Openthai.ai
+# 🤖 Operations & Automation — Thamthaen
 
 ระบบอัตโนมัติ 24/7 ที่ดูแล production ให้เอง: **ทดสอบ → ตรวจจับ → กู้คืน → แจ้งเตือน**
 

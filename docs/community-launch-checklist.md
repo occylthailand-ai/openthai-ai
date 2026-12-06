@@ -1,4 +1,4 @@
-# Community Launch Checklist — OpenThai.ai
+# Community Launch Checklist — Thamthaen
 
 **ทำเสร็จได้ใน 1 วัน | Wave 8, Task 8.4**  
 อ้างอิงจาก: `docs/community-strategy.md` (Wave 7)  
@@ -35,7 +35,7 @@
 
 ## B. Discord Setup (ประมาณ 30 นาที)
 
-- [ ] สร้าง Discord Server: **OpenThai.ai Community**
+- [ ] สร้าง Discord Server: **ทำแทน Community**
 - [ ] ตั้ง Channels:
   - [ ] **ℹ️ INFO** (read-only): `#ประกาศ`, `#กฎระเบียบ`, `#roadmap`
   - [ ] **💬 GENERAL**: `#ทั่วไป`, `#ภาษาไทย-AI`, `#off-topic`
@@ -60,7 +60,7 @@
 
 - [ ] **LinkedIn post** ภาษาไทย (โพสต์จาก account Mythos):
   ```
-  🚀 เปิดตัว OpenThai.ai Community
+  🚀 เปิดตัว ทำแทน Community
   
   เราสร้าง AI โครงสร้างพื้นฐานของชาติ — คนไทยเป็นเจ้าของ ตรวจสอบได้ เปิด Source
   
@@ -68,7 +68,7 @@
   📦 GitHub: github.com/openthai-ai
   💬 Discord: [invite link]
   
-  #OpenSourceAI #ThaiAI #OpenThaiAI
+  #OpenSourceAI #ThaiAI #Thamthaen
   ```
 - [ ] **GitHub Discussion แรก** ใน `openthai-docs`:
   - หัวข้อ: "สวัสดีทุกคน — เราคือใครและกำลังสร้างอะไร"
@@ -87,7 +87,7 @@
 ```
 เรียน คณบดี/ผู้อำนวยการ [ชื่อหน่วยงาน]
 
-ผม/ดิฉัน [ชื่อ Mythos] ผู้ก่อตั้งโครงการ OpenThai.ai 
+ผม/ดิฉัน [ชื่อ Mythos] ผู้ก่อตั้งโครงการ ทำแทน 
 ขอแนะนำตัวในฐานะทีมที่กำลังพัฒนา Large Language Model ภาษาไทยแบบ Open Source
 
 เราเชื่อว่า [ชื่อสถาบัน] มีบทบาทสำคัญในการ:

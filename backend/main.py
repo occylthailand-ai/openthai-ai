@@ -1,5 +1,5 @@
 """
-OpenThai AI Backend — FastAPI + Claude API
+Thamthaen Backend — FastAPI + Claude API
 สร้างคอนเทนต์ TikTok อัตโนมัติสำหรับสินค้าไทยและสินค้าทั่วโลก
 
 วิธีรัน:
@@ -62,7 +62,7 @@ async def check_rate_limit_db(ip: str) -> bool:
 
 # Initialize FastAPI
 app = FastAPI(
-    title="OpenThai AI API",
+    title="Thamthaen API",
     description="AI-powered TikTok content generator for Thai and global products",
     version="1.0.0"
 )
@@ -120,7 +120,7 @@ async def startup_event():
             logger.warning(f"Mythos scheduler skipped: {e2}")
     except Exception as e:
         logger.warning(f"News monitor skipped: {e}")
-    logger.info(f"OpenThai AI started | env={'production' if IS_PRODUCTION else 'dev'} | origins={ALLOWED_ORIGINS}")
+    logger.info(f"Thamthaen started | env={'production' if IS_PRODUCTION else 'dev'} | origins={ALLOWED_ORIGINS}")
 
 # Initialize Anthropic client
 client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY"))
@@ -929,7 +929,7 @@ async def test_line_notify(department: str):
     if not token:
         return {"status": "not_configured", "env": token_env,
                 "how_to": f"ตั้งค่า {token_env} ใน Railway environment variables"}
-    msg = f"\n✅ ทดสอบ LINE Notify — {dept['label']}\nOpenThai AI Task Router พร้อมใช้งาน!\nเวลา: {datetime.now().strftime('%d/%m/%Y %H:%M')}"
+    msg = f"\n✅ ทดสอบ LINE Notify — {dept['label']}\nThamthaen Task Router พร้อมใช้งาน!\nเวลา: {datetime.now().strftime('%d/%m/%Y %H:%M')}"
     ok = await send_team_line_notify(department, msg)
     return {"status": "ok" if ok else "failed", "department": department, "label": dept["label"]}
 
@@ -2396,7 +2396,7 @@ async def hope_guide(req: HopeRequest):
         msg = client.messages.create(
             model="claude-haiku-4-5-20251001",
             max_tokens=2000,
-            messages=[{"role": "user", "content": f"""คุณคือที่ปรึกษาที่เห็นใจและช่วยคนตกงานหรือไม่มีรายได้ให้เริ่มต้นใหม่ผ่าน OpenThai.ai
+            messages=[{"role": "user", "content": f"""คุณคือที่ปรึกษาที่เห็นใจและช่วยคนตกงานหรือไม่มีรายได้ให้เริ่มต้นใหม่ผ่าน ทำแทน
 
 สถานการณ์ผู้ใช้: {req.situation}
 ทักษะที่มี: {req.skills or "ยังไม่แน่ใจ"}
@@ -2471,13 +2471,13 @@ class InvestorRequest(BaseModel):
 
 @app.post("/api/investor-guide")
 async def investor_guide(req: InvestorRequest):
-    """โปรแกรม 7: Smart Investor — แนะนำการลงทุนใน OpenThai.ai"""
+    """โปรแกรม 7: Smart Investor — แนะนำการลงทุนใน ทำแทน"""
     try:
         client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY", ""))
         msg = client.messages.create(
             model="claude-haiku-4-5-20251001",
             max_tokens=1500,
-            messages=[{"role": "user", "content": f"""คุณคือที่ปรึกษาการลงทุนใน OpenThai.ai Platform
+            messages=[{"role": "user", "content": f"""คุณคือที่ปรึกษาการลงทุนใน ทำแทน Platform
 
 งบลงทุน: {req.budget:,} บาท
 ความเสี่ยงที่รับได้: {req.risk_level}

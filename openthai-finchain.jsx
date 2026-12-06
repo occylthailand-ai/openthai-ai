@@ -5,7 +5,7 @@ const PORTFOLIO = [
   { symbol:"BTC",  name:"Bitcoin",       amount:0.4821,  price:3180000, change:+2.34, color:"#f7931a" },
   { symbol:"ETH",  name:"Ethereum",      amount:3.142,   price:112400,  change:-1.12, color:"#627eea" },
   { symbol:"USDT", name:"Tether",        amount:7820.44, price:36.2,    change:+0.01, color:"#26a17b" },
-  { symbol:"OTAI", name:"OpenThai Token",amount:12500,   price:4.85,    change:+8.77, color:"#d4a017" },
+  { symbol:"OTAI", name:"Thamthaen Token",amount:12500,   price:4.85,    change:+8.77, color:"#d4a017" },
   { symbol:"BNB",  name:"BNB Chain",     amount:12.5,    price:19800,   change:+3.21, color:"#f3ba2f" },
 ];
 const TX_HISTORY = [
@@ -48,7 +48,7 @@ const AFF_PAYOUTS = [
   { date:"01 มิ.ย. 2026", amount:"฿14,200", asset:"USDT", tx:"—",          status:"pending" },
 ];
 
-const AI_SYS = `คุณคือ Openthai.ai FinAdvisor — ผู้เชี่ยวชาญการเงิน FinTech, Blockchain และ Affiliate Marketing ตลาดไทย/ASEAN ตอบเป็นภาษาไทยเสมอ ใส่ตัวเลขจริง เตือนความเสี่ยง ระบุว่าข้อมูลเพื่อการศึกษา`;
+const AI_SYS = `คุณคือ ทำแทน FinAdvisor — ผู้เชี่ยวชาญการเงิน FinTech, Blockchain และ Affiliate Marketing ตลาดไทย/ASEAN ตอบเป็นภาษาไทยเสมอ ใส่ตัวเลขจริง เตือนความเสี่ยง ระบุว่าข้อมูลเพื่อการศึกษา`;
 
 const fmt = n => n.toLocaleString("th-TH");
 const totalP = () => PORTFOLIO.reduce((s,t)=>s+t.amount*t.price,0);
@@ -66,7 +66,7 @@ export default function App() {
   const [sendAddr, setSendAddr] = useState("");
   const [sendAmt,  setSendAmt]  = useState("");
   const [sendAsset,setSendAsset]= useState("USDT");
-  const [msgs,     setMsgs]     = useState([{ role:"assistant", content:"🤖 สวัสดี! ฉันคือ **Openthai.ai FinAdvisor**\n\nถามได้ทุกเรื่อง Crypto · DeFi · Blockchain · Affiliate Program\nรองรับ ไทย · 中文 · English" }]);
+  const [msgs,     setMsgs]     = useState([{ role:"assistant", content:"🤖 สวัสดี! ฉันคือ **ทำแทน FinAdvisor**\n\nถามได้ทุกเรื่อง Crypto · DeFi · Blockchain · Affiliate Program\nรองรับ ไทย · 中文 · English" }]);
   const [aiIn,     setAiIn]     = useState("");
   const [aiLoad,   setAiLoad]   = useState(false);
   const [px,       setPx]       = useState({ btc:3180000, eth:112400, otai:4.85 });
@@ -144,7 +144,7 @@ export default function App() {
         <div style={{display:"flex",alignItems:"center",gap:10}}>
           <div style={{width:30,height:30,background:"linear-gradient(135deg,#00ff88,#d4a017)",borderRadius:8,display:"flex",alignItems:"center",justifyContent:"center",fontSize:13,fontWeight:700,color:"#050a14"}}>อ</div>
           <div>
-            <div className="mono" style={{fontSize:14,color:"#00ff88",letterSpacing:1}}>OpenThai<span style={{color:"#d4a017"}}>.ai</span></div>
+            <div className="mono" style={{fontSize:14,color:"#00ff88",letterSpacing:1}}>Thamthaen</div>
             <div style={{fontSize:8,color:"#2a5a3a",letterSpacing:3,textTransform:"uppercase"}}>FinChain · Blockchain Edition</div>
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function App() {
                 <div style={{position:"absolute",top:-40,right:-40,width:200,height:200,background:"radial-gradient(circle,rgba(212,160,23,.12),transparent 65%)",borderRadius:"50%",pointerEvents:"none"}}/>
                 <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:10}}>
                   <div>
-                    <div style={{fontSize:9,color:"#d4a017",letterSpacing:3,textTransform:"uppercase",marginBottom:3}}>◎ OpenThai Affiliate Hub</div>
+                    <div style={{fontSize:9,color:"#d4a017",letterSpacing:3,textTransform:"uppercase",marginBottom:3}}>◎ Thamthaen Affiliate Hub</div>
                     <div className="glow-g mono" style={{fontSize:28,color:"#d4a017",marginBottom:2}}>{`฿${fmt(totalAff)}`}</div>
                     <div style={{fontSize:11,color:"#7a6020"}}>รายได้สะสมทั้งหมด · Commission 12% · Gold Tier</div>
                   </div>
@@ -620,7 +620,7 @@ export default function App() {
           {tab==="ai" && (
             <div className="fade" style={{display:"flex",flexDirection:"column",height:"calc(100vh - 106px)"}}>
               <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:9}}>
-                <div style={{fontSize:9,color:"#d4a017",letterSpacing:3,textTransform:"uppercase"}}>✦ Openthai.ai FinAdvisor</div>
+                <div style={{fontSize:9,color:"#d4a017",letterSpacing:3,textTransform:"uppercase"}}>✦ Thamthaen FinAdvisor</div>
                 <div style={{fontSize:8,color:"#2a5a3a",background:"rgba(212,160,23,.07)",padding:"3px 10px",borderRadius:4,border:"1px solid rgba(212,160,23,.2)"}}>
                   ฿{fmt(Math.round(pTotal))} · {PORTFOLIO.length} Assets · Affiliate Gold
                 </div>

@@ -1,5 +1,5 @@
 /*!
- * W3C Exclusive XML Canonicalization (xml-exc-c14n) — OpenThai XAdES Engine
+ * W3C Exclusive XML Canonicalization (xml-exc-c14n) — Thamthaen XAdES Engine
  *
  * Version 0.2.1 — Fixes vs 0.2.0
  *   1. Correct namespace retraction: record emissions AFTER permanent push so

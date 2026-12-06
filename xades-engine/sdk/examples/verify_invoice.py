@@ -157,7 +157,7 @@ def demo_revenue_scenarios():
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="OpenThai eTax — ตัวอย่างการใช้งาน")
+    parser = argparse.ArgumentParser(description="ทำแทน eTax — ตัวอย่างการใช้งาน")
     parser.add_argument("--demo", action="store_true", help="รันตัวอย่างครบทุกแบบ")
     parser.add_argument("files", nargs="*", help="XML files ที่ต้องการตรวจสอบ")
     args = parser.parse_args()

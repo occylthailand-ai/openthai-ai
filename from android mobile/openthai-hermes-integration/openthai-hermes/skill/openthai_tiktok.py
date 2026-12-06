@@ -1,5 +1,5 @@
 """
-OpenThai AI — Hermes Agent Custom Skill
+Thamthaen — Hermes Agent Custom Skill
 สร้าง TikTok Script ภาษาไทยจากชื่อสินค้า
 
 Install: hermes skills install ./skill/openthai_tiktok.py
@@ -9,7 +9,7 @@ Install: hermes skills install ./skill/openthai_tiktok.py
 #     "name": "openthai-tiktok",
 #     "description": "สร้าง TikTok script ภาษาไทยสำหรับสินค้า OTOP / ไทย-จีน / ออนไลน์",
 #     "version": "1.0.0",
-#     "author": "OpenThai AI",
+#     "author": "Thamthaen",
 #     "triggers": ["สร้าง script", "tiktok", "สินค้า", "โพสต์", "คอนเทนต์"],
 # }
 
@@ -17,7 +17,7 @@ import json
 import re
 from datetime import datetime
 
-SYSTEM_PROMPT = """คุณคือ OpenThai AI — ผู้เชี่ยวชาญสร้าง TikTok Script สำหรับสินค้าไทย
+SYSTEM_PROMPT = """คุณคือ ทำแทน — ผู้เชี่ยวชาญสร้าง TikTok Script สำหรับสินค้าไทย
 เชี่ยวชาญ: สินค้า OTOP, สินค้าไทย-จีน, ของใช้ในบ้าน, แฟชั่น, อาหาร, เครื่องสำอาง
 
 กฎการสร้าง Script:

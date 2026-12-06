@@ -1,4 +1,4 @@
-# 🧭 OpenThaiAi — System Overview (Revenue & Marketing Engine)
+# 🧭 Thamthaen — System Overview (Revenue & Marketing Engine)
 
 ภาพรวมระบบหารายได้ + การตลาด ที่สร้างในเซสชันนี้ — ครบวงจร, ถูก ToS 100%, ทดสอบจริงทุกชั้น
 
@@ -71,7 +71,7 @@
 | Endpoint | หน้าที่ |
 |----------|---------|
 | `GET /api/router/status` · `POST /api/router/run` | Smart Model Router: เลือกถูกสุด + failover + คุมงบ/วัน (Eco Mode) |
-| `POST /api/council` | OpenThaiAi Council — Claude+Gemini+Grok วิเคราะห์ + สังเคราะห์ |
+| `POST /api/council` | ทำแทน Council — Claude+Gemini+Grok วิเคราะห์ + สังเคราะห์ |
 | `GET /api/system/readiness` | เช็คความพร้อม (Omise/Supabase/Admin) |
 
 หน้า: `/router` `/council`

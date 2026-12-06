@@ -1,5 +1,5 @@
 """
-OpenThai AI — Master Orchestrator (autorun.py)
+Thamthaen — Master Orchestrator (autorun.py)
 ควบคุม start / test / fix / rerun ทุกโปรแกรมอัตโนมัติ 24/7
 
 สิทธิ์เต็ม 100%:

@@ -1,5 +1,5 @@
 """
-OpenThai AI — Mythos Command System 24/7
+Thamthaen — Mythos Command System 24/7
 ระบบสั่งงานอัตโนมัติของ Mythos ภายใต้บรรษัทข้ามชาติ
 
 โครงสร้างองค์กร:
@@ -179,7 +179,7 @@ TIERS = {
 
 # ── AI Directive Decomposer ────────────────────────────────────────────────────
 
-MYTHOS_PROMPT = f"""คุณคือ Chief of Staff AI ของ Mythos ประธานบริหารและผู้ก่อตั้ง OpenThai AI Group
+MYTHOS_PROMPT = f"""คุณคือ Chief of Staff AI ของ Mythos ประธานบริหารและผู้ก่อตั้ง ทำแทน Group
 บรรษัทข้ามชาติที่ดำเนินการใน 10+ ประเทศ
 
 เมื่อ Mythos ออก directive ให้:

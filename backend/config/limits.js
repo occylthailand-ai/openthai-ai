@@ -1,5 +1,5 @@
 /**
- * OpenThaiAi — Central Limits Configuration
+ * Thamthaen — Central Limits Configuration
  *
  * Single source of truth for every numeric limit in the system.
  * Edit here; never hardcode limits in individual modules.

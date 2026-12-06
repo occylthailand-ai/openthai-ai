@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schema.openthai.ai/v1/telemetry.schema.json",
-  "title": "OpenThaiAI OpenTelemetry Configuration Schema",
-  "description": "Configuration schema for OpenTelemetry observability across OpenThaiAI services",
+  "title": "Thamthaen OpenTelemetry Configuration Schema",
+  "description": "Configuration schema for OpenTelemetry observability across Thamthaen services",
   "type": "object",
   "required": ["telemetry"],
   "properties": {

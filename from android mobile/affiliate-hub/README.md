@@ -165,7 +165,7 @@ const charge = await omise.charges.create({
   amount:      100000,   // 1,000 บาท (สตางค์)
   currency:    "thb",
   source:      token,
-  description: "OpenThai Pro",
+  description: "Thamthaen Pro",
   metadata: {
     affiliate_ref: req.cookies.get("affiliate_ref")?.value ?? "",
   },
@@ -198,7 +198,7 @@ Header: `Authorization: Bearer <supabase_access_token>`
 ```json
 {
   "ref_code": "SOMCHAI99",
-  "product": "OpenThai Pro",
+  "product": "Thamthaen Pro",
   "order_amount": 1990,
   "secret": "your-internal-secret"
 }

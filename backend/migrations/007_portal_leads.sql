@@ -1,4 +1,4 @@
--- Openthai.ai — Portal leads (Supabase / Postgres)
+-- Thamthaen — Portal leads (Supabase / Postgres)
 -- รันใน Supabase SQL editor เพื่อเก็บฟอร์มจากหน้า /portals/* ถาวร
 -- (ก่อนหน้านี้ 7 หน้า portal ยิงไป POST /api/leads/submit ที่ไม่มีอยู่จริงใน backend —
 --  ทุกฟอร์มที่ส่งมาหายไปเงียบๆ ตารางนี้คือที่เก็บของ endpoint ที่เพิ่งเพิ่มเข้ามา)

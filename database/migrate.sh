@@ -11,7 +11,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MIGRATION_DIR="$ROOT/database"
 ENV_FILE="$ROOT/backend/.env"
 
-echo "🗄️  OpenThaiAi — Migration Status"
+echo "🗄️  Thamthaen — Migration Status"
 echo "   Directory: $MIGRATION_DIR"
 echo ""
 

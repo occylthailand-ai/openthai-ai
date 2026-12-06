@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OpenThai.ai Autonomous Development Loop v3
+Thamthaen Autonomous Development Loop v3
 ระบบพัฒนาต่อยอดอัตโนมัติ — รัน Task Catalog + sync กับ TEAM-BACKLOG.md
 
 การใช้งาน:
@@ -57,7 +57,7 @@ MYTHOS_GATE_KEYWORDS = [
 
 # ---- System Prompt ----
 SYSTEM_PROMPT = """\
-คุณคือ OpenThai.ai Dev-Loop Agent — ทำงานในระบบ autonomous loop ตาม CLAUDE.md
+คุณคือ ทำแทน Dev-Loop Agent — ทำงานในระบบ autonomous loop ตาม CLAUDE.md
 
 กฎที่ต้องยึดถือเสมอ:
 1. Thai-First — ออกแบบจากภาษาและบริบทไทยเป็นศูนย์กลาง
@@ -85,10 +85,10 @@ TASK_CATALOG: dict[str, dict] = {
         "agent": "tech-scout",
         "output": "docs/flash-brief-partnerships.md",
         "prompt": """\
-สร้าง Flash Brief เรื่อง Partnership Strategy สำหรับ OpenThai.ai
+สร้าง Flash Brief เรื่อง Partnership Strategy สำหรับ ทำแทน
 
 เนื้อหาที่ต้องมี:
-1. **บริบท** — ทำไม OpenThai.ai ต้องมี partner ตอนนี้ (ก่อนมีโมเดลจริง)
+1. **บริบท** — ทำไม ทำแทน ต้องมี partner ตอนนี้ (ก่อนมีโมเดลจริง)
 2. **มหาวิทยาลัยไทย** — ระบุ 5 สถาบันที่ควรเข้าหาก่อน พร้อมเหตุผล (corpus, compute, talent)
    - วิธีเข้าหา, offer ที่เสนอได้, ผลที่คาดหวัง
 3. **Cloud Provider** — เปรียบเทียบ AWS/GCP/Azure/NIPA.Cloud/ETDA Sovereignty Cloud
@@ -108,7 +108,7 @@ TASK_CATALOG: dict[str, dict] = {
         "agent": "professional-agent + frontend-engineer",
         "output": "docs/professional-portal-spec.md",
         "prompt": """\
-สร้างสเปก Professional Portal MVP สำหรับ OpenThai.ai
+สร้างสเปก Professional Portal MVP สำหรับ ทำแทน
 กลุ่มเป้าหมาย 3 สายแรก: ทนายความ, แพทย์/พยาบาล, นักบัญชี/ผู้สอบบัญชี
 
 เนื้อหาสเปก:
@@ -130,7 +130,7 @@ TASK_CATALOG: dict[str, dict] = {
         "agent": "backend-engineer",
         "output": "docs/api-stub-spec.md",
         "prompt": """\
-สร้าง API Spec สำหรับ OpenThai.ai backend ที่ยังไม่ได้ implement
+สร้าง API Spec สำหรับ ทำแทน backend ที่ยังไม่ได้ implement
 
 A. Intermediary Portal APIs (/api/intermediary/)
 - POST /register — ลงทะเบียนคนกลาง
@@ -154,7 +154,7 @@ B. Consumer Portal APIs (/api/consumer/)
         "agent": "chief-of-staff",
         "output": "docs/wave5-progress-report.md",
         "prompt": """\
-สร้าง Progress Report Wave 5 สำหรับ OpenThai.ai (กันยายน 2569)
+สร้าง Progress Report Wave 5 สำหรับ ทำแทน (กันยายน 2569)
 
 เนื้อหา:
 1. Executive Summary (3 ย่อหน้า) สำหรับ Mythos + ผู้ลงทุน
@@ -175,7 +175,7 @@ B. Consumer Portal APIs (/api/consumer/)
         "agent": "ai-ml-engineer",
         "output": "docs/thai-model-dev-roadmap.md",
         "prompt": """\
-สร้าง Thai Language Model Development Roadmap สำหรับ OpenThaiAi
+สร้าง Thai Language Model Development Roadmap สำหรับ ทำแทน
 
 Milestone:
 - M0 (ปัจจุบัน–ต.ค. 69): เลือก base model + ทดสอบ Thai tokenizer
@@ -196,7 +196,7 @@ Thai Eval Suite 5 มิติ, Compute Budget (ประมาณการ), Op
         "agent": "blockchain-web3 + legal-compliance",
         "output": "docs/affiliate-technical-spec.md",
         "prompt": """\
-สร้าง Technical Specification สำหรับระบบ Affiliate ของ OpenThai.ai
+สร้าง Technical Specification สำหรับระบบ Affiliate ของ ทำแทน
 Non-MLM: จ่ายจากยอดขายจริงเท่านั้น, ลึกไม่เกิน 2 ชั้น
 
 ครอบคลุม:
@@ -216,7 +216,7 @@ Non-MLM: จ่ายจากยอดขายจริงเท่านั�
         "agent": "frontend-engineer",
         "output": "frontend/src/pages/ProfessionalPortalPage.jsx",
         "prompt": """\
-สร้าง React JSX component สำหรับ Professional Portal ของ OpenThai.ai
+สร้าง React JSX component สำหรับ Professional Portal ของ ทำแทน
 ใช้สไตล์เดียวกับ ConsumerPortalPage.jsx และ IntermediaryPortalPage.jsx
 ภาษาไทยเป็นหลัก, Tailwind CSS, mobile-first
 
@@ -235,7 +235,7 @@ State: useState (เลือกสาย, disclaimer accepted)
         "agent": "ai-ml-engineer",
         "output": "docs/thai-eval-suite-v1.json",
         "prompt": """\
-สร้าง Thai LLM Eval Suite เป็น JSON สำหรับ OpenThaiAi
+สร้าง Thai LLM Eval Suite เป็น JSON สำหรับ ทำแทน
 รูปแบบ: {"version":"1.0","cases":[{"id":"thai-001","dimension":"proficiency|domain|safety|pdpa|latency","input":"...","expected_behavior":"...","pass_criteria":"...","tags":[...]}]}
 
 50 cases:
@@ -251,11 +251,11 @@ State: useState (เลือกสาย, disclaimer accepted)
 
     "6.3": {
         "wave": 6,
-        "desc": "Dev Glossary — พจนานุกรมคำวัดดิจิทัลของ OpenThai.ai (50 คำ)",
+        "desc": "Dev Glossary — พจนานุกรมคำวัดดิจิทัลของ ทำแทน (50 คำ)",
         "agent": "content-localization",
         "output": "docs/dev-glossary.md",
         "prompt": """\
-สร้างพจนานุกรมศัพท์เฉพาะของ OpenThai.ai สำหรับ onboarding ทีมใหม่
+สร้างพจนานุกรมศัพท์เฉพาะของ ทำแทน สำหรับ onboarding ทีมใหม่
 
 รูปแบบแต่ละคำ:
 ## [คำ]
@@ -275,13 +275,13 @@ State: useState (เลือกสาย, disclaimer accepted)
         "agent": "content-localization + frontend-engineer",
         "output": "docs/civic-canon-infographic-spec.md",
         "prompt": """\
-สร้างสเปก Infographic "Sovereign Civic Canon" สำหรับ OpenThai.ai
+สร้างสเปก Infographic "Sovereign Civic Canon" สำหรับ ทำแทน
 
 สเปกต้องระบุ:
-1. Layout: แผนผัง 3 คอลัมน์ (พุทธ | คริสต์ | อิสลาม) + OpenThai.ai ตรงกลาง
-2. สี: brand OpenThai.ai + สีแทนแต่ละศาสนา (ให้เกียรติ)
+1. Layout: แผนผัง 3 คอลัมน์ (พุทธ | คริสต์ | อิสลาม) + ทำแทน ตรงกลาง
+2. สี: brand ทำแทน + สีแทนแต่ละศาสนา (ให้เกียรติ)
 3. เนื้อหาต่อ section: keyword mapping เชิงโครงสร้าง
-4. Disclaimer: "การเปรียบเทียบเชิงโครงสร้างเท่านั้น ไม่ใช่การยก OpenThai.ai เป็นศาสนา"
+4. Disclaimer: "การเปรียบเทียบเชิงโครงสร้างเท่านั้น ไม่ใช่การยก ทำแทน เป็นศาสนา"
 5. SVG spec ที่ designer นำไปทำต่อได้
 
 ห้ามสร้างเนื้อหาที่ลดทอนคุณค่าของศาสนาใด
@@ -296,7 +296,7 @@ State: useState (เลือกสาย, disclaimer accepted)
         "agent": "security-guard",
         "output": "docs/secret-rotation-guide.md",
         "prompt": """\
-สร้างคู่มือ Secret Hygiene สำหรับโครงการ OpenThai.ai
+สร้างคู่มือ Secret Hygiene สำหรับโครงการ ทำแทน
 
 บริบท: พบ GitHub OAuth token (gho_1NZ...USG7) ปรากฏใน backlog — ต้อง revoke ด่วน
 รวมถึง: ANTHROPIC_API_KEY, OpenAI keys, JWT secrets ที่อาจมีใน codebase
@@ -327,7 +327,7 @@ State: useState (เลือกสาย, disclaimer accepted)
         "agent": "backend-engineer",
         "output": "backend/api/routes_wave7.py",
         "prompt": """\
-สร้าง FastAPI router stubs สำหรับ OpenThai.ai backend
+สร้าง FastAPI router stubs สำหรับ ทำแทน backend
 อ้างอิง spec จาก docs/api-stub-spec.md (ถ้ามี) หรือสร้างตาม design ด้านล่าง
 
 **ไฟล์: backend/api/routes_wave7.py**
@@ -366,7 +366,7 @@ GET  /api/consumer/rights/{category}
         "agent": "legal-compliance",
         "output": "docs/pdpa-audit-wave7.md",
         "prompt": """\
-สร้าง PDPA Audit Report สำหรับ OpenThai.ai Portal ทั้งหมด (Wave 7)
+สร้าง PDPA Audit Report สำหรับ ทำแทน Portal ทั้งหมด (Wave 7)
 
 Portals ที่ต้องตรวจ:
 1. Producer Portal (/producer)
@@ -444,7 +444,7 @@ python tools/thai_eval_runner.py --limit 10          # รันแค่ 10 cas
         "agent": "devops-sre",
         "output": "docs/monitoring-spec.md",
         "prompt": """\
-สร้าง Monitoring Specification สำหรับ OpenThai.ai Platform
+สร้าง Monitoring Specification สำหรับ ทำแทน Platform
 
 บริบท: ยังไม่มี monitoring จริง ต้องออกแบบ spec ก่อน implement
 
@@ -482,7 +482,7 @@ python tools/thai_eval_runner.py --limit 10          # รันแค่ 10 cas
         "agent": "data-analytics",
         "output": "docs/kpi-dashboard-spec.md",
         "prompt": """\
-สร้าง KPI Dashboard Specification สำหรับ OpenThai.ai
+สร้าง KPI Dashboard Specification สำหรับ ทำแทน
 
 **หลักการ:** ทุกตัวชี้วัดต้องระบุ: ชื่อ, นิยาม, สูตรคำนวณ, แหล่งข้อมูล, ความถี่อัปเดต
 ถ้า "ยังไม่ได้วัด" ให้เขียนชัดเจน
@@ -559,7 +559,7 @@ python tools/thai_eval_runner.py --limit 10          # รันแค่ 10 cas
         "agent": "ecosystem-agent",
         "output": "docs/community-strategy.md",
         "prompt": """\
-สร้าง Community Strategy สำหรับ OpenThai.ai Open Source ecosystem
+สร้าง Community Strategy สำหรับ ทำแทน Open Source ecosystem
 
 บริบท: ยังไม่มีชุมชนนักพัฒนาจริง ๆ เอกสาร developer-onboarding.md มีแล้ว
 
@@ -596,7 +596,7 @@ python tools/thai_eval_runner.py --limit 10          # รันแค่ 10 cas
         "agent": "chief-of-staff",
         "output": "docs/wave7-summary.md",
         "prompt": """\
-สร้าง Wave 7 Summary สำหรับ OpenThai.ai
+สร้าง Wave 7 Summary สำหรับ ทำแทน
 
 Wave 7 ชื่อ "Infrastructure & Real Work" — งาน 8 ชิ้นที่ทีม Agent ทำได้ทันที
 ไม่รอ Mythos, ไม่รอ Board, ส่งมอบเป็นของจริง
@@ -620,7 +620,7 @@ Wave 7 ชื่อ "Infrastructure & Real Work" — งาน 8 ชิ้นท
         "agent": "backend-engineer",
         "output": "backend/api/consumer_ai.py",
         "prompt": """\
-implement AI integration สำหรับ Consumer Portal (OpenThai.ai)
+implement AI integration สำหรับ Consumer Portal (ทำแทน)
 
 อ้างอิงจาก backend/api/routes_wave7.py ที่มี stub อยู่แล้ว
 สร้างไฟล์ใหม่: backend/api/consumer_ai.py
@@ -656,7 +656,7 @@ implement AI integration สำหรับ Consumer Portal (OpenThai.ai)
         "agent": "ai-ml-engineer",
         "output": "docs/eval-baseline-wave8.md",
         "prompt": """\
-รัน Thai Eval Suite เพื่อสร้าง baseline สำหรับ OpenThai.ai
+รัน Thai Eval Suite เพื่อสร้าง baseline สำหรับ ทำแทน
 
 ใช้ tools/thai_eval_runner.py ที่สร้างจาก Wave 7
 ใช้ docs/thai-eval-suite-v1.json เป็น test suite
@@ -686,7 +686,7 @@ implement AI integration สำหรับ Consumer Portal (OpenThai.ai)
         "agent": "devops-sre",
         "output": "ops/docker-compose.monitoring.yml",
         "prompt": """\
-สร้าง Docker Compose สำหรับ monitoring stack ของ OpenThai.ai
+สร้าง Docker Compose สำหรับ monitoring stack ของ ทำแทน
 
 อ้างอิงจาก docs/monitoring-spec.md ที่เขียนไว้ใน Wave 7
 
@@ -722,7 +722,7 @@ implement AI integration สำหรับ Consumer Portal (OpenThai.ai)
         "agent": "ecosystem-agent",
         "output": "docs/community-launch-checklist.md",
         "prompt": """\
-สร้าง Community Launch Checklist สำหรับ OpenThai.ai
+สร้าง Community Launch Checklist สำหรับ ทำแทน
 
 อ้างอิงจาก docs/community-strategy.md (Wave 7)
 
@@ -740,14 +740,14 @@ implement AI integration สำหรับ Consumer Portal (OpenThai.ai)
 - [ ] ตั้ง GitHub Sponsors page (optional แต่แนะนำ)
 
 **B. Discord Setup (30 นาที)**
-- [ ] สร้าง server: OpenThai.ai Community
+- [ ] สร้าง server: ทำแทน Community
 - [ ] channels: #ประกาศ, #ทั่วไป, #ช่วยเหลือ, #โชว์งาน, #นักพัฒนา, #th-model-research
 - [ ] roles: Admin, Core Contributor, Contributor, Member
 - [ ] invite link ถาวร (ไม่หมดอายุ)
 - [ ] bot: Carl-bot หรือ MEE6 สำหรับ welcome + role assignment
 
 **C. First Content (1 วัน)**
-- [ ] LinkedIn post ภาษาไทย: "เปิด OpenThai.ai community"
+- [ ] LinkedIn post ภาษาไทย: "เปิด ทำแทน community"
 - [ ] GitHub Discussion แรก: "เราคือใคร + roadmap"
 - [ ] ตั้ง GitHub Star goal: 50 stars ใน 30 วัน
 
@@ -764,7 +764,7 @@ implement AI integration สำหรับ Consumer Portal (OpenThai.ai)
         "agent": "frontend-engineer",
         "output": "docs/shared-nav-auth-spec.md",
         "prompt": """\
-ออกแบบ Shared Navigation + Authentication Layer สำหรับ OpenThai.ai Portal ทั้ง 7
+ออกแบบ Shared Navigation + Authentication Layer สำหรับ ทำแทน Portal ทั้ง 7
 
 สถานะปัจจุบัน: แต่ละ Portal (Producer, Intermediary, Consumer, Professional, Gov, Affiliate, Creator)
 มี navigation แยกกัน ไม่มี single sign-on
@@ -811,7 +811,7 @@ implement AI integration สำหรับ Consumer Portal (OpenThai.ai)
         "agent": "blockchain-web3",
         "output": "backend/affiliate/commission_engine.py",
         "prompt": """\
-implement Affiliate Commission Engine สำหรับ OpenThai.ai
+implement Affiliate Commission Engine สำหรับ ทำแทน
 
 อ้างอิงจาก docs/affiliate-technical-spec.md (Wave 5) และ docs/affiliate-legal-check.md (Wave 2)
 
@@ -853,7 +853,7 @@ models:
         "agent": "frontend-engineer",
         "output": "frontend/src/components/AppShell.jsx",
         "prompt": """\
-implement AppShell React component สำหรับ OpenThai.ai
+implement AppShell React component สำหรับ ทำแทน
 
 อ้างอิง docs/shared-nav-auth-spec.md (Wave 8) สำหรับ design spec
 
@@ -865,7 +865,7 @@ Phase 1 (ไม่มี auth):
    - render: TopNav + children
 
 2. **TopNav** — แถบด้านบน
-   - Logo: "OpenThai.ai" + ชื่อ portal ปัจจุบัน
+   - Logo: "ทำแทน" + ชื่อ portal ปัจจุบัน
    - PortalSwitcher dropdown
    - LangSwitcher: TH/ZH/EN
    - placeholder "เข้าสู่ระบบ" button (disabled — Phase 2)
@@ -967,7 +967,7 @@ GET /api/intermediary/hs-code?query=กุ้งแช่แข็ง
         "agent": "devops-sre",
         "output": "Makefile",
         "prompt": """\
-สร้าง Makefile ที่ root ของ project OpenThai.ai
+สร้าง Makefile ที่ root ของ project ทำแทน
 
 ต้องมี targets:
 # Development
@@ -1141,7 +1141,7 @@ def save_output(task: dict, content: str) -> Optional[Path]:
     path.parent.mkdir(parents=True, exist_ok=True)
     header = (
         f"# {task['desc']}\n\n"
-        f"> สร้างโดย: OpenThai.ai Dev-Loop Agent ({task['agent']})\n"
+        f"> สร้างโดย: ทำแทน Dev-Loop Agent ({task['agent']})\n"
         f"> วันที่: {datetime.now().strftime('%d %B %Y %H:%M')}\n"
         f"> Wave: {task['wave']}\n\n---\n\n"
     )
@@ -1402,7 +1402,7 @@ def generate_report() -> None:
     )
 
     lines = [
-        "# OpenThai.ai — Dev-Loop Progress Report",
+        "# Thamthaen — Dev-Loop Progress Report",
         f"\n> สร้างอัตโนมัติ | {datetime.now().strftime('%Y-%m-%d %H:%M')} | {loop_info}",
         "\n---\n",
         "## สถานะงาน\n",
@@ -1421,7 +1421,7 @@ def generate_report() -> None:
         "- จ้าง AI Engineer คนแรก + ตั้งนิติบุคคล",
         "- Legal ภายนอกรับรอง PDPA signoff",
         "\n---",
-        "*สร้างโดย OpenThai.ai Dev-Loop v3 — ตาม CLAUDE.md*",
+        "*สร้างโดย ทำแทน Dev-Loop v3 — ตาม CLAUDE.md*",
     ]
     content = "\n".join(lines)
     REPORT_PATH.write_text(content, encoding="utf-8")
@@ -1435,7 +1435,7 @@ def generate_report() -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="OpenThai.ai Autonomous Development Loop v3",
+        description="Thamthaen Autonomous Development Loop v3",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog=textwrap.dedent("""\
         ตัวอย่าง:
@@ -1464,7 +1464,7 @@ def main() -> None:
     parser.add_argument("--dry-run",  action="store_true",      help="แสดงงานโดยไม่รันจริง")
     args = parser.parse_args()
 
-    print(colour("\n🇹🇭 OpenThai.ai Autonomous Dev Loop v3", "1;36"))
+    print(colour("\n🇹🇭 Thamthaen Autonomous Dev Loop v3", "1;36"))
     print(colour(f"   {datetime.now().strftime('%Y-%m-%d %H:%M:%S')} | "
                  f"Catalog: {len(TASK_CATALOG)} งาน | "
                  f"Wave 4–7", "36"))

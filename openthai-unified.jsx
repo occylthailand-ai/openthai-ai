@@ -307,7 +307,7 @@ function Dashboard({ setTab }) {
         <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", flexWrap:"wrap", gap:12 }}>
           <div>
             <div style={{ fontSize:22, fontWeight:800, letterSpacing:"-0.5px", marginBottom:6 }}>
-              ✦ <span style={{ color:C.gold }}>OpenThai</span> × Claude
+              ✦ <span style={{ color:C.gold }}>Thamthaen</span> × Claude
             </div>
             <div style={{ fontSize:13, color:C.muted, maxWidth:460, lineHeight:1.6 }}>
               แพลตฟอร์มรวม AI สำหรับผู้ขายและนักพัฒนาไทย — สร้างคอนเทนต์ เขียนโค้ด และจัดการงานในที่เดียว
@@ -391,7 +391,7 @@ function CommerceTab() {
     setLoading(true); setResult("");
     try {
       const langNames = langs.map(l => LANGS.find(x=>x.code===l)?.label).join(", ");
-      const sys = `คุณคือ Openthai.ai ผู้เชี่ยวชาญด้าน Cross-border E-commerce สำหรับผู้ขายไทย ตอบเป็นภาษาที่กำหนดเท่านั้น ห้ามเพิ่มคำอธิบายภาษาอื่น`;
+      const sys = `คุณคือ ทำแทน ผู้เชี่ยวชาญด้าน Cross-border E-commerce สำหรับผู้ขายไทย ตอบเป็นภาษาที่กำหนดเท่านั้น ห้ามเพิ่มคำอธิบายภาษาอื่น`;
       const prompt = `สร้าง ${contentType} สำหรับ Platform: ${plat?.name}
 สินค้า/ธุรกิจ: ${product}
 ภาษาที่ต้องการ: ${langNames}
@@ -565,7 +565,7 @@ function CodeTab() {
 
       {/* Deploy Helper */}
       <div style={{ ...S.card, marginTop:14, borderColor:`${C.accent}40` }}>
-        <div style={S.cardTitle}>🚀 OpenThai Deploy Commands</div>
+        <div style={S.cardTitle}>🚀 Thamthaen Deploy Commands</div>
         <div style={{ display:"flex", flexWrap:"wrap", gap:8 }}>
           {[
             "git add . && git commit -m 'update'",
@@ -592,7 +592,7 @@ function CodeTab() {
 ═══════════════════════════════════════════════════════ */
 function CoworkTab() {
   const [tasks, setTasks] = useState([
-    { id:1, text:"Deploy Openthai.ai ไปยัง Vercel", done:false },
+    { id:1, text:"Deploy ทำแทน ไปยัง Vercel", done:false },
     { id:2, text:"ตั้งค่า n8n workflow automation", done:false },
     { id:3, text:"เพิ่ม Claude API key ใน .env", done:true },
     { id:4, text:"ทดสอบ Content Generator", done:false },
@@ -647,7 +647,7 @@ function CoworkTab() {
         {/* Task Manager */}
         <div>
           <div style={S.card}>
-            <div style={S.cardTitle}>📋 Task Manager — Openthai.ai</div>
+            <div style={S.cardTitle}>📋 Task Manager — Thamthaen</div>
 
             {/* Progress */}
             <div style={{ background:C.surface, borderRadius:4, height:4, marginBottom:14, overflow:"hidden" }}>
@@ -771,7 +771,7 @@ export default function App() {
         {/* NAV */}
         <nav style={S.nav}>
           <div style={S.logo}>
-            ✦ OpenThai<span style={S.logoSub}> × Claude</span>
+            ✦ Thamthaen<span style={S.logoSub}> × Claude</span>
           </div>
           <div style={S.navTabs}>
             {tabs.map(t => (

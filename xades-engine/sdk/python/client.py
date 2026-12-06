@@ -1,4 +1,4 @@
-"""OpenThai eTax Verifier — Python SDK Client
+"""Thamthaen eTax Verifier — Python SDK Client
 
 ใช้งานง่าย 3 บรรทัด:
     from client import ETaxVerifier
@@ -50,7 +50,7 @@ class VerifyResult:
 
 
 class ETaxVerifier:
-    """Client สำหรับเชื่อมต่อ OpenThai XAdES Verification API
+    """Client สำหรับเชื่อมต่อ ทำแทน XAdES Verification API
 
     Args:
         api_url: URL ของ API server (default: http://localhost:8080)
@@ -195,7 +195,7 @@ class ETaxVerifier:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="OpenThai eTax Verifier CLI")
+    parser = argparse.ArgumentParser(description="Thamthaen eTax Verifier CLI")
     parser.add_argument("files", nargs="*", help="XML files หรือ directory")
     parser.add_argument("--api", default="http://localhost:8080", help="API URL")
     parser.add_argument("--revocation", action="store_true", help="เปิด OCSP/CRL check")

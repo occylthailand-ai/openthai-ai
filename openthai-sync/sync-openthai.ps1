@@ -1,10 +1,10 @@
 # ============================================================
-#  OpenThai.ai Sync Tool v1.0
+#  Thamthaen Sync Tool v1.0
 #  ซิงค์ข้อมูล 3 ส่วน: คอมพิวเตอร์ -> Google Drive -> มือถือ + Claude
 #  ผู้ใช้งาน: นาย ซื่อใจ แซ่หย่าง / MR. ZUEJAI SAEYANG / 杨世再
 # ============================================================
 #  วิธีทำงาน:
-#  1. คัดลอกทุกไฟล์จาก C:\OPENTHAI AI ไปยังโฟลเดอร์ Google Drive บนเครื่อง
+#  1. คัดลอกทุกไฟล์จาก C:\ทำแทน ไปยังโฟลเดอร์ Google Drive บนเครื่อง
 #  2. Google Drive for Desktop จะอัปโหลดขึ้นคลาวด์อัตโนมัติ
 #  3. มือถือเปิดดูผ่านแอป Google Drive / Claude อ่านผ่าน Drive connector
 # ============================================================
@@ -13,12 +13,12 @@ $ErrorActionPreference = "Continue"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 # ---------- ตั้งค่า ----------
-$SourceDir = "C:\OPENTHAI AI"
-$LogDir    = "C:\OPENTHAI AI\_sync-logs"
+$SourceDir = "C:\THAMTHAEN"
+$LogDir    = "C:\THAMTHAEN\_sync-logs"
 
 Write-Host ""
 Write-Host "============================================" -ForegroundColor DarkYellow
-Write-Host "   OpenThai.ai Sync Tool v1.0" -ForegroundColor Yellow
+Write-Host "   Thamthaen Sync Tool v1.0" -ForegroundColor Yellow
 Write-Host "   Computer -> Google Drive -> Mobile + Claude" -ForegroundColor Yellow
 Write-Host "============================================" -ForegroundColor DarkYellow
 Write-Host ""
@@ -67,7 +67,7 @@ if ($DriveCandidates.Count -eq 0) {
 }
 
 $DriveRoot = $DriveCandidates[0]
-$TargetDir = Join-Path $DriveRoot "OPENTHAI AI"
+$TargetDir = Join-Path $DriveRoot "THAMTHAEN"
 Write-Host "[OK] พบ Google Drive ที่: $DriveRoot" -ForegroundColor Green
 Write-Host "[OK] ปลายทางซิงค์: $TargetDir" -ForegroundColor Green
 Write-Host ""
@@ -95,8 +95,8 @@ if ($RC -le 7) {
     Write-Host ""
     Write-Host "ขั้นตอนถัดไปของข้อมูลทั้ง 3 ส่วน:" -ForegroundColor Yellow
     Write-Host "  1. คอมพิวเตอร์  : ข้อมูลอยู่ที่ $SourceDir (ต้นฉบับ)"
-    Write-Host "  2. มือถือ       : เปิดแอป Google Drive -> โฟลเดอร์ 'OPENTHAI AI'"
-    Write-Host "  3. Claude       : บอก Claude ว่า 'อ่านโฟลเดอร์ OPENTHAI AI ใน Drive'"
+    Write-Host "  2. มือถือ       : เปิดแอป Google Drive -> โฟลเดอร์ 'ทำแทน'"
+    Write-Host "  3. Claude       : บอก Claude ว่า 'อ่านโฟลเดอร์ ทำแทน ใน Drive'"
     Write-Host ""
     Write-Host "หมายเหตุ: Google Drive จะใช้เวลาอัปโหลดขึ้นคลาวด์สักครู่" -ForegroundColor DarkGray
     Write-Host "ดูสถานะได้จากไอคอน Drive มุมขวาล่างของจอ (System Tray)" -ForegroundColor DarkGray

@@ -1,4 +1,4 @@
-# OpenThaiAi — Agent Task Breakdown
+# Thamthaen — Agent Task Breakdown
 
 **เริ่มวันที่:** 17 ส.ค. 2569  
 **อ้างอิง:** `CLAUDE.md`, `docs/TEAM-BACKLOG.md`, `docs/30-DAY-BACKLOG.md`, `docs/AGENT-BACKLOG.md`

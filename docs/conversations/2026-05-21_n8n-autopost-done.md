@@ -7,8 +7,8 @@
 
 ### n8n Setup
 - n8n v2.14.2 รันอยู่ที่ localhost:5678 ✅
-- สร้าง owner account: occylthailand@gmail.com / OpenThai@2026 ✅
-- Import workflow "Openthai.ai — Auto-Post X (3x Daily)" ✅
+- สร้าง owner account: [บัญชีเจ้าของ — รหัสผ่านถูกลบออกจากเอกสาร] ✅
+- Import workflow "Thamthaen — Auto-Post X (3x Daily)" ✅
 - **ACTIVE: True** — ทำงานจริงแล้ว ✅
 
 ### Workflow: Auto-Post X (3x Daily)
