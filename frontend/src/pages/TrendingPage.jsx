@@ -40,7 +40,7 @@ export default function TrendingPage() {
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 15, fontWeight: 800 }}>🔥 Trending Now</div>
           <div style={{ fontSize: 11, color: '#64748b' }}>
-            {data ? `อัพเดต: ${new Date(data.ts).toLocaleTimeString('th-TH')} · แหล่ง: ${data.source === 'gemini' ? 'AI Generated' : 'Curated'}` : 'กำลังโหลด...'}
+            {data ? `อัพเดต: ${new Date(data.ts).toLocaleTimeString('th-TH')} · แหล่ง: ${data.source === 'curated' ? 'ตัวอย่างที่ทีมคัดไว้' : 'AI แนะนำ'} · ไม่ใช่สถิติจริงจากแพลตฟอร์ม` : 'กำลังโหลด...'}
           </div>
         </div>
         <button onClick={() => { setLoading(true); fetch(apiUrl('/api/trending?bust=' + Date.now())).then(r => r.json()).then(d => { setData(d); setLoading(false); }); }}
@@ -97,7 +97,7 @@ export default function TrendingPage() {
                       style={{ ...cardSt, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', transition: 'all .2s', border: `1px solid ${copied === h.tag ? 'rgba(16,185,129,0.5)' : h.hot ? 'rgba(254,44,85,0.3)' : 'rgba(255,255,255,0.08)'}`, background: copied === h.tag ? 'rgba(16,185,129,0.1)' : h.hot ? 'rgba(254,44,85,0.05)' : 'rgba(255,255,255,0.03)' }}>
                       <div>
                         <div style={{ fontWeight: 800, fontSize: 14, color: copied === h.tag ? '#6ee7b7' : '#f8fafc' }}>{h.tag}</div>
-                        <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>{h.views} views</div>
+                        {h.views && <div style={{ fontSize: 11, color: '#64748b', marginTop: 2 }}>{h.views} views</div>}
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
                         {h.hot && <span style={{ background: 'rgba(254,44,85,0.2)', color: '#fe2c55', borderRadius: 20, padding: '2px 8px', fontSize: 10, fontWeight: 700 }}>🔥 HOT</span>}
@@ -119,11 +119,11 @@ export default function TrendingPage() {
                     </div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 4 }}>{t.topic}</div>
-                      <div style={{ height: 6, background: 'rgba(255,255,255,0.08)', borderRadius: 3, overflow: 'hidden' }}>
-                        <div style={{ height: '100%', width: `${Math.min(100, parseInt(t.momentum))}%`, background: 'linear-gradient(90deg,#10b981,#06b6d4)', borderRadius: 3, transition: 'width .8s' }} />
-                      </div>
+                      {t.momentum && <div style={{ height: 6, background: 'rgba(255,255,255,0.08)', borderRadius: 3, overflow: 'hidden' }}>
+                        <div style={{ height: '100%', width: `${Math.min(100, parseInt(t.momentum) || 0)}%`, background: 'linear-gradient(90deg,#10b981,#06b6d4)', borderRadius: 3, transition: 'width .8s' }} />
+                      </div>}
                     </div>
-                    <div style={{ fontSize: 18, fontWeight: 900, color: '#10b981', flexShrink: 0 }}>{t.momentum}</div>
+                    {t.momentum && <div style={{ fontSize: 18, fontWeight: 900, color: '#10b981', flexShrink: 0 }}>{t.momentum}</div>}
                     <button onClick={() => copy(t.topic, `topic${i}`)} style={{ background: 'rgba(99,102,241,0.1)', border: '1px solid rgba(99,102,241,0.2)', borderRadius: 8, padding: '6px 12px', color: '#a5b4fc', fontSize: 12, cursor: 'pointer' }}>
                       {copied === `topic${i}` ? '✅' : '📋'}
                     </button>
@@ -140,7 +140,7 @@ export default function TrendingPage() {
                     <div style={{ width: 44, height: 44, background: 'linear-gradient(135deg,#8b5cf6,#06b6d4)', borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 22, flexShrink: 0 }}>🎵</div>
                     <div style={{ flex: 1 }}>
                       <div style={{ fontWeight: 700, fontSize: 14 }}>{s.name}</div>
-                      <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>ใช้แล้ว {s.uses} ครั้ง</div>
+                      {s.uses && <div style={{ fontSize: 12, color: '#64748b', marginTop: 2 }}>ใช้แล้ว {s.uses} ครั้ง</div>}
                     </div>
                     <div style={{ padding: '5px 12px', background: 'rgba(16,185,129,0.15)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: 20, fontSize: 12, color: '#6ee7b7', fontWeight: 600 }}>
                       🎯 Popular
