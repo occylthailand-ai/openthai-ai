@@ -13,7 +13,8 @@ import { fileURLToPath } from 'url';
 import cron from 'node-cron';
 import https from 'https';
 import { checkLineWebhook } from './middleware/line-signature.js';
-import { giftReply } from './gift-assistant.js';
+import { giftReply, ratingQuickReply, parseRatingPostback } from './gift-assistant.js';
+import { createGiftEventStore } from './gift-events.js';
 import { createOpenRouterClient } from './openrouter-client.js';
 import { openapiSpec } from './openapi.js';
 import { handleMcp } from './mcp-handler.js';
@@ -7372,6 +7373,9 @@ async function saveLINEUserId(userId, displayName, pictureUrl) {
   }
 }
 
+// Anonymous gift-picker funnel counters (no userId / text stored) — see gift-events.js
+const giftEvents = createGiftEventStore({ logger: { warn: (m) => addLog('warn', 'LINE', m) } });
+
 // POST /api/line/webhook — LINE OA incoming events
 app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async (req, res) => {
   // Always verify X-Line-Signature on the raw body BEFORE acknowledging or
@@ -7436,12 +7440,16 @@ app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async 
       // Previously this branch called smartGenerate(), which ignores prompt_override and
       // returns product-content JSON with no .content field, so AI replies never reached LINE.
       const gift = giftReply(userMsg);
+      let quickReply = null;
       try {
         if (gift?.kind === 'ask') {
           replyText = gift.text;
+          giftEvents.record('gift_ask');
         } else if (gift?.kind === 'ideas') {
           const r = await routeAI('bulk', gift.prompt, { maxTokens: 700 });
           replyText = r.text ? r.text.slice(0, 4000) : gift.fallback;
+          giftEvents.record(r.text ? 'gift_ideas' : 'gift_fallback');
+          quickReply = ratingQuickReply();
         } else if (userMsg.length > 3) {
           const safeMsg = userMsg.slice(0, 500).replace(/["'`]/g, ' ');
           const prompt = CHAT_SYSTEM
@@ -7452,21 +7460,45 @@ app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async 
         }
       } catch (e) {
         addLog('warn', 'LINE', 'AI reply error: ' + e.message);
-        if (gift?.kind === 'ideas') replyText = gift.fallback;
+        if (gift?.kind === 'ideas') {
+          replyText = gift.fallback;
+          giftEvents.record('gift_fallback');
+          quickReply = ratingQuickReply();
+        }
       }
 
       try {
         await fetch('https://api.line.me/v2/bot/message/reply', {
           method: 'POST',
           headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ replyToken, messages: [{ type: 'text', text: replyText }] }),
+          body: JSON.stringify({ replyToken, messages: [quickReply ? { type: 'text', text: replyText, quickReply } : { type: 'text', text: replyText }] }),
         });
       } catch (e) {
         addLog('warn', 'LINE', `Reply error: ${e.message}`);
       }
     }
 
+    // ── Postback: 👍/👎 rating on gift ideas (anonymous counter only) ─────────
+    if (eventType === 'postback') {
+      const rating = parseRatingPostback(event.postback?.data);
+      if (rating) {
+        giftEvents.record(rating === 'up' ? 'rate_up' : 'rate_down');
+        if (replyToken && token) {
+          try {
+            await fetch('https://api.line.me/v2/bot/message/reply', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ replyToken, messages: [{ type: 'text', text: 'ขอบคุณครับ' }] }),
+            });
+          } catch (e) {
+            addLog('warn', 'LINE', `Rating reply error: ${e.message}`);
+          }
+        }
+      }
+    }
+
     // ── Follow event (เพิ่มเพื่อน) ────────────────────────────────────────────
+    if (eventType === 'follow') giftEvents.record('follow');
     if (eventType === 'follow' && replyToken && token) {
       try {
         await fetch('https://api.line.me/v2/bot/message/reply', {
@@ -7481,6 +7513,20 @@ app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async 
         addLog('warn', 'LINE', `Follow reply error: ${e.message}`);
       }
     }
+  }
+});
+
+// GET /api/admin/gift-kpi — aggregate gift-picker funnel counts (last 7 / 30 days). Admin only.
+app.get('/api/admin/gift-kpi', adminLimiter, async (req, res) => {
+  const key = req.headers['x-admin-key'] || req.query.key;
+  if (!checkAdminKey(key)) return res.status(401).json({ success: false, message: adminDenyMessage() });
+  try {
+    const data = await giftEvents.kpi();
+    if (!data) return res.json({ success: true, data: null, note: 'Supabase not configured' });
+    res.json({ success: true, generated_at: new Date().toISOString(), data });
+  } catch (e) {
+    addLog('warn', 'LINE', `gift-kpi error: ${e.message}`);
+    res.status(502).json({ success: false, message: 'gift_kpi_unavailable' });
   }
 });
 

@@ -96,3 +96,18 @@ export function giftReply(text) {
   }
   return { kind: 'ideas', request: req, prompt: buildGiftPrompt(req, text), fallback: giftFallbackReply(req) };
 }
+
+// ── Rating (👍/👎) quick reply + postback parsing ─────────────────────────────
+export function ratingQuickReply() {
+  return {
+    items: [
+      { type: 'action', action: { type: 'postback', label: '👍 ถูกใจ', data: 'tt_rate=up', displayText: '👍 ถูกใจ' } },
+      { type: 'action', action: { type: 'postback', label: '👎 ยังไม่ใช่', data: 'tt_rate=down', displayText: '👎 ยังไม่ใช่' } },
+    ],
+  };
+}
+
+export function parseRatingPostback(data) {
+  const m = /^tt_rate=(up|down)$/.exec(String(data ?? ''));
+  return m ? m[1] : null;
+}
