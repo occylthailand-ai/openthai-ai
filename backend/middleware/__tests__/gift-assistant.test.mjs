@@ -31,6 +31,22 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('งบ 1,000 บาท').budget, 1000);
     assert.equal(isGiftIntent('แม่ให้เงิน 500 บาท'), false);
   });
+  it('does not treat ordinary chat with numbers or polite ขอบคุณ as gift intent', () => {
+    assert.equal(isGiftIntent('ขอบคุณครับ ส่งภายในไม่เกิน 3 วันนะ'), false);
+    assert.equal(isGiftIntent('วันเกิดผมอีกประมาณ 20 วัน'), false);
+    assert.equal(isGiftIntent('ประมาณ 2 ชั่วโมงก่อนปีใหม่'), false);
+    assert.equal(isGiftIntent('ปีใหม่นี้ไปเที่ยวประมาณ 3 คน'), false);
+    assert.equal(isGiftIntent('ขอบคุณที่ช่วยครับ เดี๋ยวโอน 300 บาท'), false);
+    assert.equal(isGiftIntent('อีก 5 นาทีถึงนะครับ'), false);
+    assert.equal(isGiftIntent('สั่งมา 2 ชิ้นพอครับ'), false);
+    assert.equal(isGiftIntent('อยู่ห่างประมาณ 3 กม'), false);
+    assert.equal(isGiftIntent('รอมาได้ 2 ชั่วโมงแล้วครับ'), false);
+    assert.equal(isGiftIntent('มากันประมาณ 4 คนครับ'), false);
+  });
+  it('treats ขอบคุณ as an occasion only in the gift sense', () => {
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500 ขอบคุณครับ').occasion, null);
+    assert.equal(parseGiftRequest('ของขวัญขอบคุณหัวหน้า งบ 800 บาท').occasion, 'ขอบคุณ');
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');

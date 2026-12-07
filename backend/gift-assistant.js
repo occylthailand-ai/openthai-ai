@@ -24,7 +24,7 @@ const OCCASIONS = [
   ['ขึ้นบ้านใหม่', /ขึ้นบ้านใหม่|บ้านใหม่/],
   ['แต่งงาน', /แต่งงาน|งานแต่ง|wedding/i],
   ['เยี่ยมไข้', /เยี่ยมไข้|เยี่ยมผู้ป่วย/],
-  ['ขอบคุณ', /ขอบคุณ|thank/i],
+  ['ขอบคุณ', /ของขวัญขอบคุณ|เพื่อขอบคุณ|ไว้ขอบคุณ|เป็นการขอบคุณ|ขอบคุณ(?!\s*(?:ครับ|ค่ะ|คะ|นะ|มาก|ที่|จ้า|ฮะ))|thank ?you gift/i],
   ['เกษียณ', /เกษียณ/],
   ['คริสต์มาส', /คริสต์มาส|christmas|xmas/i],
 ];
@@ -33,12 +33,14 @@ export function isGiftIntent(text) {
   const t = String(text || '');
   if (GIFT_INTENT.test(t)) return true;
   // Follow-ups after "ขอข้อมูลเพิ่มอีกนิดครับ" often omit gift keywords.
-  // Budget plus an occasion, or budget plus a strict "ให้<recipient>" match,
-  // is enough to stay in the gift flow. Loose recipient matches are not
-  // (e.g. "แม่ให้เงิน 500 บาท" must stay out of gift intent).
-  const { budget, occasion } = parseGiftRequest(t);
+  // Only count a budget from "งบ…" or an amount with บาท/฿/baht — not a bare
+  // ไม่เกิน/ราว/ประมาณ, which is common in ordinary chat. Ignore occasion
+  // ขอบคุณ on this path (often just a polite word). Loose recipient matches
+  // are not enough (e.g. "แม่ให้เงิน 500 บาท" must stay out of gift intent).
+  const budget = parseBudget(t, { followUp: true });
   if (budget == null) return false;
-  if (occasion != null) return true;
+  const { occasion } = parseGiftRequest(t);
+  if (occasion != null && occasion !== 'ขอบคุณ') return true;
   return new RegExp('ให้\\s*(' + RECIPIENTS.join('|') + ')').test(t);
 }
 
@@ -84,9 +86,16 @@ function matchBudgetValue(re, t) {
   return parseBudgetAmount(m[3], m[4]);
 }
 
-function parseBudget(text) {
+// Reject amounts that are clearly quantities/durations, not money.
+// "วัน"/"ปี" still allow วันเกิด and ปีใหม่ so "งบ 500 วันเกิด" keeps working.
+const BUDGET_NOT_UNIT = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%))';
+
+function parseBudget(text, opts = {}) {
   const t = normalizeThaiDigits(text);
-  const afterKw = new RegExp('(?:งบ(?:ประมาณ)?|ไม่เกิน|ราว|ประมาณ)\\s*' + BUDGET_VALUE, 'i');
+  const kw = opts.followUp
+    ? '(?:งบ(?:ประมาณ)?)'
+    : '(?:งบ(?:ประมาณ)?|ไม่เกิน|ราว|ประมาณ)';
+  const afterKw = new RegExp(kw + '\\s*' + BUDGET_VALUE + BUDGET_NOT_UNIT, 'i');
   const beforeBaht = new RegExp(BUDGET_VALUE + '\\s*(?:บาท|฿|baht)', 'i');
   const afterBahtMark = new RegExp('฿\\s*' + BUDGET_VALUE, 'i');
   return matchBudgetValue(afterKw, t) ?? matchBudgetValue(beforeBaht, t) ?? matchBudgetValue(afterBahtMark, t);
