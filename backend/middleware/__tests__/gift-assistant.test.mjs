@@ -9,6 +9,13 @@ describe('LINE gift assistant', () => {
     assert.equal(isGiftIntent('สวัสดีครับ'), false);
     assert.equal(giftReply('สวัสดีครับ'), null);
   });
+  it('keeps short follow-ups with budget plus occasion or "ให้" recipient in the gift flow', () => {
+    assert.equal(isGiftIntent('งบ 500 วันเกิด'), true);
+    assert.equal(isGiftIntent('ให้แม่ 1000 บาท ปีใหม่'), true);
+    assert.equal(isGiftIntent('งบ 500 บาท'), false);
+    assert.equal(isGiftIntent('สวัสดีครับ'), false);
+    assert.equal(isGiftIntent('แม่ให้เงิน 500 บาท'), false);
+  });
   it('parses who / budget / occasion from one message', () => {
     assert.deepEqual(parseGiftRequest('ของขวัญให้แม่ งบ 500 บาท วันปีใหม่'), { recipient: 'แม่', budget: 500, occasion: 'ปีใหม่' });
     assert.deepEqual(parseGiftRequest('ของขวัญจับฉลาก ไม่เกิน 1,000'), { recipient: null, budget: 1000, occasion: 'ปีใหม่' });

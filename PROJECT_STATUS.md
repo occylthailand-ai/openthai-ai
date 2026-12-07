@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-07T04:57:01.974Z · branch `feat/line-gift-kpi` (1 commit(s) ahead of main)
+Generated: 2026-12-07T08:55:31.248Z · branch `fix/gift-follow-up-intent` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 383 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 384 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **14 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql
 
 ## Recent commits
-- 86ae438 feat(line): anonymous gift-picker KPI events, 👍/👎 rating, /api/admin/gift-kpi (21 seconds ago)
-- 45c8df7 chore(brand): replace leftover OpenThaiAi text with ทำแทน / Thamthaen and use TT (#123) (4 hours ago)
-- 23c72bb feat(line): gift picker in LINE OA + fix AI replies never reaching LINE (#122) (8 hours ago)
-- 32e9aa1 fix(trending): stop serving made-up view counts and growth figures (#121) (12 hours ago)
-- 51b16d6 fix(status): resolve Navigate named imports in project-status check (#120) (16 hours ago)
-- 43ff998 chore(brand): replace all remaining OpenThaiAi brand text with ทำแทน / Thamthaen (#119) (19 hours ago)
-- 201e2ba feat(brand): rename to ทำแทน / Thamthaen + finish OTOP/SME removal (#118) (19 hours ago)
-- acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (23 hours ago)
+- 4a69cac fix(line): keep gift picker on short follow-ups without gift keywords (24 seconds ago)
+- 3cbab9f feat(line): gift-picker KPI events + 👍/👎 rating + admin gift-kpi (#124) (4 hours ago)
+- 45c8df7 chore(brand): replace leftover OpenThaiAi text with ทำแทน / Thamthaen and use TT (#123) (8 hours ago)
+- 23c72bb feat(line): gift picker in LINE OA + fix AI replies never reaching LINE (#122) (12 hours ago)
+- 32e9aa1 fix(trending): stop serving made-up view counts and growth figures (#121) (16 hours ago)
+- 51b16d6 fix(status): resolve Navigate named imports in project-status check (#120) (20 hours ago)
+- 43ff998 chore(brand): replace all remaining OpenThaiAi brand text with ทำแทน / Thamthaen (#119) (23 hours ago)
+- 201e2ba feat(brand): rename to ทำแทน / Thamthaen + finish OTOP/SME removal (#118) (23 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -832,8 +832,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 3,
-  "uptime_sec": 184,
-  "memory_mb": "23.0",
+  "uptime_sec": 162,
+  "memory_mb": "20.4",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -1008,7 +1008,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `corporate-system.js` | 194 | Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance |
 | `credits.js` | 203 | Credit ledger — เครดิตจริงจากรางวัล (spin / streak) ใช้ generate เกินโควต้าฟรีได้ |
 | `disputes.js` | 280 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
-| `gift-assistant.js` | 114 | ทำแทน — LINE gift picker (hero feature in the playbook). |
+| `gift-assistant.js` | 123 | ทำแทน — LINE gift picker (hero feature in the playbook). |
 | `gift-events.js` | 56 | ทำแทน — anonymous LINE gift-picker funnel counters (table public.line_gift_events, |
 | `integrations.js` | 249 | ══════════════════════════════════════════════════════════════════════════════ |
 | `inventory.js` | 163 | Inventory — คลังสินค้า first-party ครบทุกมิติ (สินค้า + บัญชีเคลื่อนไหวสต๊อก) |
