@@ -22,6 +22,15 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('ของขวัญวันเกิดให้เพื่อนร่วมงาน 300 บาท').recipient, 'เพื่อนร่วมงาน');
     assert.equal(parseGiftRequest('ของขวัญตามงบ 300').recipient, null);
   });
+  it('parses budgets with Thai digits, multipliers, commas and ranges', () => {
+    assert.equal(parseGiftRequest('งบ 1.5k').budget, 1500);
+    assert.equal(parseGiftRequest('งบ 3 พัน').budget, 3000);
+    assert.equal(parseGiftRequest('งบ 2 หมื่น').budget, 20000);
+    assert.equal(parseGiftRequest('๕๐๐ บาท').budget, 500);
+    assert.equal(parseGiftRequest('งบ 500-800').budget, 800);
+    assert.equal(parseGiftRequest('งบ 1,000 บาท').budget, 1000);
+    assert.equal(isGiftIntent('แม่ให้เงิน 500 บาท'), false);
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');
