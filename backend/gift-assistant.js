@@ -52,15 +52,44 @@ export function parseGiftRequest(text) {
     if (loose) recipient = loose.replace(/^คุณ/, '');
   }
 
-  let budget = null;
-  const b = t.match(/(?:งบ(?:ประมาณ)?|ไม่เกิน|ราว|ประมาณ)\s*([\d,]+)/) || t.match(/([\d,]+)\s*(?:บาท|฿|baht)/i) || t.match(/฿\s*([\d,]+)/);
-  if (b) {
-    const n = parseInt(b[1].replace(/,/g, ''), 10);
-    if (Number.isFinite(n) && n > 0 && n < 10_000_000) budget = n;
-  }
+  let budget = parseBudget(t);
 
   const occ = OCCASIONS.find(([, re]) => re.test(t));
   return { recipient, budget, occasion: occ ? occ[0] : null };
+}
+
+const THAI_DIGITS = '๐๑๒๓๔๕๖๗๘๙';
+function normalizeThaiDigits(s) {
+  return String(s || '').replace(/[๐-๙]/g, (ch) => String(THAI_DIGITS.indexOf(ch)));
+}
+
+// One amount: 1,000 / 1.5 / 1.5k / 3 พัน / 2 หมื่น
+const BUDGET_AMT = '([\\d,]+(?:\\.\\d+)?)\\s*(k\\b|พัน|หมื่น)?';
+const BUDGET_SEP = '(?:\\s*[-–—]\\s*|\\s*ถึง\\s*)';
+const BUDGET_VALUE = `(?:${BUDGET_AMT}${BUDGET_SEP})?${BUDGET_AMT}`;
+
+function parseBudgetAmount(numStr, unit) {
+  const n = Number.parseFloat(String(numStr || '').replace(/,/g, ''));
+  if (!Number.isFinite(n)) return null;
+  const u = String(unit || '').toLowerCase();
+  const factor = (u === 'k' || u === 'พัน') ? 1000 : u === 'หมื่น' ? 10000 : 1;
+  const v = Math.round(n * factor);
+  return v > 0 && v < 10_000_000 ? v : null;
+}
+
+function matchBudgetValue(re, t) {
+  const m = t.match(re);
+  if (!m) return null;
+  // Optional lower amount occupies groups 1–2; the upper (or only) amount is 3–4.
+  return parseBudgetAmount(m[3], m[4]);
+}
+
+function parseBudget(text) {
+  const t = normalizeThaiDigits(text);
+  const afterKw = new RegExp('(?:งบ(?:ประมาณ)?|ไม่เกิน|ราว|ประมาณ)\\s*' + BUDGET_VALUE, 'i');
+  const beforeBaht = new RegExp(BUDGET_VALUE + '\\s*(?:บาท|฿|baht)', 'i');
+  const afterBahtMark = new RegExp('฿\\s*' + BUDGET_VALUE, 'i');
+  return matchBudgetValue(afterKw, t) ?? matchBudgetValue(beforeBaht, t) ?? matchBudgetValue(afterBahtMark, t);
 }
 
 const clean = (s) => String(s || '').replace(/["`]/g, "'").slice(0, 300);
