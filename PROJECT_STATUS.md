@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-07T00:56:07.844Z · branch `chore/remaining-thamthaen-brand-text` (3 commit(s) ahead of main)
+Generated: 2026-12-07T04:57:01.974Z · branch `feat/line-gift-kpi` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 384 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 383 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -798,17 +798,17 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ✅ **Route components exist on disk** — all 98 route components resolved
 - ✅ **No duplicate skill IDs** — all skill IDs unique
 - ✅ **No duplicate route paths** — all route paths unique
-- ℹ️ **12 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql
+- ℹ️ **14 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql
 
 ## Recent commits
-- a23204b chore(brand): use TT as the short form of ทำแทน / Thamthaen (20 seconds ago)
-- 6cffb86 chore: sync PROJECT_STATUS.md [skip ci] (3 minutes ago)
-- 80bd11b chore(brand): replace leftover OpenThaiAi text with ทำแทน / Thamthaen (4 minutes ago)
-- 23c72bb feat(line): gift picker in LINE OA + fix AI replies never reaching LINE (#122) (4 hours ago)
-- 32e9aa1 fix(trending): stop serving made-up view counts and growth figures (#121) (8 hours ago)
-- 51b16d6 fix(status): resolve Navigate named imports in project-status check (#120) (12 hours ago)
-- 43ff998 chore(brand): replace all remaining OpenThaiAi brand text with ทำแทน / Thamthaen (#119) (15 hours ago)
-- 201e2ba feat(brand): rename to ทำแทน / Thamthaen + finish OTOP/SME removal (#118) (15 hours ago)
+- 86ae438 feat(line): anonymous gift-picker KPI events, 👍/👎 rating, /api/admin/gift-kpi (21 seconds ago)
+- 45c8df7 chore(brand): replace leftover OpenThaiAi text with ทำแทน / Thamthaen and use TT (#123) (4 hours ago)
+- 23c72bb feat(line): gift picker in LINE OA + fix AI replies never reaching LINE (#122) (8 hours ago)
+- 32e9aa1 fix(trending): stop serving made-up view counts and growth figures (#121) (12 hours ago)
+- 51b16d6 fix(status): resolve Navigate named imports in project-status check (#120) (16 hours ago)
+- 43ff998 chore(brand): replace all remaining OpenThaiAi brand text with ทำแทน / Thamthaen (#119) (19 hours ago)
+- 201e2ba feat(brand): rename to ทำแทน / Thamthaen + finish OTOP/SME removal (#118) (19 hours ago)
+- acd4981 fix(security): lock /api/system/logs behind admin key + mask LINE userIds (#116) (23 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 0,
-  "memory_mb": "19.8",
+  "system_logs": 3,
+  "uptime_sec": 184,
+  "memory_mb": "23.0",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -996,7 +996,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /tax-calculator | TaxCalculatorPage | public |
 | * | NotFoundPage | public |
 
-## Backend modules (backend/*.js — 36 files)
+## Backend modules (backend/*.js — 37 files)
 | File | Lines | Purpose (from header comment) |
 |---|---|---|
 | `agent-orchestrator.js` | 66 | — |
@@ -1008,7 +1008,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `corporate-system.js` | 194 | Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance |
 | `credits.js` | 203 | Credit ledger — เครดิตจริงจากรางวัล (spin / streak) ใช้ generate เกินโควต้าฟรีได้ |
 | `disputes.js` | 280 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
-| `gift-assistant.js` | 99 | ทำแทน — LINE gift picker (hero feature in the playbook). |
+| `gift-assistant.js` | 114 | ทำแทน — LINE gift picker (hero feature in the playbook). |
+| `gift-events.js` | 56 | ทำแทน — anonymous LINE gift-picker funnel counters (table public.line_gift_events, |
 | `integrations.js` | 249 | ══════════════════════════════════════════════════════════════════════════════ |
 | `inventory.js` | 163 | Inventory — คลังสินค้า first-party ครบทุกมิติ (สินค้า + บัญชีเคลื่อนไหวสต๊อก) |
 | `learning-store.js` | 129 | Learning Layer store (S9) — feedback ratings + content pattern memory |
@@ -1026,7 +1027,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `progress-tracker.js` | 322 | 360° Progress Tracker — Thamthaen |
 | `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
 | `sdk-gen.js` | 204 | Thamthaen — SDK Generator (Stainless-style) |
-| `server.js` | 7948 | Vercel serverless detection |
+| `server.js` | 7994 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
@@ -1086,6 +1087,8 @@ Presence here means the SQL exists in the repo — it does **not** mean it has b
 - 008_vault_ledger.sql
 - 009_feedback_events_match_requests.sql
 - 010_security_advisor_fixes.sql
+- 011_line_gift_events.rollback.sql
+- 011_line_gift_events.sql
 - FULL-MIGRATION.sql
 - credits-schema.sql
 - orders-schema.sql
