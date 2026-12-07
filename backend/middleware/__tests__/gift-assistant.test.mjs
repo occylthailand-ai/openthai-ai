@@ -1,7 +1,7 @@
 // Run: node --test backend/middleware/__tests__/gift-assistant.test.mjs
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { isGiftIntent, parseGiftRequest, giftReply } from '../../gift-assistant.js';
+import { isGiftIntent, parseGiftRequest, giftReply, ratingQuickReply, parseRatingPostback } from '../../gift-assistant.js';
 
 describe('LINE gift assistant', () => {
   it('detects gift intent and ignores other text', () => {
@@ -31,5 +31,20 @@ describe('LINE gift assistant', () => {
     assert.ok(r.prompt.includes('ห้ามแต่งตัวเลข'));
     assert.equal((r.fallback.match(/^\d\. /gm) || []).length, 3);
     assert.ok(r.fallback.trim().endsWith('ครับ'));
+  });
+});
+
+describe('gift rating quick reply', () => {
+  it('offers 👍/👎 postback items', () => {
+    const q = ratingQuickReply();
+    assert.deepEqual(q.items.map((i) => [i.action.type, i.action.data, i.action.label]), [
+      ['postback', 'tt_rate=up', '👍 ถูกใจ'],
+      ['postback', 'tt_rate=down', '👎 ยังไม่ใช่'],
+    ]);
+  });
+  it('parses rating postbacks strictly', () => {
+    assert.equal(parseRatingPostback('tt_rate=up'), 'up');
+    assert.equal(parseRatingPostback('tt_rate=down'), 'down');
+    for (const bad of ['tt_rate=sideways', 'x=tt_rate=up', 'tt_rate=up&a=1', '', null, undefined, 5]) assert.equal(parseRatingPostback(bad), null);
   });
 });
