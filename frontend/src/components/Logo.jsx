@@ -91,8 +91,8 @@ export const LogoEmblem = ({ size = 'md', style = {} }) => {
         <line x1="29" y1="40" x2="22" y2="40" stroke="rgba(251,191,36,0.7)" strokeWidth="1.5"/>
         <line x1="40" y1="51" x2="40" y2="58" stroke="rgba(251,191,36,0.7)" strokeWidth="1.5"/>
 
-        <text x="40" y="47" fontFamily="serif" fontSize="20" fontWeight="900"
-              fill="white" textAnchor="middle" dominantBaseline="middle">อ</text>
+        <text x="40" y="46" fontFamily="'Inter', 'Arial', sans-serif" fontSize="13" fontWeight="900"
+              fill="white" textAnchor="middle" dominantBaseline="middle" letterSpacing="0.5">TT</text>
       </g>
 
       <polygon points="40,4 72,22 72,58 40,76 8,58 8,22"

@@ -173,7 +173,7 @@
 3. **get_sales_analytics** - Comprehensive analytics  
    วิเคราะห์ครบถ้วน
 
-4. **convert_currency** - USDT/OTAI/THB conversion  
+4. **convert_currency** - USDT/TT/THB conversion  
    แปลงสกุลเงิน
 
 ### API Endpoints | จุดเชื่อม API
@@ -276,7 +276,7 @@ Week 7-8: Testing & Production Prep
 2. ✅ **2-tier affiliate system with AI insights**  
    ระบบ affiliate 2 ชั้นพร้อม AI
 
-3. ✅ **Multi-currency support (USDT/OTAI/THB)**  
+3. ✅ **Multi-currency support (USDT/TT/THB)**  
    รองรับหลายสกุลเงิน
 
 4. ✅ **Continuous learning from real transactions**  

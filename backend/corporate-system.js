@@ -72,7 +72,7 @@ export function createCorporateSystem(writeDir) {
 
     // ── IR Data ─────────────────────────────────────────────────────────────
     getIR: () => load('corp_ir.json', {
-      company: { name: 'Thamthaen Public Company Limited', ticker: 'OTAI', market: 'MAI (planned)', founded: '2024', hq: 'Bangkok, Thailand', business: 'AI Content Generation Platform — Global' },
+      company: { name: 'Thamthaen Public Company Limited', ticker: 'TT', market: 'MAI (planned)', founded: '2024', hq: 'Bangkok, Thailand', business: 'AI Content Generation Platform — Global' },
       financials: {
         fiscal_year: '2025',
         revenue_thb: 0,

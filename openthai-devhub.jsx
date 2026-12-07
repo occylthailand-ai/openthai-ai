@@ -47,7 +47,7 @@ const css = `
 ═══════════════════════════════════════════════ */
 const REPOS = [
   { name:"openthai-platform",   lang:"TypeScript", stars:142, forks:28, issues:7,  prs:3,  branch:"main",  lastPush:"2 ชม.", status:"passing", size:"48.2 MB", desc:"Smart-e Super App — Core Platform" },
-  { name:"otai-smart-contract", lang:"Solidity",   stars:89,  forks:15, issues:2,  prs:1,  branch:"main",  lastPush:"1 วัน", status:"passing", size:"3.1 MB",  desc:"OTAI Token & DeFi Smart Contracts" },
+  { name:"tt-smart-contract", lang:"Solidity",   stars:89,  forks:15, issues:2,  prs:1,  branch:"main",  lastPush:"1 วัน", status:"passing", size:"3.1 MB",  desc:"TT Token & DeFi Smart Contracts" },
   { name:"openthai-ai-engine",  lang:"Python",     stars:210, forks:41, issues:12, prs:5,  branch:"dev",   lastPush:"4 ชม.", status:"failing", size:"128 MB",  desc:"AI Studio Backend — Claude Integration" },
   { name:"affiliate-service",   lang:"Go",         stars:56,  forks:9,  issues:1,  prs:2,  branch:"main",  lastPush:"3 วัน", status:"passing", size:"8.7 MB",  desc:"Performance Affiliate Microservice" },
   { name:"openthai-mobile",     lang:"React Native",stars:178,forks:33, issues:9,  prs:4,  branch:"v2",    lastPush:"6 ชม.", status:"pending", size:"224 MB",  desc:"iOS & Android App" },
@@ -55,14 +55,14 @@ const REPOS = [
 
 const COMMITS = [
   { hash:"a3f92c1", msg:"feat: เพิ่ม Affiliate 2-tier Performance system",       author:"daniel-chou",  time:"2 ชม.",   branch:"main",  status:"verified" },
-  { hash:"b8d471e", msg:"fix: แก้ไข OTAI price feed delay ใน FinChain",          author:"dev-ot01",     time:"5 ชม.",   branch:"main",  status:"verified" },
+  { hash:"b8d471e", msg:"fix: แก้ไข TT price feed delay ใน FinChain",          author:"dev-ot01",     time:"5 ชม.",   branch:"main",  status:"verified" },
   { hash:"c2a180f", msg:"chore: update Claude API to sonnet-4-20250514",          author:"daniel-chou",  time:"1 วัน",   branch:"main",  status:"verified" },
   { hash:"d9b334a", msg:"feat: Digital Baht e-CBDC integration draft",            author:"dev-ot02",     time:"2 วัน",   branch:"dev",   status:"pending"  },
   { hash:"e5c891b", msg:"security: เพิ่ม MFA enforcement สำหรับ withdrawal",      author:"sec-ot01",     time:"3 วัน",   branch:"main",  status:"verified" },
 ];
 
 const ISSUES = [
-  { id:47, title:"OTAI Staking APY ไม่แสดงผลถูกต้องบน Mobile",          labels:["bug","mobile"],       priority:"high",   assignee:"dev-ot01",  status:"open",   comments:3 },
+  { id:47, title:"TT Staking APY ไม่แสดงผลถูกต้องบน Mobile",          labels:["bug","mobile"],       priority:"high",   assignee:"dev-ot01",  status:"open",   comments:3 },
   { id:48, title:"เพิ่ม QR Code สำหรับ PromptPay ใน Wallet module",      labels:["enhancement"],        priority:"medium", assignee:"dev-ot02",  status:"open",   comments:1 },
   { id:49, title:"AI Studio: รองรับ streaming response",                  labels:["ai","enhancement"],   priority:"high",   assignee:"daniel-chou",status:"open", comments:7 },
   { id:50, title:"PDPA Consent banner ภาษาจีน",                          labels:["i18n","compliance"],  priority:"medium", assignee:"dev-ot03",  status:"closed", comments:2 },
@@ -71,7 +71,7 @@ const ISSUES = [
 
 const PRS = [
   { id:38, title:"feat: Ruflow CI/CD integration",              author:"daniel-chou",  base:"main",   head:"feat/ruflow",    status:"review",  checks:"3/4",  comments:2,   changed:"+412 -38" },
-  { id:39, title:"fix: Fix OTAI burn mechanism calculation",    author:"dev-ot01",     base:"main",   head:"fix/burn-calc",  status:"review",  checks:"4/4",  comments:5,   changed:"+28 -14"  },
+  { id:39, title:"fix: Fix TT burn mechanism calculation",    author:"dev-ot01",     base:"main",   head:"fix/burn-calc",  status:"review",  checks:"4/4",  comments:5,   changed:"+28 -14"  },
   { id:40, title:"feat: GitHub + Reflow + Workflow DevHub",     author:"daniel-chou",  base:"main",   head:"feat/devhub",    status:"draft",   checks:"2/4",  comments:0,   changed:"+1,842 -0" },
   { id:41, title:"docs: White Paper v2 สำหรับกระทรวงพาณิชย์",  author:"daniel-chou",  base:"main",   head:"docs/whitepaper",status:"approved",checks:"4/4",  comments:1,   changed:"+840 -120" },
 ];
@@ -91,7 +91,7 @@ const PIPELINES = [
     env:"production", commit:"a3f92c1", time:"5 นาที",
   },
   {
-    name:"otai-smart-contract", branch:"main", trigger:"push", duration:"2m 08s",
+    name:"tt-smart-contract", branch:"main", trigger:"push", duration:"2m 08s",
     stages:[
       { name:"Install",   status:"success", dur:"30s" },
       { name:"Compile",   status:"success", dur:"48s" },
@@ -135,7 +135,7 @@ const WORKFLOWS = [
       { id:"t1", type:"trigger", label:"Cron Trigger",      x:60,  y:120, color:G.purple },
       { id:"n1", type:"action",  label:"Calculate Commission",x:220,y:60,  color:G.gold  },
       { id:"n2", type:"action",  label:"Validate Wallets",  x:220, y:180, color:G.cyan   },
-      { id:"n3", type:"action",  label:"Send USDT/OTAI/THB",x:400, y:120, color:G.green  },
+      { id:"n3", type:"action",  label:"Send USDT/TT/THB",x:400, y:120, color:G.green  },
       { id:"n4", type:"notify",  label:"Email + LINE",      x:570, y:120, color:G.pink   },
     ],
     edges:[["t1","n1"],["t1","n2"],["n1","n3"],["n2","n3"],["n3","n4"]]
@@ -170,7 +170,7 @@ const COMPONENTS = [
   { name:"StatCard",      preview:"฿284,500", category:"Finance",  used:12 },
   { name:"BarChart",      preview:"📊",        category:"Charts",   used:8  },
   { name:"TierCard",      preview:"🌱 Affiliate",category:"Affiliate",used:4},
-  { name:"TokenBadge",    preview:"◈ OTAI",   category:"Token",    used:15 },
+  { name:"TokenBadge",    preview:"◈ TT",   category:"Token",    used:15 },
   { name:"PipelineStep",  preview:"✅ Build",  category:"DevOps",   used:7  },
   { name:"WorkflowNode",  preview:"⬡ Action", category:"Workflow", used:6  },
 ];
@@ -553,7 +553,7 @@ const ReflowTab = () => {
             ))}
           </div>
           <div style={{ marginTop:14, display:"flex", gap:6, flexWrap:"wrap" }}>
-            {["Thamthaen","OTAI","DeFi","PDPA","GitHub","Ruflow","Reflow","Workflow"].map(t => <Tag key={t} label={t} />)}
+            {["Thamthaen","TT","DeFi","PDPA","GitHub","Ruflow","Reflow","Workflow"].map(t => <Tag key={t} label={t} />)}
           </div>
           <div style={{ marginTop:14, display:"flex", gap:10 }}>
             {[G.gold,G.cyan,G.green,G.purple,G.pink,G.orange].map((c,i) => (
@@ -571,7 +571,7 @@ const ReflowTab = () => {
 /* ═══════════════════════════════════════════════
    MAIN DEV HUB
 ═══════════════════════════════════════════════ */
-const TICKER = ["BTC ฿3,180,000 ↑2.3%","ETH ฿112,400 ↓1.1%","OTAI ฿4.85 ↑8.8%","BTC ฿3,180,000 ↑2.3%","ETH ฿112,400 ↓1.1%","OTAI ฿4.85 ↑8.8%"];
+const TICKER = ["BTC ฿3,180,000 ↑2.3%","ETH ฿112,400 ↓1.1%","TT ฿4.85 ↑8.8%","BTC ฿3,180,000 ↑2.3%","ETH ฿112,400 ↓1.1%","TT ฿4.85 ↑8.8%"];
 const NAV_MAIN = [
   { id:"overview", icon:"🏠", label:"Overview" },
   { id:"github",   icon:"⑂",  label:"GitHub" },
