@@ -8,6 +8,8 @@
 
 ## ไฟล์/โฟลเดอร์ที่ **ใช้งานจริง** (อย่าลบ)
 
+ชื่อไฟล์ด้านล่างที่เป็นชื่อเดิม (เช่น `ปรากฏการณ์-OpenThaiAi.md`, `00-openthaiai-master-blueprint.md`, `OpenThaiAI_Master_Dossier.md`) คงไว้เพราะเป็น path จริง — ไม่ได้เปลี่ยนชื่อไฟล์
+
 ```
 openthai-ai/          โค้ดและ docs หลัก
 openthai-ai-repo/     corpus + mirror

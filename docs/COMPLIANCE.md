@@ -47,7 +47,7 @@ def check_non_mlm_compliance(affiliate_id: str, commission_chain: list) -> bool:
 
 - KYC ทุก user ก่อน transaction เกิน 15,000 บาท (AMLO requirement)
 - PDPA: เก็บ consent ก่อนประมวลผลข้อมูลส่วนบุคคลทุกครั้ง
-- OTAI Token: ต้องผ่าน SEC Thailand consultation ก่อน public offering
+- TT Token: ต้องผ่าน SEC Thailand consultation ก่อน public offering
 - FinTech License: ยื่นขอ e-Payment License กับ BOT ก่อนเปิด Noti Pay
 
 ## 5. Data Privacy (PDPA Thailand)
@@ -65,7 +65,7 @@ def check_non_mlm_compliance(affiliate_id: str, commission_chain: list) -> bool:
 - [ ] Non-MLM Legal Opinion จาก Law Firm
 - [ ] PDPA Compliance Audit
 - [ ] FinTech/e-Payment License (BOT)
-- [ ] OTAI Token SEC Consultation
+- [ ] TT Token SEC Consultation
 - [ ] Terms of Service (TH/CN/EN)
 - [ ] Privacy Policy (TH/CN/EN)
 - [ ] Affiliate Agreement Template

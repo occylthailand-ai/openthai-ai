@@ -5,31 +5,31 @@ const PORTFOLIO = [
   { symbol:"BTC",  name:"Bitcoin",       amount:0.4821,  price:3180000, change:+2.34, color:"#f7931a" },
   { symbol:"ETH",  name:"Ethereum",      amount:3.142,   price:112400,  change:-1.12, color:"#627eea" },
   { symbol:"USDT", name:"Tether",        amount:7820.44, price:36.2,    change:+0.01, color:"#26a17b" },
-  { symbol:"OTAI", name:"Thamthaen Token",amount:12500,   price:4.85,    change:+8.77, color:"#d4a017" },
+  { symbol:"TT", name:"Thamthaen Token",amount:12500,   price:4.85,    change:+8.77, color:"#d4a017" },
   { symbol:"BNB",  name:"BNB Chain",     amount:12.5,    price:19800,   change:+3.21, color:"#f3ba2f" },
 ];
 const TX_HISTORY = [
   { hash:"0xab12…f930", type:"รับ",   asset:"USDT",    amount:"+2,500",    thb:"+90,500",  time:"10 นาทีที่แล้ว", status:"success" },
   { hash:"0xcc47…a211", type:"โอน",   asset:"ETH",     amount:"-0.5",      thb:"-56,200",  time:"2 ชม.ที่แล้ว",   status:"success" },
   { hash:"0xde88…b302", type:"Swap",  asset:"BTC→ETH", amount:"0.05→1.42", thb:"≈159,000", time:"1 วันที่แล้ว",   status:"success" },
-  { hash:"0xff11…c901", type:"Stake", asset:"OTAI",    amount:"5,000",     thb:"+24,250",  time:"3 วันที่แล้ว",   status:"pending" },
+  { hash:"0xff11…c901", type:"Stake", asset:"TT",    amount:"5,000",     thb:"+24,250",  time:"3 วันที่แล้ว",   status:"pending" },
   { hash:"0x7b23…e440", type:"รับ",   asset:"BNB",     amount:"+3.0",      thb:"+59,400",  time:"5 วันที่แล้ว",   status:"success" },
 ];
 const DEFI_POOLS = [
-  { name:"BTC/USDT LP",  apy:"12.4%", tvl:"₿ 2.4M",  myStake:"₿ 0.2",  reward:"OTAI", badge:"HOT" },
-  { name:"ETH/THB LP",   apy:"8.7%",  tvl:"Ξ 850K",  myStake:"Ξ 1.0",  reward:"OTAI", badge:""    },
-  { name:"OTAI Staking", apy:"24.5%", tvl:"฿ 12M",   myStake:"12,500", reward:"OTAI", badge:"NEW" },
+  { name:"BTC/USDT LP",  apy:"12.4%", tvl:"₿ 2.4M",  myStake:"₿ 0.2",  reward:"TT", badge:"HOT" },
+  { name:"ETH/THB LP",   apy:"8.7%",  tvl:"Ξ 850K",  myStake:"Ξ 1.0",  reward:"TT", badge:""    },
+  { name:"TT Staking", apy:"24.5%", tvl:"฿ 12M",   myStake:"12,500", reward:"TT", badge:"NEW" },
   { name:"THB Yield",    apy:"5.2%",  tvl:"฿ 450M",  myStake:"฿ 50K",  reward:"THB+", badge:""    },
 ];
 
 /* ── AFFILIATE DATA ── */
-const AFF_CODE = "OTAI-3F9A-D4E2";
-const AFF_LINK = "https://openthai.ai/ref/OTAI-3F9A-D4E2";
+const AFF_CODE = "TT-3F9A-D4E2";
+const AFF_LINK = "https://openthai.ai/ref/TT-3F9A-D4E2";
 const AFF_TIERS = [
-  { tier:"Bronze",  icon:"🥉", minRef:0,   comm:"5%",  bonus:"0 OTAI",    color:"#cd7f32", myTier:false },
-  { tier:"Silver",  icon:"🥈", minRef:10,  comm:"8%",  bonus:"500 OTAI",  color:"#c0c0c0", myTier:false },
-  { tier:"Gold",    icon:"🥇", minRef:50,  comm:"12%", bonus:"2,000 OTAI",color:"#d4a017", myTier:true  },
-  { tier:"Platinum",icon:"💎", minRef:200, comm:"18%", bonus:"10K OTAI",  color:"#7fffff", myTier:false },
+  { tier:"Bronze",  icon:"🥉", minRef:0,   comm:"5%",  bonus:"0 TT",    color:"#cd7f32", myTier:false },
+  { tier:"Silver",  icon:"🥈", minRef:10,  comm:"8%",  bonus:"500 TT",  color:"#c0c0c0", myTier:false },
+  { tier:"Gold",    icon:"🥇", minRef:50,  comm:"12%", bonus:"2,000 TT",color:"#d4a017", myTier:true  },
+  { tier:"Platinum",icon:"💎", minRef:200, comm:"18%", bonus:"10K TT",  color:"#7fffff", myTier:false },
 ];
 const AFF_EARN = [
   { mo:"ม.ค.", v:4200 },{ mo:"ก.พ.", v:6800 },{ mo:"มี.ค.", v:5100 },
@@ -44,7 +44,7 @@ const AFF_NET = [
 ];
 const AFF_PAYOUTS = [
   { date:"01 พ.ค. 2026", amount:"฿12,750", asset:"USDT", tx:"0xpay…a1f2", status:"paid"    },
-  { date:"01 เม.ย. 2026", amount:"฿9,400",  asset:"OTAI", tx:"0xpay…b3c4", status:"paid"    },
+  { date:"01 เม.ย. 2026", amount:"฿9,400",  asset:"TT", tx:"0xpay…b3c4", status:"paid"    },
   { date:"01 มิ.ย. 2026", amount:"฿14,200", asset:"USDT", tx:"—",          status:"pending" },
 ];
 
@@ -149,7 +149,7 @@ export default function App() {
           </div>
         </div>
         <div style={{display:"flex",gap:16,alignItems:"center"}}>
-          {[{s:"BTC",v:px.btc},{s:"ETH",v:px.eth},{s:"OTAI",v:px.otai}].map(t=>(
+          {[{s:"BTC",v:px.btc},{s:"ETH",v:px.eth},{s:"TT",v:px.otai}].map(t=>(
             <div key={t.s} style={{textAlign:"center"}}>
               <div style={{fontSize:8,color:"#2a7a5a",letterSpacing:1}}>{t.s}/THB</div>
               <div className="mono" style={{fontSize:11,color:"#00ff88"}}>฿{fmt(Math.round(t.v))}</div>
@@ -263,7 +263,7 @@ export default function App() {
                 {[
                   {l:"THB สด",      v:`฿${fmt(WALLET.thb)}`,  s:"PromptPay Ready",  c:"#00ff88",icon:"💳"},
                   {l:"Yield รายวัน",v:"฿1,240",               s:"จาก DeFi Pools",  c:"#d4a017",icon:"⬡"},
-                  {l:"OTAI Token",  v:fmt(WALLET.otai),        s:"+8.77% วันนี้",   c:"#d4a017",icon:"✦"},
+                  {l:"TT Token",  v:fmt(WALLET.otai),        s:"+8.77% วันนี้",   c:"#d4a017",icon:"✦"},
                   {l:"Gas Fee",     v:"~฿0.18",                s:"BNB Chain",       c:"#627eea",icon:"⛽"},
                 ].map((s,i)=>(
                   <div key={i} style={{...card,padding:"12px 14px"}}>
@@ -443,7 +443,7 @@ export default function App() {
 
                   <div style={{padding:"9px",borderTop:"1px solid rgba(212,160,23,.1)"}}>
                     <button className="abtn" style={{width:"100%",padding:"8px",borderRadius:8,fontSize:11,background:"linear-gradient(135deg,rgba(212,160,23,.18),rgba(212,160,23,.08))",border:"1px solid rgba(212,160,23,.38)",color:"#d4a017"}}>
-                      💸 ถอนรายได้ → USDT / OTAI
+                      💸 ถอนรายได้ → USDT / TT
                     </button>
                   </div>
                 </div>
@@ -505,7 +505,7 @@ export default function App() {
                         <div style={{fontSize:8,color:"#2a7a5a",marginBottom:3}}>{lbl}</div>
                         <div style={{display:"flex",gap:6}}>
                           <select value={val} onChange={e=>set(e.target.value)} style={{flex:1,padding:"7px 9px",borderRadius:7,fontSize:11,background:"#07101f",border:"1px solid rgba(0,255,136,.2)",color:"#c9d6e8",fontFamily:"inherit"}}>
-                            {["BTC","ETH","USDT","OTAI","BNB"].map(s=><option key={s}>{s}</option>)}
+                            {["BTC","ETH","USDT","TT","BNB"].map(s=><option key={s}>{s}</option>)}
                           </select>
                           {idx===0 && <input value={swapAmt} onChange={e=>setSwapAmt(e.target.value)} placeholder="จำนวน" style={{flex:1.3,padding:"7px 9px",borderRadius:7,fontSize:11,background:"#07101f",border:"1px solid rgba(0,255,136,.2)",color:"#00ff88",fontFamily:"'Share Tech Mono',monospace"}}/>}
                           {idx===1 && <div style={{flex:1.3,padding:"7px 9px",borderRadius:7,background:"rgba(0,255,136,.04)",border:"1px solid rgba(0,255,136,.1)",fontSize:11,color:"#00ff88",fontFamily:"'Share Tech Mono',monospace"}}>{swapAmt?(parseFloat(swapAmt)*31800/1000).toFixed(4):"0.0000"}</div>}
@@ -561,7 +561,7 @@ export default function App() {
                   </div>
                 ))}
                 <select value={sendAsset} onChange={e=>setSendAsset(e.target.value)} style={{width:"100%",padding:"7px 9px",borderRadius:7,fontSize:11,background:"#07101f",border:"1px solid rgba(0,255,136,.2)",color:"#c9d6e8",fontFamily:"inherit",marginBottom:9}}>
-                  {["USDT","BTC","ETH","OTAI","BNB"].map(s=><option key={s}>{s}</option>)}
+                  {["USDT","BTC","ETH","TT","BNB"].map(s=><option key={s}>{s}</option>)}
                 </select>
                 <div style={{padding:"6px 8px",background:"rgba(255,68,102,.06)",borderRadius:5,fontSize:8,color:"#ff4466",marginBottom:9}}>⚠️ ตรวจสอบที่อยู่ก่อนส่ง — ธุรกรรม Blockchain ย้อนกลับไม่ได้</div>
                 <button className="btn" style={{width:"100%",padding:"8px",borderRadius:7,fontSize:11,background:"linear-gradient(135deg,#4d0015,#660020)",border:"1px solid rgba(255,68,102,.4)",color:"#ff4466"}}>ยืนยันการโอน →</button>
@@ -626,7 +626,7 @@ export default function App() {
                 </div>
               </div>
               <div style={{display:"flex",gap:4,marginBottom:9,flexWrap:"wrap"}}>
-                {["วิเคราะห์พอร์ตโฟลิโอของฉัน","ความเสี่ยง Stake OTAI?","เปรียบเทียบ DeFi vs ธนาคาร","แนวโน้ม BTC/THB 30 วัน","อธิบาย Smart Contract","กลยุทธ์เพิ่มรายได้ Affiliate"].map((p,i)=>(
+                {["วิเคราะห์พอร์ตโฟลิโอของฉัน","ความเสี่ยง Stake TT?","เปรียบเทียบ DeFi vs ธนาคาร","แนวโน้ม BTC/THB 30 วัน","อธิบาย Smart Contract","กลยุทธ์เพิ่มรายได้ Affiliate"].map((p,i)=>(
                   <button key={i} onClick={()=>ask(p)} style={{padding:"3px 8px",borderRadius:5,fontSize:8.5,cursor:"pointer",background:"rgba(212,160,23,.07)",border:"1px solid rgba(212,160,23,.2)",color:"#d4a017",fontFamily:"inherit"}}>{p}</button>
                 ))}
               </div>

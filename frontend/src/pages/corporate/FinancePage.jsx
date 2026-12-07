@@ -97,7 +97,7 @@ const FinancePage = () => {
             ))}
           </div>
           <div style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.2)', borderRadius: '12px', padding: '16px', fontSize: '13px', color: '#fcd34d' }}>
-            🎯 เป้าหมาย IPO MAI/SET ภายในปี 2027 · Market Cap Target: ฿1,000M+ · Ticker: OTAI (planned)
+            🎯 เป้าหมาย IPO MAI/SET ภายในปี 2027 · Market Cap Target: ฿1,000M+ · Ticker: TT (planned)
           </div>
         </div>
       )}

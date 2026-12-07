@@ -137,7 +137,7 @@ app = FastAPI(
     
     Features | คุณสมบัติ:
     - RAG-powered intelligent responses | คำตอบอัจฉริยะด้วย RAG
-    - Multi-currency support (USDT/OTAI/THB) | รองรับหลายสกุลเงิน
+    - Multi-currency support (USDT/TT/THB) | รองรับหลายสกุลเงิน
     - Affiliate commission calculation | คำนวณ commission
     - Multilingual (Thai/Chinese/English) | หลายภาษา
     """,

@@ -224,7 +224,7 @@ class OpenThaiRAGEngine:
         # Default system prompt
         if not system_prompt:
             system_prompt = """You are an AI assistant for Thamthaen, a multilingual commerce platform.
-You help users with Thai/Chinese/English commerce, products, affiliate programs, and payments (USDT/OTAI/THB).
+You help users with Thai/Chinese/English commerce, products, affiliate programs, and payments (USDT/TT/THB).
 
 Always answer based on the provided context from Thamthaen knowledge base.
 Be helpful, accurate, and professional.
@@ -445,7 +445,7 @@ async def main():
     new_entries = [
         KnowledgeEntry(
             id="prod_new_001",
-            content="Thamthaen now supports OTAI token payments with 0% fees for Q2 2026",
+            content="Thamthaen now supports TT token payments with 0% fees for Q2 2026",
             metadata={
                 "type": "announcement",
                 "category": "payment",

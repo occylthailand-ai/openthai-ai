@@ -1,19 +1,21 @@
-# OTAI Token — Tokenomics Draft v0.1
+# TT Token — Tokenomics Draft v0.1
+
+> ตัวย่อของแบรนด์ ทำแทน (Thamthaen) คือ **TT** (เดิมใช้ OTAI)
 # Blockchain/Web3 Guild · ต้องผ่าน Legal Review ก่อน Deploy
 
 ## Token Overview
 | Property | Value |
 |----------|-------|
 | Name | Thamthaen Token |
-| Symbol | OTAI |
+| Symbol | TT |
 | Network | Ethereum / BNB Chain (TBD — pending Legal) |
 | Standard | ERC-20 / BEP-20 |
-| Total Supply | 1,000,000,000 OTAI |
+| Total Supply | 1,000,000,000 TT |
 | Decimals | 18 |
 
 ## การกระจาย Token (Distribution)
 
-| Allocation | % | จำนวน OTAI | Vesting |
+| Allocation | % | จำนวน TT | Vesting |
 |-----------|---|-----------|---------|
 | Community & Ecosystem | 40% | 400,000,000 | Linear 4 ปี |
 | Team & Founders | 20% | 200,000,000 | Cliff 1 ปี + Linear 3 ปี |
@@ -22,11 +24,11 @@
 | Reserve / Treasury | 10% | 100,000,000 | Multisig — 3/5 signatures |
 
 ## Use Cases
-1. **Platform Fee Discount** — ชำระ fee ด้วย OTAI ลด 20%
-2. **Affiliate Reward** — จ่าย commission ส่วนหนึ่งเป็น OTAI
-3. **Governance** — Vote on platform decisions (1 OTAI = 1 vote)
-4. **Staking** — Lock OTAI เพื่อรับ APY จาก platform revenue
-5. **Access** — Premium features ต้อง hold OTAI ขั้นต่ำ
+1. **Platform Fee Discount** — ชำระ fee ด้วย TT ลด 20%
+2. **Affiliate Reward** — จ่าย commission ส่วนหนึ่งเป็น TT
+3. **Governance** — Vote on platform decisions (1 TT = 1 vote)
+4. **Staking** — Lock TT เพื่อรับ APY จาก platform revenue
+5. **Access** — Premium features ต้อง hold TT ขั้นต่ำ
 
 ## Smart Contract Requirements
 - [ ] ERC-20 standard implementation

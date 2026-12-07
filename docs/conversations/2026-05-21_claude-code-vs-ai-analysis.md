@@ -49,7 +49,7 @@
 
 2. **Enterprise Architecture**
    - Affiliate system ที่มี multi-tier referral
-   - Payment integration (USDT, OTAI, THB)
+   - Payment integration (USDT, TT (เดิม OTAI), THB)
    - Complex dashboard modules
 
 3. **MCP Integration**

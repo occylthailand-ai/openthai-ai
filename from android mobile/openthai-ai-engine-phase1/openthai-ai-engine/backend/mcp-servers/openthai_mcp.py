@@ -9,7 +9,7 @@ Features:
 - Product catalog search | ค้นหาสินค้า
 - Affiliate commission calculation | คำนวณ commission
 - Analytics and insights | วิเคราะห์และข้อมูลเชิงลึก
-- Multi-currency support (USDT, OTAI, THB) | รองรับหลายสกุลเงิน
+- Multi-currency support (USDT, TT, THB) | รองรับหลายสกุลเงิน
 
 Author: Thamthaen Team
 Date: May 21, 2026
@@ -31,7 +31,7 @@ class Market(str, Enum):
 class Currency(str, Enum):
     """Supported currencies | สกุลเงินที่รองรับ"""
     USDT = "USDT"
-    OTAI = "OTAI"
+    TT = "TT"
     THB = "THB"
 
 
@@ -92,11 +92,11 @@ class OpenThaiMCPServer:
         # อัตราแลกเปลี่ยน (จำลอง - ควรดึงจาก API)
         self.exchange_rates = {
             "USDT_TO_THB": 35.50,
-            "OTAI_TO_THB": 10.00,
+            "TT_TO_THB": 10.00,
             "THB_TO_USDT": 1 / 35.50,
-            "THB_TO_OTAI": 1 / 10.00,
-            "USDT_TO_OTAI": 35.50 / 10.00,
-            "OTAI_TO_USDT": 10.00 / 35.50
+            "THB_TO_TT": 1 / 10.00,
+            "USDT_TO_TT": 35.50 / 10.00,
+            "TT_TO_USDT": 10.00 / 35.50
         }
     
     # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -349,7 +349,7 @@ class OpenThaiMCPServer:
             "by_currency": {
                 "THB": {"amount": 850000.00, "percentage": 68.0},
                 "USDT": {"amount": 300000.00, "percentage": 24.0},
-                "OTAI": {"amount": 100000.00, "percentage": 8.0}
+                "TT": {"amount": 100000.00, "percentage": 8.0}
             },
             "by_market": {
                 "thai": {"sales": 700000.00, "percentage": 56.0},
@@ -477,7 +477,7 @@ class OpenThaiMCPServer:
                         },
                         "target_currency": {
                             "type": "string",
-                            "enum": ["USDT", "OTAI", "THB"],
+                            "enum": ["USDT", "TT", "THB"],
                             "description": "Convert to currency"
                         }
                     },
@@ -511,8 +511,8 @@ class OpenThaiMCPServer:
             },
             {
                 "name": "convert_currency",
-                "description": "Convert between USDT, OTAI, and THB currencies",
-                "description_th": "แปลงระหว่างสกุลเงิน USDT, OTAI และ THB",
+                "description": "Convert between USDT, TT, and THB currencies",
+                "description_th": "แปลงระหว่างสกุลเงิน USDT, TT และ THB",
                 "input_schema": {
                     "type": "object",
                     "properties": {
@@ -522,12 +522,12 @@ class OpenThaiMCPServer:
                         },
                         "from_currency": {
                             "type": "string",
-                            "enum": ["USDT", "OTAI", "THB"],
+                            "enum": ["USDT", "TT", "THB"],
                             "description": "Source currency"
                         },
                         "to_currency": {
                             "type": "string",
-                            "enum": ["USDT", "OTAI", "THB"],
+                            "enum": ["USDT", "TT", "THB"],
                             "description": "Target currency"
                         }
                     },

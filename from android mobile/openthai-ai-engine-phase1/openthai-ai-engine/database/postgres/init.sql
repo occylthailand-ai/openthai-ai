@@ -121,7 +121,7 @@ CREATE TABLE IF NOT EXISTS transactions (
     
     -- Status | สถานะ
     status VARCHAR(50) DEFAULT 'pending',  -- pending, completed, refunded, cancelled
-    payment_method VARCHAR(50),  -- USDT, OTAI, THB
+    payment_method VARCHAR(50),  -- USDT, TT, THB
     payment_gateway_ref VARCHAR(255),
     
     -- Metadata | ข้อมูลเมตา
@@ -245,10 +245,10 @@ CREATE INDEX idx_exchange_rates_valid ON exchange_rates(valid_from DESC);
 INSERT INTO exchange_rates (from_currency, to_currency, rate, source) VALUES
     ('USDT', 'THB', 35.50, 'manual'),
     ('THB', 'USDT', 0.02817, 'manual'),
-    ('OTAI', 'THB', 10.00, 'manual'),
-    ('THB', 'OTAI', 0.10, 'manual'),
-    ('USDT', 'OTAI', 3.55, 'manual'),
-    ('OTAI', 'USDT', 0.2817, 'manual');
+    ('TT', 'THB', 10.00, 'manual'),
+    ('THB', 'TT', 0.10, 'manual'),
+    ('USDT', 'TT', 3.55, 'manual'),
+    ('TT', 'USDT', 0.2817, 'manual');
 
 -- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 -- AFFILIATE PAYOUTS | การจ่าย commission
@@ -263,7 +263,7 @@ CREATE TABLE IF NOT EXISTS affiliate_payouts (
     
     -- Amount | จำนวนเงิน
     amount DECIMAL(15, 2) NOT NULL,
-    currency VARCHAR(10) NOT NULL,  -- USDT, OTAI, THB
+    currency VARCHAR(10) NOT NULL,  -- USDT, TT, THB
     
     -- Source transactions | ธุรกรรมต้นทาง
     transaction_ids UUID[],
@@ -323,7 +323,7 @@ CREATE TABLE IF NOT EXISTS system_config (
 INSERT INTO system_config (key, value, description) VALUES
     ('default_commission_tier1', '10.0', 'Default tier 1 commission rate (%)'),
     ('default_commission_tier2', '5.0', 'Default tier 2 commission rate (%)'),
-    ('min_payout_amount', '{"USDT": 10, "OTAI": 100, "THB": 500}', 'Minimum payout amounts'),
+    ('min_payout_amount', '{"USDT": 10, "TT": 100, "THB": 500}', 'Minimum payout amounts'),
     ('ai_default_model', '"claude-sonnet-4-20250514"', 'Default Claude model'),
     ('rag_max_context_entries', '10', 'Maximum context entries for RAG'),
     ('cache_ttl_seconds', '3600', 'Default cache TTL (1 hour)');
