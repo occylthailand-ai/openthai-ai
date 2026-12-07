@@ -30,7 +30,16 @@ const OCCASIONS = [
 ];
 
 export function isGiftIntent(text) {
-  return GIFT_INTENT.test(String(text || ''));
+  const t = String(text || '');
+  if (GIFT_INTENT.test(t)) return true;
+  // Follow-ups after "ขอข้อมูลเพิ่มอีกนิดครับ" often omit gift keywords.
+  // Budget plus an occasion, or budget plus a strict "ให้<recipient>" match,
+  // is enough to stay in the gift flow. Loose recipient matches are not
+  // (e.g. "แม่ให้เงิน 500 บาท" must stay out of gift intent).
+  const { budget, occasion } = parseGiftRequest(t);
+  if (budget == null) return false;
+  if (occasion != null) return true;
+  return new RegExp('ให้\\s*(' + RECIPIENTS.join('|') + ')').test(t);
 }
 
 export function parseGiftRequest(text) {
