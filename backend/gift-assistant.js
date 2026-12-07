@@ -5,11 +5,14 @@
 
 const GIFT_INTENT = /ของขวัญ|ของฝาก|gift|เลือกของ|ซื้ออะไรให้|ให้อะไรดี/i;
 
-const RECIPIENTS = ['เพื่อนร่วมงาน', 'หัวหน้า', 'ลูกค้า', 'อาจารย์', 'ภรรยา', 'สามี', 'แฟน', 'เพื่อน',
-  'คุณแม่', 'คุณพ่อ', 'คุณยาย', 'คุณตา', 'คุณย่า', 'คุณปู่', 'แม่', 'พ่อ', 'ครู', 'หลาน', 'ลูก', 'พี่', 'น้อง',
-  'ยาย', 'ย่า', 'ปู่', 'ตา'];
+const RECIPIENTS = ['เพื่อนร่วมงาน', 'หัวหน้า', 'เจ้านาย', 'ลูกน้อง', 'ลูกค้า', 'อาจารย์', 'ภรรยา', 'สามี', 'แฟน', 'เพื่อน',
+  'คุณแม่', 'คุณพ่อ', 'คุณยาย', 'คุณตา', 'คุณย่า', 'คุณปู่', 'อาม่า', 'อากง', 'ผู้ใหญ่', 'ญาติ',
+  'แม่', 'พ่อ', 'ครู', 'หลาน', 'ลูก', 'พี่', 'น้อง', 'ป้า', 'ลุง', 'น้า', 'ยาย', 'ย่า', 'ปู่', 'ตา'];
+// Short words that start other common words after "ให้" (e.g. "ให้ตามงบ").
+const RECIPIENT_NOT_NEXT = { 'ตา': '(?!ม|ย|ร)', 'ป้า': '(?!ย)' };
+const RECIPIENT_RE = new RegExp('ให้\\s*(' + RECIPIENTS.map((r) => r + (RECIPIENT_NOT_NEXT[r] || '')).join('|') + ')');
 // Words safe to match anywhere (not common substrings of other Thai words).
-const RECIPIENTS_LOOSE = ['เพื่อนร่วมงาน', 'หัวหน้า', 'อาจารย์', 'ภรรยา', 'สามี', 'แฟน', 'เพื่อน', 'คุณแม่', 'คุณพ่อ', 'แม่', 'พ่อ'];
+const RECIPIENTS_LOOSE = ['เพื่อนร่วมงาน', 'หัวหน้า', 'เจ้านาย', 'ลูกน้อง', 'อาจารย์', 'ภรรยา', 'สามี', 'แฟน', 'เพื่อน', 'อาม่า', 'อากง', 'คุณแม่', 'คุณพ่อ', 'แม่', 'พ่อ'];
 
 const OCCASIONS = [
   ['ปีใหม่', /ปีใหม่|new ?year|จับฉลาก|จับสลาก/i],
@@ -41,13 +44,13 @@ export function isGiftIntent(text) {
   if (budget == null) return false;
   const { occasion } = parseGiftRequest(t);
   if (occasion != null && occasion !== 'ขอบคุณ') return true;
-  return new RegExp('ให้\\s*(' + RECIPIENTS.join('|') + ')').test(t);
+  return RECIPIENT_RE.test(t);
 }
 
 export function parseGiftRequest(text) {
   const t = String(text || '');
   let recipient = null;
-  const m = t.match(new RegExp('ให้\\s*(' + RECIPIENTS.join('|') + ')'));
+  const m = t.match(RECIPIENT_RE);
   if (m) recipient = m[1].replace(/^คุณ/, '');
   else {
     const loose = RECIPIENTS_LOOSE.find((r) => t.includes(r));
