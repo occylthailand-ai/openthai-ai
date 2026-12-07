@@ -4,6 +4,20 @@ import assert from 'node:assert/strict';
 import { isGiftIntent, parseGiftRequest, giftReply, ratingQuickReply, parseRatingPostback } from '../../gift-assistant.js';
 
 describe('LINE gift assistant', () => {
+  it('recognizes Chinese New Year and family/work recipients, and ignores ให้ตาม/ให้ป้าย', () => {
+    assert.deepEqual(parseGiftRequest('ของขวัญตรุษจีนให้อาม่า งบ 1,000 บาท'), { recipient: 'อาม่า', budget: 1000, occasion: 'ตรุษจีน' });
+    assert.equal(parseGiftRequest('ของขวัญตรุษจีนให้อากง งบ 800').recipient, 'อากง');
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้ลูกน้อง งบ 300 บาท').recipient, 'ลูกน้อง');
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้เจ้านาย งบ 1500 บาท').recipient, 'เจ้านาย');
+    assert.equal(parseGiftRequest('ของฝากให้ป้า งบ 500 บาท').recipient, 'ป้า');
+    assert.equal(parseGiftRequest('ของขวัญวันเกิดให้ลุง งบ 700 บาท').recipient, 'ลุง');
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้ผู้ใหญ่ งบ 1000 บาท').recipient, 'ผู้ใหญ่');
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้ตา งบ 500 บาท').recipient, 'ตา');
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ งบ 500 ช่วยแนะนำให้ตามงบ').recipient, null);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ งบ 500 ช่วยทำให้ป้ายสวยๆ').recipient, null);
+    assert.equal(isGiftIntent('ให้อาม่า 1000 บาท ตรุษจีน'), true);
+    assert.equal(giftReply('ของขวัญตรุษจีนให้อาม่า งบ 1,000 บาท').kind, 'ideas');
+  });
   it('detects gift intent and ignores other text', () => {
     assert.equal(isGiftIntent('อยากได้ไอเดียของขวัญ'), true);
     assert.equal(isGiftIntent('สวัสดีครับ'), false);
