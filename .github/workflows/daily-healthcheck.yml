@@ -49,7 +49,7 @@ jobs:
       - name: Check live site is reachable
         id: site_check
         run: |
-          URL="https://openthaiai.com"   # แก้ตรงนี้ให้เป็น URL จริงของคุณ
+          URL="https://openthaiai.com"   # domain not owned/changed; production is https://openthai-ai.vercel.app
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL" || echo "000")
           echo "http_status=$STATUS" >> "$GITHUB_OUTPUT"
           if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 400 ]; then

@@ -522,7 +522,7 @@ python tools/thai_eval_runner.py --limit 10          # รันแค่ 10 cas
 
     "7.7": {
         "wave": 7,
-        "desc": "Content Audit — ตรวจและแก้ตัวเลขลอยในหนังสือ ปรากฏการณ์-OpenThaiAi.md",
+        "desc": "Content Audit — ตรวจและแก้ตัวเลขลอยในหนังสือหลักของ ทำแทน (`ปรากฏการณ์-OpenThaiAi.md`)",
         "agent": "content-localization",
         "output": "docs/content-audit-floating-numbers.md",
         "prompt": """\

@@ -321,7 +321,7 @@ async def run_news_fetch() -> dict:
     all_new = []
 
     async with httpx.AsyncClient(
-        headers={"User-Agent": "OpenThaiAI-NewsBot/1.0 (+https://www.openthai-ai.com)"},
+        headers={"User-Agent": "Thamthaen-NewsBot/1.0 (+https://www.openthai-ai.com)"},
         timeout=float(_limits.get("timeout_news_feed", 30)),
     ) as client:
         tasks = [fetch_feed(f, client) for f in FEEDS]

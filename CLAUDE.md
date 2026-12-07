@@ -127,7 +127,7 @@ before touching that area:
 
 | ไฟล์ | เนื้อหา |
 |---|---|
-| `ปรากฏการณ์-OpenThaiAi.md` | หนังสือหลักของโครงการ ฉบับสมบูรณ์ |
+| `ปรากฏการณ์-OpenThaiAi.md` | หนังสือหลักของ ทำแทน ฉบับสมบูรณ์ (ชื่อไฟล์เดิม — ไม่ได้เปลี่ยน) |
 | `docs/TEAM-BACKLOG.md` | งานค้างของทุก Agent + สถานะ |
 | `MVP-AI-Income-Starter.md` | สเปก MVP ตัวแรก |
 | `.claude/agents/` | นิยามทีมงานทั้งหมด |

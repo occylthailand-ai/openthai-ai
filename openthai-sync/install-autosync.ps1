@@ -13,6 +13,7 @@ if (-not (Test-Path $ScriptPath)) {
     exit 1
 }
 
+# TaskName left unchanged so existing Windows Task Scheduler installs keep working.
 $TaskName = "OpenThaiAI-AutoSync"
 $Action   = New-ScheduledTaskAction -Execute "powershell.exe" `
             -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$ScriptPath`""

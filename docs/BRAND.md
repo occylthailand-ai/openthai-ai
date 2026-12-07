@@ -1,6 +1,6 @@
 # Brand — ทำแทน (Thamthaen)
 
-> แหล่งอ้างอิงหลักเรื่องชื่อและการวางตำแหน่ง (อัปเดต 6 ธ.ค. 2569 / 2026-12-06)
+> แหล่งอ้างอิงหลักเรื่องชื่อและการวางตำแหน่ง (อัปเดต 7 ธ.ค. 2569 / 2026-12-07)
 
 | หัวข้อ | ค่า |
 |---|---|
@@ -20,7 +20,10 @@
 - ชื่อ repo `openthai-ai`, ชื่อโปรเจกต์ Vercel, production URL `openthai-ai.vercel.app` และโดเมนจริง (`openthai-ai.com` ฯลฯ)
 - ชื่อ env var, ชื่อตาราง/คอลัมน์ใน DB, package name / import path, API routes (เช่น `/openthaiai`), logger names ใน Python
 - LINE OA `@117rouni`
-- ชื่อไฟล์/โฟลเดอร์เดิม (เช่น `OpenThaiAi-Website-index.html`, `from android mobile/openthai-*`) เพราะมีลิงก์อ้างถึง
+- ชื่อไฟล์/โฟลเดอร์เดิม (เช่น `OpenThaiAi-Website-index.html`, `from android mobile/openthai-*`, `ปรากฏการณ์-OpenThaiAi.md`, `docs/OpenThaiAi_Blueprint_P3.md`) เพราะมีลิงก์อ้างถึง
+- ชื่อ Windows scheduled task `OpenThaiAI-AutoSync` ใน `openthai-sync/install-autosync.ps1` (เครื่องที่ติดตั้งแล้วอ้างชื่อนี้อยู่)
+- รหัสเอกสาร `openthaiai-core-philosophy-v1` ใน `docs/ai-memory/` และ `n8n-workflows/load-core-philosophy.json` (n8n / memory id)
+- สตริงโดเมน `openthaiai.com` ใน `.github/workflows/daily-healthcheck.yml` (ยังไม่ได้เป็นเจ้าของหรือเปลี่ยนโดเมน; ไซต์จริงคือ `openthai-ai.vercel.app`)
 - ชื่อ CN ของใบรับรองใน `scripts/gen-certs.sh` และ fixture ของ xades-engine
 - `OpenThaiGPT` / OpenThai (NECTEC) คือผลิตภัณฑ์ของผู้อื่น ไม่ใช่ของเรา
 
