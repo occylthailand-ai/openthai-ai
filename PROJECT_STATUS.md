@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-08T09:01:55.998Z · branch `fix/gift-compound-budget` (1 commit(s) ahead of main)
+Generated: 2026-12-08T13:07:37.911Z · branch `fix/gift-occasion-day` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 390 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 391 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **14 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql
 
 ## Recent commits
-- 9360407 fix(line): add up Thai place-value budget chains and treat งบ 12.12 as campaign code (30 seconds ago)
-- 100d04b fix(line): read ร้อย/แสน/ล้าน budgets and ignore trailing calendar years (#131) (4 hours ago)
-- 0e9bd3e test(line): webhook gift-event insert path (mocked Supabase) + bare-amount/English gift parsing (#130) (8 hours ago)
-- db8c55b fix(line): recognize Chinese New Year and work gift recipients (#129) (12 hours ago)
-- 03f6ea1 fix(line): stop ordinary chat from being treated as gift intent (#128) (16 hours ago)
-- 00b7a22 fix(line): parse gift budgets with Thai digits, multipliers and ranges (#127) (20 hours ago)
-- 273c1cc fix(line): keep gift picker on short follow-ups without gift keywords (#126) (24 hours ago)
-- 3cbab9f feat(line): gift-picker KPI events + 👍/👎 rating + admin gift-kpi (#124) (28 hours ago)
+- 712fc3e fix(line): keep full budget before วันปีใหม่ / วันที่ and ignore bare trailing dates (31 seconds ago)
+- 97ff061 fix(line): add up Thai place-value budget chains and treat งบ 12.12 as campaign code (#132) (4 hours ago)
+- 100d04b fix(line): read ร้อย/แสน/ล้าน budgets and ignore trailing calendar years (#131) (8 hours ago)
+- 0e9bd3e test(line): webhook gift-event insert path (mocked Supabase) + bare-amount/English gift parsing (#130) (12 hours ago)
+- db8c55b fix(line): recognize Chinese New Year and work gift recipients (#129) (16 hours ago)
+- 03f6ea1 fix(line): stop ordinary chat from being treated as gift intent (#128) (20 hours ago)
+- 00b7a22 fix(line): parse gift budgets with Thai digits, multipliers and ranges (#127) (24 hours ago)
+- 273c1cc fix(line): keep gift picker on short follow-ups without gift keywords (#126) (28 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -833,7 +833,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "last_watchdog": null,
   "system_logs": 2,
   "uptime_sec": 0,
-  "memory_mb": "20.9",
+  "memory_mb": "20.2",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -1008,7 +1008,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `corporate-system.js` | 194 | Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance |
 | `credits.js` | 203 | Credit ledger — เครดิตจริงจากรางวัล (spin / streak) ใช้ generate เกินโควต้าฟรีได้ |
 | `disputes.js` | 280 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
-| `gift-assistant.js` | 337 | ทำแทน — LINE gift picker (hero feature in the playbook). |
+| `gift-assistant.js` | 343 | ทำแทน — LINE gift picker (hero feature in the playbook). |
 | `gift-events.js` | 56 | ทำแทน — anonymous LINE gift-picker funnel counters (table public.line_gift_events, |
 | `integrations.js` | 249 | ══════════════════════════════════════════════════════════════════════════════ |
 | `inventory.js` | 163 | Inventory — คลังสินค้า first-party ครบทุกมิติ (สินค้า + บัญชีเคลื่อนไหวสต๊อก) |
