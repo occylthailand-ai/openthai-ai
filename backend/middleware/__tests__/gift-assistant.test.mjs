@@ -211,6 +211,26 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('งบ 7 วันเสาร์อาทิตย์').budget, null);
     assert.equal(isGiftIntent('ปีใหม่นี้ไปเที่ยวประมาณ 3 คน'), false);
   });
+  it('adds a bare trailing remainder to the ร้อย/สิบ place before it (no งบ)', () => {
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 3 ร้อย 50').budget, 350);
+    assert.equal(giftReply('ของขวัญปีใหม่ให้แม่ 3 ร้อย 50').kind, 'ideas');
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 3 ร้อย 50 บาท').budget, 350);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 5 ร้อย 20 ปีใหม่').budget, 520);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 1 พัน 2 ร้อย 30').budget, 1230);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 2 พัน 3 ร้อย 40 บาท').budget, 2340);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ ๓ ร้อย ๕๐').budget, 350);
+    // Unchanged: bare remainder only right after ร้อย/สิบ; quantities, years, dates
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 2 พัน 50').budget, 50);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 2 ล้าน 50').budget, 50);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 3 ร้อยคน 50').budget, 50);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 3 ร้อย 50 คน').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ 3 ร้อย 2026').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ ปีใหม่ วันที่ 20').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญ 1212').budget, null);
+    assert.equal(parseGiftRequest('งบ 3 ร้อย 50').budget, 350);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 2 พัน 5 ร้อย ปีใหม่').budget, 2500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ปีใหม่ 2026').budget, null);
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');

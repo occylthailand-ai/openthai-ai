@@ -129,6 +129,7 @@ function matchBudgetValue(re, t) {
   // Forward over smaller places ("งบ 2 พัน 5 ร้อย"), then backward over larger
   // places, for "… 2 พัน 5 ร้อย บาท" where the บาท pattern lands on "5 ร้อย".
   const fwd = extendThaiCompound(t, end, v, m[4]);
+  if (!m[4]) return extendBareRemainderBackward(t, start, fwd);
   return extendThaiCompoundBackward(t, start, fwd, m[4]);
 }
 
@@ -185,8 +186,8 @@ function extendThaiCompound(t, endIdx, value, unit) {
 
 // Bare trailing chain: "ของขวัญให้แม่ 2 พัน 5 ร้อย ปีใหม่" — the end-anchored
 // match lands on "5 ร้อย"; walk backwards over larger places and add them.
-function extendThaiCompoundBackward(t, startIdx, value, unit) {
-  if (!unit) return value;
+function extendThaiCompoundBackward(t, startIdx, value, unit, bareRemainder = false) {
+  if (!unit && !bareRemainder) return value;
   let rank = PLACE_RANK[String(unit).toLowerCase()] || 0;
   let total = value;
   let before = t.slice(0, startIdx);
@@ -320,8 +321,21 @@ function parseBareTrailingBudget(text) {
   const numStart = m.indices && m.indices[startGroup] ? m.indices[startGroup][0] : -1;
   if (!hasCurrency && numStart >= 0 && /วันที่\s*$/.test(t.slice(0, numStart))) return null;
   const v = parseBudgetAmount(m[3], m[4]);
-  if (v == null || m[1] != null || !m[4]) return v;
+  if (v == null || m[1] != null) return v;
+  if (!m[4]) return extendBareRemainderBackward(t, upperAmountSpan(m)[0], v);
   return extendThaiCompoundBackward(t, upperAmountSpan(m)[0], v, m[4]);
+}
+
+// "ของขวัญปีใหม่ให้แม่ 3 ร้อย 50" — the end-anchored match lands on the bare "50";
+// look back over "3 ร้อย" (and larger places) like the บาท path does.
+function extendBareRemainderBackward(t, startIdx, value) {
+  if (!/^\d{1,2}$/.test(String(value))) return value;
+  const before = t.slice(0, startIdx);
+  const prev = before.match(COMPOUND_PREV_RE);
+  if (!prev) return value;
+  const r = PLACE_RANK[prev[2]] || 0;
+  if (r < 1 || r > 2) return value; // bare remainder only right after ร้อย/สิบ
+  return extendThaiCompoundBackward(t, startIdx, value, null, true);
 }
 
 const clean = (s) => String(s || '').replace(/["`]/g, "'").slice(0, 300);
