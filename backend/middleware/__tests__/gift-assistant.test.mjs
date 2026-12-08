@@ -61,6 +61,31 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500 ขอบคุณครับ').occasion, null);
     assert.equal(parseGiftRequest('ของขวัญขอบคุณหัวหน้า งบ 800 บาท').occasion, 'ขอบคุณ');
   });
+  it('reads a bare trailing amount after a gift keyword as the budget (Chairman order b)', () => {
+    assert.deepEqual(parseGiftRequest('ของขวัญวันเด็กให้หลาน 300'), { recipient: 'หลาน', budget: 300, occasion: 'วันเด็ก' });
+    assert.equal(giftReply('ของขวัญวันเด็กให้หลาน 300').kind, 'ideas');
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 300 ครับ').budget, 300);
+    assert.equal(parseGiftRequest('ของขวัญให้เพื่อน 500 วันเกิด').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 1.5k').budget, 1500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 500-800').budget, 800);
+    // Not a budget: campaign codes, quantities
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ 12.12').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญ 1212').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญวันเด็กให้หลาน 3 ชิ้น').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้ลูก 2 คน').budget, null);
+  });
+  it('parses English gift requests: "for mom" recipient and "budget N" (Chairman order b)', () => {
+    const r = parseGiftRequest('gift for mom budget 500');
+    assert.equal(r.recipient, 'แม่');
+    assert.equal(r.budget, 500);
+    assert.deepEqual(parseGiftRequest('gift for my mom, budget 500 baht, birthday'), { recipient: 'แม่', budget: 500, occasion: 'วันเกิด' });
+    assert.equal(parseGiftRequest('gift for dad 1000').recipient, 'พ่อ');
+    assert.equal(parseGiftRequest('gift for dad 1000').budget, 1000);
+    assert.equal(parseGiftRequest('gift for my girlfriend budget 800 birthday').recipient, 'แฟน');
+    assert.equal(parseGiftRequest('gift for my best friend 200').recipient, 'เพื่อน');
+    assert.equal(parseGiftRequest('I want a gift for dad, budget of 1,500').budget, 1500);
+    assert.equal(isGiftIntent('for more info'), false);
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');
