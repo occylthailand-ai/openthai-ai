@@ -215,6 +215,46 @@ function isCampaignDecimal(numStr) {
   return n >= 1 && n <= 12;
 }
 
+// After a budget keyword the amount must be the whole amount the user wrote.
+// Regex backtracking used to shorten "งบ 500 วันอาทิตย์" to 50, drop the
+// multiplier in "งบ 2 พัน วันอาทิตย์" (→ 2) or keep only the lower end of a
+// range ("งบ 500-800 วันอาทิตย์" → 500) when a quantity/duration word followed.
+// Read the text right after the keyword without backtracking: take the full
+// number, its multiplier, following smaller place-value parts and a range's
+// upper end; if a quantity/duration unit then follows, the keyword amount is
+// not a budget (a later "… บาท" amount may still be used).
+const KW_NUM_RE = /^([\d,]+(?:\.\d+)?)(?![\d,.])/;
+const KW_MULT_RE = /^\s*(k\b|(?:ล้าน|แสน|หมื่น|พัน|ร้อย|สิบ)(?=$|[^\u0E00-\u0E7F]|บาท|฿|baht))/i;
+const KW_RANGE_SEP_RE = /^\s*(?:[-–—]|ถึง)\s*(?=[\d])/;
+
+const KW_QTY_UNIT_RE = /^\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก|ปีใหม่|วาเลนไทน์|คริสต์มาส|ตรุษจีน|ครู|จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์(?!อาทิตย์)|ที่\s*\d)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%)/;
+function keywordAmountRejected(t, followUp) {
+  const kwRe = followUp
+    ? /(?:งบ(?:ประมาณ)?|\bbudget(?:\s+of)?)\s*/gi
+    : /(?:งบ(?:ประมาณ)?|\bbudget(?:\s+of)?|ไม่เกิน|ราว|ประมาณ)\s*/gi;
+  const km = kwRe.exec(t);
+  if (!km) return false;
+  let rest = t.slice(km.index + km[0].length);
+  for (let part = 0; part < 2; part++) {
+    const n = rest.match(KW_NUM_RE);
+    if (!n) return false;
+    rest = rest.slice(n[0].length);
+    const mult = rest.match(KW_MULT_RE);
+    if (mult) rest = rest.slice(mult[0].length);
+    // Following smaller places ("2 พัน 5 ร้อย") or a bare remainder ("3 ร้อย 50").
+    for (let i = 0; i < 4; i++) {
+      const next = rest.match(COMPOUND_NEXT_RE);
+      if (!next || !next[2]) break; // only places with a multiplier; a bare "2 คน" is a quantity
+      rest = rest.slice(next[0].length);
+    }
+    if (part === 1) break;
+    const sep = rest.match(KW_RANGE_SEP_RE);
+    if (!sep) break;
+    rest = rest.slice(sep[0].length);
+  }
+  return KW_QTY_UNIT_RE.test(rest);
+}
+
 function parseBudget(text, opts = {}) {
   const t = normalizeThaiDigits(text);
   const kw = opts.followUp
@@ -223,7 +263,8 @@ function parseBudget(text, opts = {}) {
   const afterKw = new RegExp(kw + '\\s*' + BUDGET_VALUE + BUDGET_NOT_UNIT, 'id');
   const beforeBaht = new RegExp(BUDGET_VALUE + '\\s*(?:บาท|฿|baht)', 'id');
   const afterBahtMark = new RegExp('฿\\s*' + BUDGET_VALUE, 'id');
-  const kwMatch = t.match(afterKw);
+  const kwRejected = keywordAmountRejected(t, !!opts.followUp);
+  const kwMatch = kwRejected ? null : t.match(afterKw);
   if (kwMatch) {
     const v = matchBudgetValue(afterKw, t);
     // "งบ 12.12": a campaign decimal right after a budget keyword, with no

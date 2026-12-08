@@ -187,6 +187,30 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('ของขวัญให้แม่ปีใหม่ 2026').budget, null);
     assert.equal(parseGiftRequest('วันที่ 20 บาท').budget, 20);
   });
+  it('does not shorten a keyword budget when a quantity/duration word follows (วันอาทิตย์, คน, คนละ)', () => {
+    // Wrong ideas before: the regex backtracked into the number or dropped the multiplier/upper range end
+    for (const c of [
+      'ของขวัญปีใหม่ให้แม่ งบ 500 วันอาทิตย์',
+      'ของขวัญปีใหม่ให้แม่ งบ 2 พัน วันอาทิตย์',
+      'ของขวัญปีใหม่ให้แม่ งบ 500-800 วันอาทิตย์',
+      'ของขวัญปีใหม่ให้แม่ งบ 1.5k วันอาทิตย์',
+      'ของขวัญให้แม่ งบ 500 คนละ ปีใหม่',
+      'ของขวัญให้แม่ งบ 500 คน ปีใหม่',
+      'ของขวัญให้แม่ งบ 1,500 ชิ้น ปีใหม่',
+    ]) {
+      assert.equal(parseGiftRequest(c).budget, null, c);
+      assert.equal(giftReply(c).kind, 'ask', c);
+    }
+    // An explicit later "… บาท" amount is still used
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500 คน 300 บาท ปีใหม่').budget, 300);
+    // Unchanged: occasion days and weekdays already excepted, explicit บาท, quantities in chains
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500 วันปีใหม่').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500-800 วันศุกร์').budget, 800);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500 บาท วันอาทิตย์ ปีใหม่').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 3 ร้อย 2 คน').budget, 300);
+    assert.equal(parseGiftRequest('งบ 7 วันเสาร์อาทิตย์').budget, null);
+    assert.equal(isGiftIntent('ปีใหม่นี้ไปเที่ยวประมาณ 3 คน'), false);
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');
