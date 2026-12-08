@@ -100,7 +100,8 @@ function parseBudgetAmount(numStr, unit) {
   const n = Number.parseFloat(String(numStr || '').replace(/,/g, ''));
   if (!Number.isFinite(n)) return null;
   const u = String(unit || '').toLowerCase();
-  const factor = (u === 'ร้อย') ? 100
+  const factor = (u === 'สิบ') ? 10
+    : (u === 'ร้อย') ? 100
     : (u === 'k' || u === 'พัน') ? 1000
     : (u === 'หมื่น') ? 10000
     : (u === 'แสน') ? 100000
@@ -110,26 +111,133 @@ function parseBudgetAmount(numStr, unit) {
   return v > 0 && v < 10_000_000 ? v : null;
 }
 
+// Span [start, end) of the upper/only amount (number + optional multiplier) inside
+// a BUDGET_VALUE match, from the regex "d" flag indices.
+function upperAmountSpan(m) {
+  const num = m.indices[3];
+  const unit = m.indices[4];
+  return [num[0], unit ? unit[1] : num[1]];
+}
+
 function matchBudgetValue(re, t) {
   const m = t.match(re);
   if (!m) return null;
   // Optional lower amount occupies groups 1–2; the upper (or only) amount is 3–4.
-  return parseBudgetAmount(m[3], m[4]);
+  const v = parseBudgetAmount(m[3], m[4]);
+  if (v == null || m[1] != null) return v; // ranges ("500-800") keep the upper value as-is
+  const [start, end] = upperAmountSpan(m);
+  // Forward over smaller places ("งบ 2 พัน 5 ร้อย"), then backward over larger
+  // places, for "… 2 พัน 5 ร้อย บาท" where the บาท pattern lands on "5 ร้อย".
+  const fwd = extendThaiCompound(t, end, v, m[4]);
+  return extendThaiCompoundBackward(t, start, fwd, m[4]);
+}
+
+// Thai place-value chains written with digits: "2 พัน 5 ร้อย" = 2,500,
+// "1 หมื่น 2 พัน" = 12,000, "3 ร้อย 50" = 350. Each following place must be
+// strictly smaller than the previous one; anything else stops the chain.
+const PLACE_RANK = { 'ล้าน': 6, 'แสน': 5, 'หมื่น': 4, 'พัน': 3, 'k': 3, 'ร้อย': 2, 'สิบ': 1 };
+// A following place must not be glued to a quantity/time unit ("5 ร้อยคน" = 500 people).
+const COMPOUND_QTY_END = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%))';
+const COMPOUND_UNIT = '(?:ล้าน|แสน|หมื่น|พัน|ร้อย|สิบ)' + COMPOUND_QTY_END + '(?=$|[^\u0E00-\u0E7F]|บาท|฿|baht|ปีใหม่|วันเกิด|วาเลนไทน์|ตรุษจีน|วันเด็ก|วันแม่|วันพ่อ|ครบรอบ|รับปริญญา|ขึ้นบ้านใหม่|บ้านใหม่|แต่งงาน|งานแต่ง|เยี่ยมไข้|ขอบคุณ|เกษียณ|คริสต์มาส|นะครับ|นะคะ|ครับ|ค่ะ|คะ|นะ|จ้า|ค่า)';
+const COMPOUND_NEXT_RE = new RegExp('^\\s*([\\d,]+(?:\\.\\d+)?)\\s*(' + COMPOUND_UNIT + ')?');
+const COMPOUND_PREV_RE = new RegExp('(?:^|[^\\d.,])([\\d,]+(?:\\.\\d+)?)\\s*(' + COMPOUND_UNIT + ')\\s*$');
+
+function placeFactor(unit) {
+  const u = String(unit || '').toLowerCase();
+  if (u === 'สิบ') return 10;
+  if (u === 'ร้อย') return 100;
+  if (u === 'พัน' || u === 'k') return 1000;
+  if (u === 'หมื่น') return 10000;
+  if (u === 'แสน') return 100000;
+  if (u === 'ล้าน') return 1000000;
+  return 1;
+}
+
+function extendThaiCompound(t, endIdx, value, unit) {
+  if (!unit) return value; // plain "500 300" is not a place-value chain
+  let rank = PLACE_RANK[String(unit).toLowerCase()] || 0;
+  let total = value;
+  let rest = t.slice(endIdx);
+  for (let i = 0; i < 4; i++) {
+    const m = rest.match(COMPOUND_NEXT_RE);
+    if (!m) break;
+    const num = Number.parseFloat(m[1].replace(/,/g, ''));
+    if (m[2]) {
+      const r = PLACE_RANK[m[2]] || 0;
+      if (r >= rank) break;
+      // "2 พัน 5 ร้อย - 3 พัน": the lower end of a range is not continued.
+      if (/^\s*(?:[-–—]|ถึง\s*\d)/.test(rest.slice(m[0].length))) break;
+      total += Math.round(num * placeFactor(m[2]));
+      rank = r;
+    } else {
+      // Bare remainder only right after ร้อย/สิบ and only 1–2 digits ("3 ร้อย 50").
+      if (rank > 2 || rank < 1 || !/^\d{1,2}$/.test(m[1])) break;
+      const after = rest.slice(m[0].length);
+      if (/^\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%)/.test(after)) break;
+      if (/^[\d.,]/.test(after)) break;
+      total += Math.round(num);
+      rank = 0;
+    }
+    rest = rest.slice(m[0].length);
+  }
+  return total > 0 && total < 10_000_000 ? total : value;
+}
+
+// Bare trailing chain: "ของขวัญให้แม่ 2 พัน 5 ร้อย ปีใหม่" — the end-anchored
+// match lands on "5 ร้อย"; walk backwards over larger places and add them.
+function extendThaiCompoundBackward(t, startIdx, value, unit) {
+  if (!unit) return value;
+  let rank = PLACE_RANK[String(unit).toLowerCase()] || 0;
+  let total = value;
+  let before = t.slice(0, startIdx);
+  for (let i = 0; i < 4; i++) {
+    const m = before.match(COMPOUND_PREV_RE);
+    if (!m) break;
+    const r = PLACE_RANK[m[2]] || 0;
+    if (r <= rank) break;
+    // Do not swallow a range ("1 พัน - 2 พัน") — separator chars are excluded by \s* only.
+    total += Math.round(Number.parseFloat(m[1].replace(/,/g, '')) * placeFactor(m[2]));
+    rank = r;
+    before = before.slice(0, m.index);
+  }
+  return total > 0 && total < 10_000_000 ? total : value;
 }
 
 // Reject amounts that are clearly quantities/durations, not money.
 // "วัน"/"ปี" still allow วันเกิด and ปีใหม่ so "งบ 500 วันเกิด" keeps working.
 const BUDGET_NOT_UNIT = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%))';
 
+// Shopping-campaign codes written as a decimal date: 1.1, 2.2, ... 9.9, 10.10, 11.11, 12.12.
+function isCampaignDecimal(numStr) {
+  const m = /^(\d{1,2})\.(\d{1,2})$/.exec(String(numStr || ''));
+  if (!m || m[1] !== m[2]) return false;
+  const n = Number(m[1]);
+  return n >= 1 && n <= 12;
+}
+
 function parseBudget(text, opts = {}) {
   const t = normalizeThaiDigits(text);
   const kw = opts.followUp
     ? '(?:งบ(?:ประมาณ)?|\\bbudget(?:\\s+of)?)'
     : '(?:งบ(?:ประมาณ)?|\\bbudget(?:\\s+of)?|ไม่เกิน|ราว|ประมาณ)';
-  const afterKw = new RegExp(kw + '\\s*' + BUDGET_VALUE + BUDGET_NOT_UNIT, 'i');
-  const beforeBaht = new RegExp(BUDGET_VALUE + '\\s*(?:บาท|฿|baht)', 'i');
-  const afterBahtMark = new RegExp('฿\\s*' + BUDGET_VALUE, 'i');
-  return matchBudgetValue(afterKw, t) ?? matchBudgetValue(beforeBaht, t) ?? matchBudgetValue(afterBahtMark, t);
+  const afterKw = new RegExp(kw + '\\s*' + BUDGET_VALUE + BUDGET_NOT_UNIT, 'id');
+  const beforeBaht = new RegExp(BUDGET_VALUE + '\\s*(?:บาท|฿|baht)', 'id');
+  const afterBahtMark = new RegExp('฿\\s*' + BUDGET_VALUE, 'id');
+  const kwMatch = t.match(afterKw);
+  if (kwMatch) {
+    const v = matchBudgetValue(afterKw, t);
+    // "งบ 12.12": a campaign decimal right after a budget keyword, with no
+    // multiplier, not part of a range, and no บาท immediately after, is the
+    // campaign code, not a 12-baht budget. Do not fall through to a later
+    // "… บาท" amount either, so the bot asks for the budget.
+    // ("งบ 1.5k" keeps its multiplier and still works; "งบ 12.12 บาท" stays 12.)
+    const campaign = kwMatch[1] == null && !(kwMatch[2] || kwMatch[4]) && isCampaignDecimal(kwMatch[3])
+      && !/^\s*(?:บาท|฿|baht)/i.test(t.slice(kwMatch.index + kwMatch[0].length));
+    if (campaign) return null;
+    // Keyword amount unusable (e.g. out of range): fall through as before.
+    if (v != null) return v;
+  }
+  return matchBudgetValue(beforeBaht, t) ?? matchBudgetValue(afterBahtMark, t);
 }
 
 // Occasion words allowed after a bare trailing amount ("ของขวัญให้เพื่อน 500 วันเกิด").
@@ -140,7 +248,7 @@ const BARE_TRAILING_OCCASION = '(?:' + OCCASIONS.map(([, re]) => re.source).join
 // codes like "12.12" are not read as 12 baht.
 const BARE_TRAILING_RE = new RegExp(
   '(?:^|[^\\d.,\\-/])' + BUDGET_VALUE + BUDGET_NOT_UNIT + '\\s*(?:บาท|฿|baht)?\\s*(?:' + BARE_TRAILING_OCCASION + ')?\\s*(?:นะครับ|นะคะ|ครับ|ค่ะ|คะ|นะ|จ้า|ค่า)?\\s*[!?~]*\\s*$',
-  'i',
+  'id',
 );
 function parseBareTrailingBudget(text) {
   const t = normalizeThaiDigits(text);
@@ -164,7 +272,9 @@ function parseBareTrailingBudget(text) {
     const beYear = y >= 2563 && y <= 2578;
     if (ceYear || beYear) return null;
   }
-  return parseBudgetAmount(m[3], m[4]);
+  const v = parseBudgetAmount(m[3], m[4]);
+  if (v == null || m[1] != null || !m[4]) return v;
+  return extendThaiCompoundBackward(t, upperAmountSpan(m)[0], v, m[4]);
 }
 
 const clean = (s) => String(s || '').replace(/["`]/g, "'").slice(0, 300);

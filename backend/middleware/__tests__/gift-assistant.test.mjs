@@ -105,6 +105,57 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('ของขวัญ 1212').budget, null);
     assert.equal(isGiftIntent('แม่ให้เงิน 500 บาท'), false);
   });
+
+  it('adds up Thai place-value chains and ignores a งบ + campaign code (12.12)', () => {
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 พัน 5 ร้อย วันเกิด').budget, 2500);
+    assert.equal(giftReply('ของขวัญให้แม่ งบ 2 พัน 5 ร้อย วันเกิด').kind, 'ideas');
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ2พัน5ร้อยวันเกิด').budget, 2500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 2 พัน 5 ร้อย ปีใหม่').budget, 2500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ ๒ พัน ๕ ร้อย ปีใหม่').budget, 2500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 1 หมื่น 2 พัน ปีใหม่').budget, 12000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 1 พัน 2 ร้อย 3 สิบ').budget, 1230);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 3 ร้อย 50').budget, 350);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 ล้าน 5 แสน').budget, 2500000);
+    // Not a chain: ranges, repeated places, quantities, words containing a unit
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 1 พัน - 2 พัน').budget, 2000);
+    assert.equal(parseGiftRequest('งบ 500-800').budget, 800);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 5 ร้อย 5 ร้อย').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 3 ร้อย 2 คน').budget, 300);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 พัน ร้อยละ 5').budget, 2000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 1,000 บาท 500').budget, 1000);
+    // "งบ 12.12" is the campaign code, not a 12-baht budget; explicit บาท keeps it
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 12.12 ปีใหม่').budget, null);
+    assert.equal(giftReply('ของขวัญให้แม่ งบ 12.12 ปีใหม่').kind, 'ask');
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 11.11 ปีใหม่').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 12.12 บาท').budget, 12);
+    assert.equal(parseGiftRequest('งบ 1.5k').budget, 1500);
+    assert.equal(isGiftIntent('แม่ให้เงิน 500 บาท'), false);
+    // 9.9 campaign code after a budget keyword
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 9.9 ปีใหม่').budget, null);
+    assert.equal(giftReply('ของขวัญให้แม่ งบ 9.9 ปีใหม่').kind, 'ask');
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบประมาณ 12.12').budget, null);
+    assert.equal(parseGiftRequest('gift for mom budget 12.12').budget, null);
+    // A range whose upper end is a campaign-looking decimal keeps the old behaviour
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500-12.12').budget, 12);
+    // Keyword amount out of range still falls through to a later "… บาท" amount
+    assert.equal(parseGiftRequest('งบ 20 ล้าน 500 บาท').budget, 500);
+    // Chain that ends in บาท with no งบ: the บาท pattern lands on the last place
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 2 พัน 5 ร้อย บาท ปีใหม่').budget, 2500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 1 หมื่น 2 พัน บาท ปีใหม่').budget, 12000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 2 ล้าน 5 แสน บาท ปีใหม่').budget, 2500000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 2 ล้าน 5 พัน 3 ร้อย บาท ปีใหม่').budget, 2005300);
+    // Comma-grouped or decimal numbers are not split into a bare remainder / previous place
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 3 ร้อย 2,026').budget, 300);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 1,000 5 ร้อย ปีใหม่').budget, 500);
+    // Compound place followed by a quantity unit, or the lower end of a range
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 พัน 5 ร้อย คน').budget, 2000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 พัน 5 ร้อย - 3 พัน').budget, 2000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 พัน 5 ร้อย ถึง 3 พัน').budget, 2000);
+    // #131 whole-word multipliers
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 5 ร้อยละ 10').budget, 5);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 แสนสุข ปีใหม่').budget, 2);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 3 ล้านนา').budget, 3);
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');
