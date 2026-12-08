@@ -86,6 +86,25 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('I want a gift for dad, budget of 1,500').budget, 1500);
     assert.equal(isGiftIntent('for more info'), false);
   });
+  it('multiplies ร้อย/แสน/ล้าน and ignores a bare trailing calendar year', () => {
+    assert.equal(parseGiftRequest('ของขวัญวันเกิดให้แม่ งบ 5 ร้อย').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้พ่อ งบ 2 ร้อย').budget, 200);
+    assert.equal(parseGiftRequest('งบ 1 แสน').budget, 100000);
+    assert.equal(parseGiftRequest('งบ 2 ล้าน').budget, 2000000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ 5 ร้อยบาท ปีใหม่').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ปีใหม่ 2026').budget, null);
+    assert.equal(giftReply('ของขวัญให้แม่ปีใหม่ 2026').kind, 'ask');
+    assert.equal(parseGiftRequest('ของขวัญคริสต์มาสให้แฟน 2025').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ปีใหม่ ๒๐๒๖').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญวันเด็ก 2569').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ปีใหม่ 2026 บาท').budget, 2026);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2026 ปีใหม่').budget, 2026);
+    assert.equal(parseGiftRequest('ของขวัญวันเด็กให้หลาน 300').budget, 300);
+    assert.equal(parseGiftRequest('งบ 1.5k').budget, 1500);
+    assert.equal(parseGiftRequest('งบ 3 พัน').budget, 3000);
+    assert.equal(parseGiftRequest('ของขวัญ 1212').budget, null);
+    assert.equal(isGiftIntent('แม่ให้เงิน 500 บาท'), false);
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');

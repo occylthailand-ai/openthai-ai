@@ -89,7 +89,10 @@ function normalizeThaiDigits(s) {
 }
 
 // One amount: 1,000 / 1.5 / 1.5k / 3 พัน / 2 หมื่น
-const BUDGET_AMT = '([\\d,]+(?:\\.\\d+)?)\\s*(k\\b|พัน|หมื่น)?';
+// Thai multipliers must be a whole word: not the start of ร้อยละ / แสนสุข / ล้านนา.
+// Allowed right after them: end, non-Thai, บาท/฿/baht, an occasion, or a polite ending.
+const BUDGET_MULT_END = '(?=$|[^\\u0E00-\\u0E7F]|บาท|฿|baht|ปีใหม่|วันเกิด|วาเลนไทน์|ตรุษจีน|วันเด็ก|วันแม่|วันพ่อ|ครบรอบ|รับปริญญา|ขึ้นบ้านใหม่|บ้านใหม่|แต่งงาน|งานแต่ง|เยี่ยมไข้|ขอบคุณ|เกษียณ|คริสต์มาส|นะครับ|นะคะ|ครับ|ค่ะ|คะ|นะ|จ้า|ค่า)';
+const BUDGET_AMT = '([\\d,]+(?:\\.\\d+)?)\\s*((?:k\\b|(?:ร้อย|พัน|หมื่น|แสน|ล้าน)' + BUDGET_MULT_END + '))?';
 const BUDGET_SEP = '(?:\\s*[-–—]\\s*|\\s*ถึง\\s*)';
 const BUDGET_VALUE = `(?:${BUDGET_AMT}${BUDGET_SEP})?${BUDGET_AMT}`;
 
@@ -97,7 +100,12 @@ function parseBudgetAmount(numStr, unit) {
   const n = Number.parseFloat(String(numStr || '').replace(/,/g, ''));
   if (!Number.isFinite(n)) return null;
   const u = String(unit || '').toLowerCase();
-  const factor = (u === 'k' || u === 'พัน') ? 1000 : u === 'หมื่น' ? 10000 : 1;
+  const factor = (u === 'ร้อย') ? 100
+    : (u === 'k' || u === 'พัน') ? 1000
+    : (u === 'หมื่น') ? 10000
+    : (u === 'แสน') ? 100000
+    : (u === 'ล้าน') ? 1000000
+    : 1;
   const v = Math.round(n * factor);
   return v > 0 && v < 10_000_000 ? v : null;
 }
@@ -143,6 +151,19 @@ function parseBareTrailingBudget(text) {
   if (!hasMultiplier && upper.includes('.')) return null;
   // "1212" typed after ของขวัญ is the 12.12 campaign keyword, not a 1,212-baht budget.
   if (!hasMultiplier && upper.replace(/,/g, '') === '1212') return null;
+  // Bare trailing calendar year (CE 2020–2035 or BE 2563–2578), with no บาท/฿/baht
+  // and no thousands comma, is the year of the occasion — not a budget.
+  // "ของขวัญให้แม่ปีใหม่ 2026" must not become งบไม่เกิน 2,026 บาท.
+  // Explicit "งบ 2026" / "2026 บาท" still go through parseBudget and stay budgets.
+  const digits = upper.replace(/,/g, '');
+  const hasCurrency = /บาท|฿|baht/i.test(m[0]);
+  const hasComma = upper.includes(',');
+  if (!hasMultiplier && !hasCurrency && !hasComma && /^\d{4}$/.test(digits)) {
+    const y = Number(digits);
+    const ceYear = y >= 2020 && y <= 2035;
+    const beYear = y >= 2563 && y <= 2578;
+    if (ceYear || beYear) return null;
+  }
   return parseBudgetAmount(m[3], m[4]);
 }
 
