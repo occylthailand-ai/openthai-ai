@@ -12,6 +12,18 @@ const RECIPIENTS = ['เพื่อนร่วมงาน', 'หัวหน�
 const RECIPIENT_NOT_NEXT = { 'ตา': '(?!ม|ย|ร)', 'ป้า': '(?!ย)' };
 const RECIPIENT_RE = new RegExp('ให้\\s*(' + RECIPIENTS.map((r) => r + (RECIPIENT_NOT_NEXT[r] || '')).join('|') + ')');
 // Words safe to match anywhere (not common substrings of other Thai words).
+// English recipients ("gift for my mom") → Thai label used in replies.
+const EN_RECIPIENTS = [
+  ['mom', 'แม่'], ['mum', 'แม่'], ['mommy', 'แม่'], ['mother', 'แม่'],
+  ['dad', 'พ่อ'], ['daddy', 'พ่อ'], ['father', 'พ่อ'],
+  ['grandma', 'ยาย'], ['grandmother', 'ยาย'], ['grandpa', 'ปู่'], ['grandfather', 'ปู่'],
+  ['girlfriend', 'แฟน'], ['boyfriend', 'แฟน'], ['wife', 'ภรรยา'], ['husband', 'สามี'],
+  ['best friend', 'เพื่อน'], ['friend', 'เพื่อน'], ['co-worker', 'เพื่อนร่วมงาน'], ['coworker', 'เพื่อนร่วมงาน'], ['colleague', 'เพื่อนร่วมงาน'],
+  ['boss', 'หัวหน้า'], ['teacher', 'ครู'], ['niece', 'หลาน'], ['nephew', 'หลาน'],
+  ['son', 'ลูก'], ['daughter', 'ลูก'], ['kid', 'ลูก'], ['child', 'ลูก'],
+];
+const EN_RECIPIENT_RE = new RegExp('\\bfor\\s+(?:(?:my|our|his|her)\\s+)?(' + EN_RECIPIENTS.map(([e]) => e).join('|') + ')\\b', 'i');
+
 const RECIPIENTS_LOOSE = ['เพื่อนร่วมงาน', 'หัวหน้า', 'เจ้านาย', 'ลูกน้อง', 'อาจารย์', 'ภรรยา', 'สามี', 'แฟน', 'เพื่อน', 'อาม่า', 'อากง', 'คุณแม่', 'คุณพ่อ', 'แม่', 'พ่อ'];
 
 const OCCASIONS = [
@@ -51,13 +63,21 @@ export function parseGiftRequest(text) {
   const t = String(text || '');
   let recipient = null;
   const m = t.match(RECIPIENT_RE);
+  const en = m ? null : t.match(EN_RECIPIENT_RE);
   if (m) recipient = m[1].replace(/^คุณ/, '');
-  else {
+  else if (en) {
+    const key = en[1].toLowerCase();
+    recipient = (EN_RECIPIENTS.find(([e]) => e === key) || [])[1] || null;
+  } else {
     const loose = RECIPIENTS_LOOSE.find((r) => t.includes(r));
     if (loose) recipient = loose.replace(/^คุณ/, '');
   }
 
   let budget = parseBudget(t);
+  // Bare trailing amount in a message that already says ของขวัญ/gift, e.g.
+  // "ของขวัญวันเด็กให้หลาน 300". Only when the message has a gift keyword, so
+  // ordinary chat with a number at the end stays out of the budget parser.
+  if (budget == null && GIFT_INTENT.test(t)) budget = parseBareTrailingBudget(t);
 
   const occ = OCCASIONS.find(([, re]) => re.test(t));
   return { recipient, budget, occasion: occ ? occ[0] : null };
@@ -96,12 +116,34 @@ const BUDGET_NOT_UNIT = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|
 function parseBudget(text, opts = {}) {
   const t = normalizeThaiDigits(text);
   const kw = opts.followUp
-    ? '(?:งบ(?:ประมาณ)?)'
-    : '(?:งบ(?:ประมาณ)?|ไม่เกิน|ราว|ประมาณ)';
+    ? '(?:งบ(?:ประมาณ)?|\\bbudget(?:\\s+of)?)'
+    : '(?:งบ(?:ประมาณ)?|\\bbudget(?:\\s+of)?|ไม่เกิน|ราว|ประมาณ)';
   const afterKw = new RegExp(kw + '\\s*' + BUDGET_VALUE + BUDGET_NOT_UNIT, 'i');
   const beforeBaht = new RegExp(BUDGET_VALUE + '\\s*(?:บาท|฿|baht)', 'i');
   const afterBahtMark = new RegExp('฿\\s*' + BUDGET_VALUE, 'i');
   return matchBudgetValue(afterKw, t) ?? matchBudgetValue(beforeBaht, t) ?? matchBudgetValue(afterBahtMark, t);
+}
+
+// Occasion words allowed after a bare trailing amount ("ของขวัญให้เพื่อน 500 วันเกิด").
+const BARE_TRAILING_OCCASION = '(?:' + OCCASIONS.map(([, re]) => re.source).join('|') + ')';
+
+// Amount at the very end of the message (optional บาท/฿/baht and polite ending).
+// Whole numbers only unless a multiplier (k/พัน/หมื่น) is present, so campaign
+// codes like "12.12" are not read as 12 baht.
+const BARE_TRAILING_RE = new RegExp(
+  '(?:^|[^\\d.,\\-/])' + BUDGET_VALUE + BUDGET_NOT_UNIT + '\\s*(?:บาท|฿|baht)?\\s*(?:' + BARE_TRAILING_OCCASION + ')?\\s*(?:นะครับ|นะคะ|ครับ|ค่ะ|คะ|นะ|จ้า|ค่า)?\\s*[!?~]*\\s*$',
+  'i',
+);
+function parseBareTrailingBudget(text) {
+  const t = normalizeThaiDigits(text);
+  const m = t.match(BARE_TRAILING_RE);
+  if (!m) return null;
+  const hasMultiplier = !!(m[2] || m[4]);
+  const upper = String(m[3] || '');
+  if (!hasMultiplier && upper.includes('.')) return null;
+  // "1212" typed after ของขวัญ is the 12.12 campaign keyword, not a 1,212-baht budget.
+  if (!hasMultiplier && upper.replace(/,/g, '') === '1212') return null;
+  return parseBudgetAmount(m[3], m[4]);
 }
 
 const clean = (s) => String(s || '').replace(/["`]/g, "'").slice(0, 300);
