@@ -137,7 +137,7 @@ function matchBudgetValue(re, t) {
 // strictly smaller than the previous one; anything else stops the chain.
 const PLACE_RANK = { 'ล้าน': 6, 'แสน': 5, 'หมื่น': 4, 'พัน': 3, 'k': 3, 'ร้อย': 2, 'สิบ': 1 };
 // A following place must not be glued to a quantity/time unit ("5 ร้อยคน" = 500 people).
-const COMPOUND_QTY_END = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%))';
+const COMPOUND_QTY_END = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก|ปีใหม่|วาเลนไทน์|คริสต์มาส|ตรุษจีน|ครู|จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์(?!อาทิตย์)|ที่\\s*\\d)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%))';
 const COMPOUND_UNIT = '(?:ล้าน|แสน|หมื่น|พัน|ร้อย|สิบ)' + COMPOUND_QTY_END + '(?=$|[^\u0E00-\u0E7F]|บาท|฿|baht|ปีใหม่|วันเกิด|วาเลนไทน์|ตรุษจีน|วันเด็ก|วันแม่|วันพ่อ|ครบรอบ|รับปริญญา|ขึ้นบ้านใหม่|บ้านใหม่|แต่งงาน|งานแต่ง|เยี่ยมไข้|ขอบคุณ|เกษียณ|คริสต์มาส|นะครับ|นะคะ|ครับ|ค่ะ|คะ|นะ|จ้า|ค่า)';
 const COMPOUND_NEXT_RE = new RegExp('^\\s*([\\d,]+(?:\\.\\d+)?)\\s*(' + COMPOUND_UNIT + ')?');
 const COMPOUND_PREV_RE = new RegExp('(?:^|[^\\d.,])([\\d,]+(?:\\.\\d+)?)\\s*(' + COMPOUND_UNIT + ')\\s*$');
@@ -173,7 +173,7 @@ function extendThaiCompound(t, endIdx, value, unit) {
       // Bare remainder only right after ร้อย/สิบ and only 1–2 digits ("3 ร้อย 50").
       if (rank > 2 || rank < 1 || !/^\d{1,2}$/.test(m[1])) break;
       const after = rest.slice(m[0].length);
-      if (/^\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%)/.test(after)) break;
+      if (/^\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก|ปีใหม่|วาเลนไทน์|คริสต์มาส|ตรุษจีน|ครู|จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์(?!อาทิตย์)|ที่\s*\d)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%)/.test(after)) break;
       if (/^[\d.,]/.test(after)) break;
       total += Math.round(num);
       rank = 0;
@@ -205,7 +205,7 @@ function extendThaiCompoundBackward(t, startIdx, value, unit) {
 
 // Reject amounts that are clearly quantities/durations, not money.
 // "วัน"/"ปี" still allow วันเกิด and ปีใหม่ so "งบ 500 วันเกิด" keeps working.
-const BUDGET_NOT_UNIT = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%))';
+const BUDGET_NOT_UNIT = '(?!\\s*(?:วัน(?!เกิด|แม่|พ่อ|เด็ก|ปีใหม่|วาเลนไทน์|คริสต์มาส|ตรุษจีน|ครู|จันทร์|อังคาร|พุธ|พฤหัส|ศุกร์|เสาร์(?!อาทิตย์)|ที่\\s*\\d)|ชั่วโมง|ชม|นาที|วินาที|คน|ชิ้น|อัน|ครั้ง|เดือน|ปี(?!ใหม่)|สัปดาห์|อาทิตย์|กม|กิโล|เมตร|%))';
 
 // Shopping-campaign codes written as a decimal date: 1.1, 2.2, ... 9.9, 10.10, 11.11, 12.12.
 function isCampaignDecimal(numStr) {
@@ -272,6 +272,12 @@ function parseBareTrailingBudget(text) {
     const beYear = y >= 2563 && y <= 2578;
     if (ceYear || beYear) return null;
   }
+  // "วันที่ 20" at the end is a calendar date, not a 20-baht budget.
+  // Only when there is no บาท/฿/baht on the trailing amount.
+  // For a range ("วันที่ 20-25") check before the lower amount instead.
+  const startGroup = m[1] != null ? 1 : 3;
+  const numStart = m.indices && m.indices[startGroup] ? m.indices[startGroup][0] : -1;
+  if (!hasCurrency && numStart >= 0 && /วันที่\s*$/.test(t.slice(0, numStart))) return null;
   const v = parseBudgetAmount(m[3], m[4]);
   if (v == null || m[1] != null || !m[4]) return v;
   return extendThaiCompoundBackward(t, upperAmountSpan(m)[0], v, m[4]);

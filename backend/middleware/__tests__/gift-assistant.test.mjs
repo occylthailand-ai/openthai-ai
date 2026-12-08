@@ -156,6 +156,37 @@ describe('LINE gift assistant', () => {
     assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 แสนสุข ปีใหม่').budget, 2);
     assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 3 ล้านนา').budget, 3);
   });
+  it('keeps the full budget before วันปีใหม่ / วันที่ and ignores a bare trailing date', () => {
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ งบ 500 วันปีใหม่').budget, 500);
+    assert.equal(giftReply('ของขวัญปีใหม่ให้แม่ งบ 500 วันปีใหม่').kind, 'ideas');
+    assert.equal(parseGiftRequest('งบ 1,500 วันปีใหม่').budget, 1500);
+    assert.equal(parseGiftRequest('งบ 2 พัน วันปีใหม่').budget, 2000);
+    assert.equal(parseGiftRequest('งบ 5 ร้อย วันปีใหม่').budget, 500);
+    assert.equal(parseGiftRequest('งบ 1.5k วันปีใหม่').budget, 1500);
+    assert.equal(parseGiftRequest('งบ 500-800 วันปีใหม่').budget, 800);
+    assert.equal(parseGiftRequest('งบ 2 พัน 5 ร้อย วันปีใหม่').budget, 2500);
+    assert.equal(parseGiftRequest('ของขวัญวันเกิดให้แม่ งบ 1,000 วันที่ 20').budget, 1000);
+    assert.equal(parseGiftRequest('ของขวัญปีใหม่ให้แม่ งบ 12.12 วันปีใหม่').budget, null);
+    assert.equal(giftReply('ของขวัญปีใหม่ให้แม่ งบ 12.12 วันปีใหม่').kind, 'ask');
+    // Bare trailing calendar date is not a budget
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ ปีใหม่ วันที่ 20').budget, null);
+    assert.equal(giftReply('ของขวัญให้แม่ ปีใหม่ วันที่ 20').kind, 'ask');
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ ปีใหม่ ส่งวันที่ 25').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ ปีใหม่ วันที่ ๒๐').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ ปีใหม่ วันที่ 20-25').budget, null);
+    // Weekday words after a keyword budget (same backtracking bug); ranges keep the upper value
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500 วันศุกร์').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 2 พัน วันศุกร์').budget, 2000);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ งบ 500-800 วันศุกร์').budget, 800);
+    assert.equal(parseGiftRequest('งบ 7 วันเสาร์อาทิตย์').budget, null);
+    // Unchanged
+    assert.equal(parseGiftRequest('งบ 500 วันเกิด').budget, 500);
+    assert.equal(parseGiftRequest('ของขวัญวันเด็กให้หลาน 300').budget, 300);
+    assert.equal(isGiftIntent('ขอบคุณครับ ส่งภายในไม่เกิน 3 วันนะ'), false);
+    assert.equal(parseGiftRequest('ประมาณ 5 วันที่แล้ว').budget, null);
+    assert.equal(parseGiftRequest('ของขวัญให้แม่ปีใหม่ 2026').budget, null);
+    assert.equal(parseGiftRequest('วันที่ 20 บาท').budget, 20);
+  });
   it('asks only for missing fields', () => {
     const r = giftReply('ช่วยเลือกของขวัญให้แฟนหน่อย');
     assert.equal(r.kind, 'ask');
