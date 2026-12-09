@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import LineAddFriendCta, { LINE_ADD_FRIEND_URL, trackLineCtaClick } from '../components/LineAddFriendCta';
@@ -66,6 +66,25 @@ describe('LINE add-friend CTA', () => {
       vi.advanceTimersByTime(2500);
       expect(screen.queryByText(/หมุนรับของขวัญต้อนรับ/)).not.toBeInTheDocument();
       expect(screen.queryByRole('button', { name: 'หมุนเลย!' })).not.toBeInTheDocument();
+      const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
+      expect(link).toHaveAttribute('href', HREF);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('home page does not open the exit-intent popup over the LINE CTA after 60 s', () => {
+    vi.useFakeTimers();
+    try {
+      // Same guard as #140: Node 25+ built-in session/localStorage accessors can be undefined.
+      try { globalThis.sessionStorage?.removeItem('otai_exit'); } catch { /* storage unavailable in this runtime */ }
+      window.__otaiModalOpen = false;
+      render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+      // act() flushes the state update from the 60 s timer; without it the popup
+      // would not be in the DOM yet and this check would pass even if mounted.
+      act(() => { vi.advanceTimersByTime(60000); });
+      expect(screen.queryByText(/รับส่วนลด 50% เดือนแรก/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/เดี๋ยวก่อน/)).not.toBeInTheDocument();
       const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
       expect(link).toHaveAttribute('href', HREF);
     } finally {
