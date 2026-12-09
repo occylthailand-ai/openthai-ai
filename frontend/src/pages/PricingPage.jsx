@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLang } from '../i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher';
+import LineAddFriendCta from '../components/LineAddFriendCta';
 
 // ข้อมูลโครงสร้างที่ไม่ขึ้นกับภาษา (ราคา/สี) — ข้อความแปลดึงจาก i18n ผ่าน t('pp.plans')
 const PP_META = [
@@ -35,7 +36,9 @@ export default function PricingPage() {
       <section style={{ textAlign: 'center', padding: '56px 5% 40px' }}>
         <div style={badge}>{t('pp.hero.badge')}</div>
         <h1 style={{ fontSize: 'clamp(28px,5vw,52px)', fontWeight: 900, margin: '12px 0 10px' }}>{t('pp.hero.title')}</h1>
-        <p style={{ color: '#64748b', fontSize: 15 }}>{t('pp.hero.sub')}</p>
+        <p style={{ color: '#64748b', fontSize: 15, marginBottom: 28 }}>{t('pp.hero.sub')}</p>
+        {/* LINE add-friend CTA (12.12) */}
+        <LineAddFriendCta page="pricing" />
       </section>
 
       {/* PLANS */}

@@ -1,0 +1,68 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent } from '@testing-library/react';
+import React from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import LineAddFriendCta, { LINE_ADD_FRIEND_URL, trackLineCtaClick } from '../components/LineAddFriendCta';
+import LandingPage from '../pages/LandingPage';
+import PricingPage from '../pages/PricingPage';
+
+const HREF = 'https://line.me/R/ti/p/@117rouni';
+
+function expectCta(page) {
+  const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
+  expect(link).toHaveAttribute('href', HREF);
+  expect(screen.getByText('เลือกของขวัญให้คนสำคัญใน LINE — ลองฟรี')).toBeInTheDocument();
+  fireEvent.click(link);
+  return link;
+}
+
+describe('LINE add-friend CTA', () => {
+  let beacon;
+  beforeEach(() => {
+    beacon = vi.fn(() => true);
+    Object.defineProperty(navigator, 'sendBeacon', { value: beacon, configurable: true, writable: true });
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve(new Response('{}', { status: 200 }))));
+  });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('uses the LINE OA id @117rouni', () => {
+    expect(LINE_ADD_FRIEND_URL).toBe(HREF);
+  });
+
+  it('renders the button with the right href and copy', () => {
+    render(<LineAddFriendCta page="home" />);
+    expectCta('home');
+  });
+
+  it('home page (/) shows the button linking to LINE @117rouni', () => {
+    render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+    expectCta('home');
+    expect(beacon).toHaveBeenCalledTimes(1);
+    const [url, blob] = beacon.mock.calls[0];
+    expect(url).toBe('/api/events');
+    expect(blob.type.toLowerCase()).toBe('text/plain;charset=utf-8');
+  });
+
+  it('pricing page (/pricing) shows the button linking to LINE @117rouni', () => {
+    render(<MemoryRouter initialEntries={['/pricing']}><PricingPage /></MemoryRouter>);
+    expectCta('pricing');
+  });
+
+  it('sends only { name, page } — no user id, device id or cookie', async () => {
+    trackLineCtaClick('pricing');
+    const blob = beacon.mock.calls[0][1];
+    const text = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsText(blob); });
+    expect(JSON.parse(text)).toEqual({ name: 'line_cta_click', page: 'pricing' });
+  });
+
+  it('falls back to fetch keepalive when sendBeacon is unavailable', () => {
+    Object.defineProperty(navigator, 'sendBeacon', { value: undefined, configurable: true, writable: true });
+    trackLineCtaClick('home');
+    expect(fetch).toHaveBeenCalledTimes(1);
+    const [url, opts] = fetch.mock.calls[0];
+    expect(url).toBe('/api/events');
+    expect(opts.keepalive).toBe(true);
+    expect(opts.credentials).toBe('omit');
+    expect(JSON.parse(opts.body)).toEqual({ name: 'line_cta_click', page: 'home' });
+  });
+});
