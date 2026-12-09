@@ -127,6 +127,11 @@ export default function LandingPage() {
           {t('hero.badge')}
         </div>
 
+        {/* LINE add-friend CTA (12.12) — before the hero h1 so it is on the first screen */}
+        <div style={{ marginBottom: 24 }}>
+          <LineAddFriendCta page="home" />
+        </div>
+
         <h1 style={{ fontSize: 'clamp(36px,7vw,76px)', fontWeight: 900, lineHeight: 1.15, margin: '0 0 20px' }}>
           {t('hero.line1')}<br />
           <span style={{ background: 'linear-gradient(90deg,#fe2c55,#ff5722,#f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
@@ -153,11 +158,6 @@ export default function LandingPage() {
           <button onClick={() => navigate('/earn')} style={{ fontSize: 15, padding: '14px 28px', borderRadius: 50, fontWeight: 800, cursor: 'pointer', border: 'none', background: 'linear-gradient(135deg,#10b981,#059669)', color: '#fff' }}>
             💸 เริ่มหารายได้ ฿1,000/วัน
           </button>
-        </div>
-
-        {/* LINE add-friend CTA (12.12) */}
-        <div style={{ marginBottom: 48 }}>
-          <LineAddFriendCta page="home" />
         </div>
 
         {/* Stats row */}
