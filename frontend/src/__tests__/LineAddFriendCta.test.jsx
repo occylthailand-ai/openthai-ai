@@ -92,6 +92,21 @@ describe('LINE add-friend CTA', () => {
     }
   });
 
+  it('home page does not show the fabricated live social-proof toast after 5 s', () => {
+    vi.useFakeTimers();
+    try {
+      render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+      // act() flushes the state update from the toast's 4 s start timer.
+      act(() => { vi.advanceTimersByTime(5000); });
+      expect(screen.queryByText(/เพิ่งสร้างคอนเทนต์/)).not.toBeInTheDocument();
+      expect(screen.queryByText(/กำลังใช้งานสด/)).not.toBeInTheDocument();
+      const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
+      expect(link).toHaveAttribute('href', HREF);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('falls back to fetch keepalive when sendBeacon is unavailable', () => {
     Object.defineProperty(navigator, 'sendBeacon', { value: undefined, configurable: true, writable: true });
     trackLineCtaClick('home');
