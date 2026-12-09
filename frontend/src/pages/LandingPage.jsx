@@ -5,6 +5,7 @@ import { apiUrl } from '../apiBase';
 import { useLang } from '../i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import GrowthHooks from '../growth/GrowthHooks';
+import LineAddFriendCta from '../components/LineAddFriendCta';
 
 // ── Data ─────────────────────────────────────────────────────────────────────
 // ข้อมูลโครงสร้างที่ไม่ขึ้นกับภาษา (ราคา/สี/ลำดับ) — ข้อความแปลดึงจาก i18n ผ่าน t('plans')
@@ -152,6 +153,11 @@ export default function LandingPage() {
           <button onClick={() => navigate('/earn')} style={{ fontSize: 15, padding: '14px 28px', borderRadius: 50, fontWeight: 800, cursor: 'pointer', border: 'none', background: 'linear-gradient(135deg,#10b981,#059669)', color: '#fff' }}>
             💸 เริ่มหารายได้ ฿1,000/วัน
           </button>
+        </div>
+
+        {/* LINE add-friend CTA (12.12) */}
+        <div style={{ marginBottom: 48 }}>
+          <LineAddFriendCta page="home" />
         </div>
 
         {/* Stats row */}
