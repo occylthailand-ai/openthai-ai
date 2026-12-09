@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-09T00:55:49.115Z · branch `fix/home-spin-wheel-covers-line-cta` (1 commit(s) ahead of main)
+Generated: 2026-12-09T04:55:28.009Z · branch `fix/drive-report-localstorage-node26` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 397 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 398 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **16 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql, 012_web_cta_events.rollback.sql, 012_web_cta_events.sql
 
 ## Recent commits
-- 1fe066e fix(web): stop welcome spin wheel from covering the LINE add-friend CTA (31 seconds ago)
-- 3c10084 feat(line): 12.12 / ปีใหม่ keyword entry with budget quick-reply buttons (#137) (12 minutes ago)
-- 11d5e57 fix(web): await CTA click insert before responding on /api/events (#138) (22 minutes ago)
-- d85e49e feat(web): LINE add-friend CTA on / and /pricing with anonymous click counter (#136) (29 minutes ago)
-- 4f0c91f fix(line): add a bare trailing remainder to the ร้อย/สิบ place before it (#135) (3 hours ago)
-- 7a9733d fix(line): do not shorten a keyword gift budget before a quantity/duration word (#134) (8 hours ago)
-- 7b8fee9 fix(line): keep full budget before วันปีใหม่ / วันที่ and ignore bare trailing dates (#133) (12 hours ago)
-- 97ff061 fix(line): add up Thai place-value budget chains and treat งบ 12.12 as campaign code (#132) (16 hours ago)
+- 87f3f37 test(web): do not fail the spin-wheel CTA check when localStorage is unavailable (26 seconds ago)
+- 0aa77eb fix(web): stop welcome spin wheel from covering the LINE add-friend CTA (#139) (4 hours ago)
+- 3c10084 feat(line): 12.12 / ปีใหม่ keyword entry with budget quick-reply buttons (#137) (4 hours ago)
+- 11d5e57 fix(web): await CTA click insert before responding on /api/events (#138) (4 hours ago)
+- d85e49e feat(web): LINE add-friend CTA on / and /pricing with anonymous click counter (#136) (4 hours ago)
+- 4f0c91f fix(line): add a bare trailing remainder to the ร้อย/สิบ place before it (#135) (7 hours ago)
+- 7a9733d fix(line): do not shorten a keyword gift budget before a quantity/duration word (#134) (12 hours ago)
+- 7b8fee9 fix(line): keep full budget before วันปีใหม่ / วันที่ and ignore bare trailing dates (#133) (16 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -832,8 +832,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 3,
-  "uptime_sec": 270,
-  "memory_mb": "21.1",
+  "uptime_sec": 267,
+  "memory_mb": "20.4",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
