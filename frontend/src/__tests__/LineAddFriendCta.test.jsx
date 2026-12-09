@@ -58,7 +58,10 @@ describe('LINE add-friend CTA', () => {
   it('home page does not auto-open the welcome spin wheel over the LINE CTA', () => {
     vi.useFakeTimers();
     try {
-      localStorage.removeItem('otai_growth');
+      // Node 25+ ships a built-in localStorage accessor that is undefined unless
+      // --localstorage-file is set. Vitest 1 does not copy jsdom's Storage over it,
+      // so the scheduled Drive Report (node-version: lts/* -> Node 26) threw here.
+      try { globalThis.localStorage?.removeItem('otai_growth'); } catch { /* storage unavailable in this runtime */ }
       render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
       vi.advanceTimersByTime(2500);
       expect(screen.queryByText(/หมุนรับของขวัญต้อนรับ/)).not.toBeInTheDocument();
