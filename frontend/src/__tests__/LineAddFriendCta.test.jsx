@@ -107,6 +107,16 @@ describe('LINE add-friend CTA', () => {
     }
   });
 
+  it('home page places the LINE CTA link before the hero h1 in DOM order', () => {
+    const { container } = render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+    const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
+    expect(link).toHaveAttribute('href', HREF);
+    const h1 = container.querySelector('h1');
+    expect(h1).not.toBeNull();
+    // eslint-disable-next-line no-bitwise
+    expect(link.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('falls back to fetch keepalive when sendBeacon is unavailable', () => {
     Object.defineProperty(navigator, 'sendBeacon', { value: undefined, configurable: true, writable: true });
     trackLineCtaClick('home');
