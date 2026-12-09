@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-09T17:01:28.205Z · branch `feat/line-cta-before-hero-h1` (1 commit(s) ahead of main)
+Generated: 2026-12-09T20:53:34.433Z · branch `fix/home-hero-gift-copy` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 401 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 402 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **16 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql, 012_web_cta_events.rollback.sql, 012_web_cta_events.sql
 
 ## Recent commits
-- b92588a feat(web): move home LINE add-friend CTA before the hero h1 (28 seconds ago)
-- 8b063c4 fix(web): stop fabricated live social-proof toast on the home page (#142) (4 hours ago)
-- 2471c67 fix(web): stop exit-intent popup from covering the LINE add-friend CTA (#141) (8 hours ago)
-- abd1d3c test(web): keep the LINE CTA spin-wheel check green when localStorage is unavailable (#140) (12 hours ago)
-- 0aa77eb fix(web): stop welcome spin wheel from covering the LINE add-friend CTA (#139) (16 hours ago)
-- 3c10084 feat(line): 12.12 / ปีใหม่ keyword entry with budget quick-reply buttons (#137) (16 hours ago)
-- 11d5e57 fix(web): await CTA click insert before responding on /api/events (#138) (16 hours ago)
-- d85e49e feat(web): LINE add-friend CTA on / and /pricing with anonymous click counter (#136) (17 hours ago)
+- 8c8c0c0 fix(web): align home hero and tab title with the LINE gift assistant (31 seconds ago)
+- 69ffdd2 feat(web): move home LINE add-friend CTA before the hero h1 (#143) (4 hours ago)
+- 8b063c4 fix(web): stop fabricated live social-proof toast on the home page (#142) (8 hours ago)
+- 2471c67 fix(web): stop exit-intent popup from covering the LINE add-friend CTA (#141) (12 hours ago)
+- abd1d3c test(web): keep the LINE CTA spin-wheel check green when localStorage is unavailable (#140) (16 hours ago)
+- 0aa77eb fix(web): stop welcome spin wheel from covering the LINE add-friend CTA (#139) (20 hours ago)
+- 3c10084 feat(line): 12.12 / ปีใหม่ keyword entry with budget quick-reply buttons (#137) (20 hours ago)
+- 11d5e57 fix(web): await CTA click insert before responding on /api/events (#138) (20 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -832,8 +832,8 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "watchdog": "idle",
   "last_watchdog": null,
   "system_logs": 3,
-  "uptime_sec": 814,
-  "memory_mb": "22.4",
+  "uptime_sec": 345,
+  "memory_mb": "22.9",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
