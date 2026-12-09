@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-08T21:27:38.865Z · branch `fix/gift-bare-remainder` (1 commit(s) ahead of main)
+Generated: 2026-12-09T00:24:03.331Z · branch `feat/line-add-friend-cta` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 393 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 394 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -798,17 +798,17 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ✅ **Route components exist on disk** — all 98 route components resolved
 - ✅ **No duplicate skill IDs** — all skill IDs unique
 - ✅ **No duplicate route paths** — all route paths unique
-- ℹ️ **14 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql
+- ℹ️ **16 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql, 012_web_cta_events.rollback.sql, 012_web_cta_events.sql
 
 ## Recent commits
-- ee4c28c fix(line): add a bare trailing remainder to the ร้อย/สิบ place before it (39 seconds ago)
-- 7a9733d fix(line): do not shorten a keyword gift budget before a quantity/duration word (#134) (4 hours ago)
-- 7b8fee9 fix(line): keep full budget before วันปีใหม่ / วันที่ and ignore bare trailing dates (#133) (8 hours ago)
-- 97ff061 fix(line): add up Thai place-value budget chains and treat งบ 12.12 as campaign code (#132) (12 hours ago)
-- 100d04b fix(line): read ร้อย/แสน/ล้าน budgets and ignore trailing calendar years (#131) (16 hours ago)
-- 0e9bd3e test(line): webhook gift-event insert path (mocked Supabase) + bare-amount/English gift parsing (#130) (20 hours ago)
-- db8c55b fix(line): recognize Chinese New Year and work gift recipients (#129) (25 hours ago)
-- 03f6ea1 fix(line): stop ordinary chat from being treated as gift intent (#128) (29 hours ago)
+- 1dc373d feat(web): LINE add-friend CTA on / and /pricing with anonymous click counter (25 seconds ago)
+- 4f0c91f fix(line): add a bare trailing remainder to the ร้อย/สิบ place before it (#135) (3 hours ago)
+- 7a9733d fix(line): do not shorten a keyword gift budget before a quantity/duration word (#134) (7 hours ago)
+- 7b8fee9 fix(line): keep full budget before วันปีใหม่ / วันที่ and ignore bare trailing dates (#133) (11 hours ago)
+- 97ff061 fix(line): add up Thai place-value budget chains and treat งบ 12.12 as campaign code (#132) (15 hours ago)
+- 100d04b fix(line): read ร้อย/แสน/ล้าน budgets and ignore trailing calendar years (#131) (19 hours ago)
+- 0e9bd3e test(line): webhook gift-event insert path (mocked Supabase) + bare-amount/English gift parsing (#130) (23 hours ago)
+- db8c55b fix(line): recognize Chinese New Year and work gift recipients (#129) (27 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 0,
-  "memory_mb": "21.0",
+  "system_logs": 3,
+  "uptime_sec": 346,
+  "memory_mb": "21.2",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
@@ -996,7 +996,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | /tax-calculator | TaxCalculatorPage | public |
 | * | NotFoundPage | public |
 
-## Backend modules (backend/*.js — 37 files)
+## Backend modules (backend/*.js — 38 files)
 | File | Lines | Purpose (from header comment) |
 |---|---|---|
 | `agent-orchestrator.js` | 66 | — |
@@ -1007,6 +1007,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `content-blueprint.js` | 282 | Content Blueprint — พิมพ์เขียวโครงสร้างเนื้อหา 8 หมวด (Maslow + มิติดิจิทัล + 7 กลุ่มอุตสาหกรรม) |
 | `corporate-system.js` | 194 | Global Standard: SET/MAI · SEC Thailand · IFRS · ESG · Governance |
 | `credits.js` | 203 | Credit ledger — เครดิตจริงจากรางวัล (spin / streak) ใช้ generate เกินโควต้าฟรีได้ |
+| `cta-events.js` | 66 | ทำแทน — anonymous website CTA click counter (table public.web_cta_events, |
 | `disputes.js` | 280 | Order Disputes — เปิดข้อพิพาท + AI-assist arbitration + ปล่อย/คืนเงินประกัน (escrow) |
 | `gift-assistant.js` | 398 | ทำแทน — LINE gift picker (hero feature in the playbook). |
 | `gift-events.js` | 56 | ทำแทน — anonymous LINE gift-picker funnel counters (table public.line_gift_events, |
@@ -1027,7 +1028,7 @@ endpoints, missing route components, duplicate IDs) and fails CI
 | `progress-tracker.js` | 322 | 360° Progress Tracker — Thamthaen |
 | `rag-pipeline.js` | 149 | Lazy Supabase client: '@supabase/supabase-js' is NOT a declared dependency and |
 | `sdk-gen.js` | 204 | Thamthaen — SDK Generator (Stainless-style) |
-| `server.js` | 7994 | Vercel serverless detection |
+| `server.js` | 8031 | Vercel serverless detection |
 | `tenant-manager.js` | 250 | Each tenant (store/business) gets: |
 | `vault.js` | 90 | — |
 | `vector-memory-supabase.js` | 194 | Drop-in replacement สำหรับ vector-memory.js เมื่อ Supabase พร้อม |
@@ -1089,6 +1090,8 @@ Presence here means the SQL exists in the repo — it does **not** mean it has b
 - 010_security_advisor_fixes.sql
 - 011_line_gift_events.rollback.sql
 - 011_line_gift_events.sql
+- 012_web_cta_events.rollback.sql
+- 012_web_cta_events.sql
 - FULL-MIGRATION.sql
 - credits-schema.sql
 - orders-schema.sql

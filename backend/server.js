@@ -15,6 +15,7 @@ import https from 'https';
 import { checkLineWebhook } from './middleware/line-signature.js';
 import { giftReply, ratingQuickReply, parseRatingPostback, campaignKeywordReply, giftEntryQuickReply } from './gift-assistant.js';
 import { createGiftEventStore } from './gift-events.js';
+import { createCtaEventStore } from './cta-events.js';
 import { createOpenRouterClient } from './openrouter-client.js';
 import { openapiSpec } from './openapi.js';
 import { handleMcp } from './mcp-handler.js';
@@ -7536,6 +7537,42 @@ app.get('/api/admin/gift-kpi', adminLimiter, async (req, res) => {
   } catch (e) {
     addLog('warn', 'LINE', `gift-kpi error: ${e.message}`);
     res.status(502).json({ success: false, message: 'gift_kpi_unavailable' });
+  }
+});
+
+// ── Anonymous website CTA click counter (LINE add-friend button on / and /pricing) ──
+// POST /api/events { name: 'line_cta_click', page: 'home' | 'pricing' }
+// Stores only { name, page } + timestamp in public.web_cta_events. The request IP is used
+// only by the in-memory rate limiter and is never written to the table. Extra body fields are ignored.
+const ctaEvents = createCtaEventStore({ logger: { warn: (m) => addLog('warn', 'CTA', m) } });
+const _ctaEventLimiter = rateLimit({ windowMs: 60_000, max: 30, standardHeaders: false, legacyHeaders: false, message: { success: false } });
+const ctaEventLimiter = process.env.DISABLE_RATE_LIMIT === '1' ? (req, res, next) => next() : _ctaEventLimiter;
+
+// sendBeacon / fetch may send the JSON body as text/plain (a CORS-"simple" content type),
+// which the global JSON parser skips — parse that small text body here.
+const ctaTextBody = express.text({ type: ['text/plain'], limit: '1kb' });
+
+app.post('/api/events', ctaEventLimiter, ctaTextBody, (req, res) => {
+  let raw = req.body;
+  if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch { raw = null; } }
+  const ev = ctaEvents.parse(raw);
+  if (!ev) return res.status(400).json({ success: false, error: 'unknown_event' });
+  // Best-effort, non-blocking: the click must never delay or break the page.
+  ctaEvents.record(ev.name, ev.page);
+  res.status(202).json({ success: true });
+});
+
+// GET /api/admin/cta-kpi — aggregate CTA click counts per page (last 7 / 30 days). Admin only.
+app.get('/api/admin/cta-kpi', adminLimiter, async (req, res) => {
+  const key = req.headers['x-admin-key'];
+  if (!checkAdminKey(key)) return res.status(401).json({ success: false, message: adminDenyMessage() });
+  try {
+    const data = await ctaEvents.kpi();
+    if (!data) return res.json({ success: true, data: null, note: 'Supabase not configured' });
+    res.json({ success: true, generated_at: new Date().toISOString(), data });
+  } catch (e) {
+    addLog('warn', 'CTA', `cta-kpi error: ${e.message}`);
+    res.status(502).json({ success: false, message: 'cta_kpi_unavailable' });
   }
 });
 
