@@ -13,7 +13,7 @@ import { fileURLToPath } from 'url';
 import cron from 'node-cron';
 import https from 'https';
 import { checkLineWebhook } from './middleware/line-signature.js';
-import { giftReply, ratingQuickReply, parseRatingPostback } from './gift-assistant.js';
+import { giftReply, ratingQuickReply, parseRatingPostback, campaignKeywordReply, giftEntryQuickReply } from './gift-assistant.js';
 import { createGiftEventStore } from './gift-events.js';
 import { createOpenRouterClient } from './openrouter-client.js';
 import { openapiSpec } from './openapi.js';
@@ -7439,12 +7439,21 @@ app.post('/api/line/webhook', express.raw({ type: '*/*', limit: '1mb' }), async 
       // Hero feature: gift picker (ask for who / budget / occasion, then 3 ideas + blessing).
       // Previously this branch called smartGenerate(), which ignores prompt_override and
       // returns product-content JSON with no .content field, so AI replies never reached LINE.
-      const gift = giftReply(userMsg);
+      // 12.12 campaign: the whole message is "1212" / "12.12" / "๑๒๑๒" / "ปีใหม่"
+      // → gift-picker entry reply + budget quick-reply buttons (logged as gift_ask).
+      const keyword = campaignKeywordReply(userMsg);
+      const gift = keyword ? null : giftReply(userMsg);
       let quickReply = null;
       try {
-        if (gift?.kind === 'ask') {
+        if (keyword) {
+          replyText = keyword.text;
+          quickReply = keyword.quickReply;
+          giftEvents.record('gift_ask');
+        } else if (gift?.kind === 'ask') {
           replyText = gift.text;
           giftEvents.record('gift_ask');
+          // Optional: same budget buttons on the existing bare "ของขวัญ" entry reply.
+          quickReply = giftEntryQuickReply(userMsg);
         } else if (gift?.kind === 'ideas') {
           const r = await routeAI('bulk', gift.prompt, { maxTokens: 700 });
           replyText = r.text ? r.text.slice(0, 4000) : gift.fallback;

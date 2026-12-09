@@ -264,3 +264,62 @@ describe('gift rating quick reply', () => {
     for (const bad of ['tt_rate=sideways', 'x=tt_rate=up', 'tt_rate=up&a=1', '', null, undefined, 5]) assert.equal(parseRatingPostback(bad), null);
   });
 });
+
+describe('12.12 campaign keyword entry (exact whole-message match)', () => {
+  it('replies to a bare "1212" / "12.12" / "๑๒๑๒" with the 12.12 draft text and budget buttons', async () => {
+    const { campaignKeywordReply } = await import('../../gift-assistant.js');
+    const expected = 'สวัสดีครับ 🎁 12.12 นี้ ให้ทำแทนช่วยเลือกของขวัญตามงบครับ\n\nแตะเลือกงบด้านล่างได้เลย\nหรือพิมพ์บอกว่าให้ใคร งบเท่าไร และโอกาสอะไร\nเช่น "ของขวัญให้แม่ งบ 500 บาท วันปีใหม่"\nแล้วรับไอเดียของขวัญ 3 แบบ พร้อมคำอวยพรสั้น ๆ ครับ\n\n👉 พิมพ์ 1212 ที่ LINE @117rouni เมื่อไรก็ได้ครับ\n🌐 https://openthai-ai.vercel.app\n\n*ราคาที่แนะนำเป็นราคาประมาณการ ราคาจริงเปลี่ยนได้ เช็กราคาที่ร้านอีกครั้งนะครับ';
+    for (const t of ['1212', '12.12', '๑๒๑๒', '  1212  ', '\n๑๒๑๒\n']) {
+      const r = campaignKeywordReply(t);
+      assert.equal(r?.keyword, '1212', JSON.stringify(t));
+      assert.equal(r.text, expected);
+      assert.deepEqual(r.quickReply.items.map((i) => i.action.label), ['งบ 100 บาท', 'งบ 300 บาท', 'งบ 500 บาท', 'งบ 1,000 บาท']);
+    }
+  });
+  it('replies to a bare "ปีใหม่" with the New Year draft text and จับฉลาก budget buttons', async () => {
+    const { campaignKeywordReply } = await import('../../gift-assistant.js');
+    const expected = 'สวัสดีครับ 🎉 หาของขวัญปีใหม่ หรือของจับฉลากอยู่ใช่ไหมครับ?\n\nให้ทำแทนช่วยคิดได้ครับ แตะเลือกงบด้านล่าง\nหรือพิมพ์บอกว่าให้ใครและงบเท่าไร\nเช่น "ของขวัญปีใหม่ให้เพื่อน งบ 300 บาท" ครับ\nแล้วรับไอเดียของขวัญ 3 แบบ พร้อมคำอวยพรสั้น ๆ ครับ\n\n👉 พิมพ์ 1212 ที่ LINE @117rouni\n🌐 https://openthai-ai.vercel.app\n\n*ราคาที่แนะนำเป็นราคาประมาณการ เช็กราคาจริงที่ร้านอีกครั้งนะครับ';
+    const r = campaignKeywordReply(' ปีใหม่ ');
+    assert.equal(r?.keyword, 'newyear');
+    assert.equal(r.text, expected);
+    assert.deepEqual(r.quickReply.items.map((i) => i.action.label), ['จับฉลาก งบ 100', 'จับฉลาก งบ 300', 'จับฉลาก งบ 500', 'จับฉลาก งบ 1,000']);
+  });
+  it('does not treat a keyword inside a longer sentence as a campaign entry', async () => {
+    const { campaignKeywordReply } = await import('../../gift-assistant.js');
+    for (const t of ['ของขวัญ 1212', '1212 ครับ', 'โปร 12.12 มีอะไรบ้าง', 'ปีใหม่นี้ไปไหนดี', 'สวัสดีปีใหม่', '12121', '12,12', '๑๒.๑๒', '', '   ', null, undefined]) {
+      assert.equal(campaignKeywordReply(t), null, String(t));
+    }
+    // Existing gift flow unchanged for partial matches.
+    assert.equal(giftReply('ของขวัญ 1212').kind, 'ask');
+    assert.equal(parseGiftRequest('ของขวัญ 1212').budget, null);
+    assert.equal(giftReply('ของขวัญปีใหม่ให้แม่ งบ 500 บาท').kind, 'ideas');
+  });
+  it('every budget button is a LINE message action whose text starts the gift picker with the right budget', async () => {
+    const { budgetQuickReply, giftEntryQuickReply } = await import('../../gift-assistant.js');
+    const seg = new Intl.Segmenter('th', { granularity: 'grapheme' });
+    const expected = [
+      ['ของขวัญปีใหม่ งบ 100 บาท', 100],
+      ['ของขวัญปีใหม่ งบ 300 บาท', 300],
+      ['ของขวัญปีใหม่ งบ 500 บาท', 500],
+      ['ของขวัญปีใหม่ งบ 1,000 บาท', 1000],
+    ];
+    const variants = [budgetQuickReply('1212'), budgetQuickReply('newyear'), giftEntryQuickReply('ของขวัญ')];
+    for (const q of variants) {
+      assert.ok(q.items.length <= 13);
+      assert.equal(q.items.length, 4);
+      q.items.forEach((item, i) => {
+        assert.equal(item.type, 'action');
+        assert.equal(item.action.type, 'message');
+        assert.equal(item.action.text, expected[i][0]);
+        assert.ok([...seg.segment(item.action.label)].length <= 20, item.action.label);
+        assert.equal(isGiftIntent(item.action.text), true, item.action.text);
+        const r = giftReply(item.action.text);
+        assert.equal(r.kind, 'ask');
+        assert.deepEqual(r.request, { recipient: null, budget: expected[i][1], occasion: 'ปีใหม่' });
+      });
+    }
+    assert.deepEqual(giftEntryQuickReply('ของขวัญ').items.map((i) => i.action.label),
+      ['จับฉลากปีใหม่ งบ 100', 'จับฉลากปีใหม่ งบ 300', 'จับฉลากปีใหม่ งบ 500', 'จับฉลากปีใหม่ งบ 1,000']);
+    assert.equal(giftEntryQuickReply('ของขวัญให้แม่'), null);
+  });
+});

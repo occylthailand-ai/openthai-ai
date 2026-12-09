@@ -395,3 +395,51 @@ export function parseRatingPostback(data) {
   const m = /^tt_rate=(up|down)$/.exec(String(data ?? ''));
   return m ? m[1] : null;
 }
+
+// ── 12.12 campaign keyword entry (drafts: campaigns/1212-launch/line-keywords.md) ──
+// Only when the WHOLE trimmed message is a keyword; a keyword inside a longer
+// sentence keeps the existing flow.
+export const CAMPAIGN_KEYWORDS_1212 = ['1212', '12.12', '๑๒๑๒'];
+export const CAMPAIGN_KEYWORD_NEWYEAR = 'ปีใหม่';
+export const GIFT_ENTRY_KEYWORD = 'ของขวัญ';
+
+const KEYWORD_REPLY_1212 = 'สวัสดีครับ 🎁 12.12 นี้ ให้ทำแทนช่วยเลือกของขวัญตามงบครับ\n\nแตะเลือกงบด้านล่างได้เลย\nหรือพิมพ์บอกว่าให้ใคร งบเท่าไร และโอกาสอะไร\nเช่น "ของขวัญให้แม่ งบ 500 บาท วันปีใหม่"\nแล้วรับไอเดียของขวัญ 3 แบบ พร้อมคำอวยพรสั้น ๆ ครับ\n\n👉 พิมพ์ 1212 ที่ LINE @117rouni เมื่อไรก็ได้ครับ\n🌐 https://openthai-ai.vercel.app\n\n*ราคาที่แนะนำเป็นราคาประมาณการ ราคาจริงเปลี่ยนได้ เช็กราคาที่ร้านอีกครั้งนะครับ';
+
+const KEYWORD_REPLY_NEWYEAR = 'สวัสดีครับ 🎉 หาของขวัญปีใหม่ หรือของจับฉลากอยู่ใช่ไหมครับ?\n\nให้ทำแทนช่วยคิดได้ครับ แตะเลือกงบด้านล่าง\nหรือพิมพ์บอกว่าให้ใครและงบเท่าไร\nเช่น "ของขวัญปีใหม่ให้เพื่อน งบ 300 บาท" ครับ\nแล้วรับไอเดียของขวัญ 3 แบบ พร้อมคำอวยพรสั้น ๆ ครับ\n\n👉 พิมพ์ 1212 ที่ LINE @117rouni\n🌐 https://openthai-ai.vercel.app\n\n*ราคาที่แนะนำเป็นราคาประมาณการ เช็กราคาจริงที่ร้านอีกครั้งนะครับ';
+
+// Budget buttons: each sends a message that already starts the gift picker.
+const BUDGET_BUTTON_TEXTS = [
+  ['100', 'ของขวัญปีใหม่ งบ 100 บาท'],
+  ['300', 'ของขวัญปีใหม่ งบ 300 บาท'],
+  ['500', 'ของขวัญปีใหม่ งบ 500 บาท'],
+  ['1,000', 'ของขวัญปีใหม่ งบ 1,000 บาท'],
+];
+const BUTTON_LABELS = {
+  '1212': (n) => `งบ ${n} บาท`,
+  newyear: (n) => `จับฉลาก งบ ${n}`,
+  gift: (n) => `จับฉลากปีใหม่ งบ ${n}`,
+};
+
+export function budgetQuickReply(variant) {
+  const label = BUTTON_LABELS[variant];
+  if (!label) return null;
+  return {
+    items: BUDGET_BUTTON_TEXTS.map(([n, text]) => ({
+      type: 'action',
+      action: { type: 'message', label: label(n), text },
+    })),
+  };
+}
+
+// Returns { keyword: '1212' | 'newyear', text, quickReply } or null.
+export function campaignKeywordReply(text) {
+  const t = String(text ?? '').trim();
+  if (CAMPAIGN_KEYWORDS_1212.includes(t)) return { keyword: '1212', text: KEYWORD_REPLY_1212, quickReply: budgetQuickReply('1212') };
+  if (t === CAMPAIGN_KEYWORD_NEWYEAR) return { keyword: 'newyear', text: KEYWORD_REPLY_NEWYEAR, quickReply: budgetQuickReply('newyear') };
+  return null;
+}
+
+// Quick-reply buttons for the existing "ของขวัญ" entry reply (exact match only).
+export function giftEntryQuickReply(text) {
+  return String(text ?? '').trim() === GIFT_ENTRY_KEYWORD ? budgetQuickReply('gift') : null;
+}
