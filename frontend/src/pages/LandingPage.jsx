@@ -64,7 +64,7 @@ export default function LandingPage() {
   const [joining, setJoining] = useState(false);
   const [skills, setSkills] = useState(null); // live จาก /api/skills
 
-  useEffect(() => { document.title = 'ทำแทน — สร้างคอนเทนต์ TikTok ปัง ด้วย AI ไทยแท้'; }, []);
+  useEffect(() => { document.title = 'Thamthaen | ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ'; }, []);
   useEffect(() => { fetch(apiUrl('/api/skills')).then(r => r.json()).then(d => { if (d.success) setSkills(d); }).catch(() => {}); }, []);
 
   const handleFreeStart = () => navigate('/ai-generator');
