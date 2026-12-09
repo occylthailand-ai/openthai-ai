@@ -95,7 +95,8 @@ describe('POST /api/events end-to-end (mocked Supabase)', () => {
   it('202 for a valid click event', async () => {
     const r = await post({ name: 'line_cta_click', page: 'home' });
     assert.equal(r.status, 202);
-    assert.deepEqual(await r.json(), { success: true });
+    // stored=false here: the child points at a fake Supabase host (best-effort write)
+    assert.deepEqual(await r.json(), { success: true, stored: false });
   });
   it('202 when sent as a sendBeacon text/plain blob carrying JSON', async () => {
     assert.equal((await post(JSON.stringify({ name: 'line_cta_click', page: 'pricing' }), 'text/plain;charset=UTF-8')).status, 202);

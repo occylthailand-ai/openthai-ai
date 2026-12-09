@@ -7552,14 +7552,15 @@ const ctaEventLimiter = process.env.DISABLE_RATE_LIMIT === '1' ? (req, res, next
 // which the global JSON parser skips — parse that small text body here.
 const ctaTextBody = express.text({ type: ['text/plain'], limit: '1kb' });
 
-app.post('/api/events', ctaEventLimiter, ctaTextBody, (req, res) => {
+app.post('/api/events', ctaEventLimiter, ctaTextBody, async (req, res) => {
   let raw = req.body;
   if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch { raw = null; } }
   const ev = ctaEvents.parse(raw);
   if (!ev) return res.status(400).json({ success: false, error: 'unknown_event' });
-  // Best-effort, non-blocking: the click must never delay or break the page.
-  ctaEvents.record(ev.name, ev.page);
-  res.status(202).json({ success: true });
+  // Best-effort: await the insert (max 5 s timeout inside record) BEFORE responding —
+  // on Vercel serverless, work left running after the response can be frozen and lost.
+  const stored = await ctaEvents.record(ev.name, ev.page);
+  res.status(202).json({ success: true, stored });
 });
 
 // GET /api/admin/cta-kpi — aggregate CTA click counts per page (last 7 / 30 days). Admin only.
