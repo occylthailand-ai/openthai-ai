@@ -55,6 +55,21 @@ describe('LINE add-friend CTA', () => {
     expect(JSON.parse(text)).toEqual({ name: 'line_cta_click', page: 'pricing' });
   });
 
+  it('home page does not auto-open the welcome spin wheel over the LINE CTA', () => {
+    vi.useFakeTimers();
+    try {
+      localStorage.removeItem('otai_growth');
+      render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+      vi.advanceTimersByTime(2500);
+      expect(screen.queryByText(/หมุนรับของขวัญต้อนรับ/)).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'หมุนเลย!' })).not.toBeInTheDocument();
+      const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
+      expect(link).toHaveAttribute('href', HREF);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('falls back to fetch keepalive when sendBeacon is unavailable', () => {
     Object.defineProperty(navigator, 'sendBeacon', { value: undefined, configurable: true, writable: true });
     trackLineCtaClick('home');
