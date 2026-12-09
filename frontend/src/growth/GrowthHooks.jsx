@@ -1,5 +1,4 @@
 import React from 'react';
-import LiveSocialProof from './LiveSocialProof';
 import StreakToast from './StreakToast';
 
 // รวม growth hooks ทั้งหมดไว้ที่เดียว — mount ในหน้าที่ traffic สูง
@@ -11,12 +10,14 @@ import StreakToast from './StreakToast';
 //     "เพิ่มเพื่อน LINE แล้วพิมพ์ 1212" (แบบเดียวกับ WelcomeSpinWheel ใน #139)
 //     ไฟล์ frontend/src/growth/ExitIntentModal.jsx ยังอยู่ เปิดกลับได้โดย mount ที่นี่
 //   • StreakToast      : นับวันกลับมาใช้ + เครดิตโบนัส
-//   • LiveSocialProof  : FOMO ป๊อปอัปสด
+//   • LiveSocialProof  : หยุดเปิดบน / — toast มุมล่างซ้ายหลังโหลด 4 วิ แสดงชื่อ/เมือง
+//     ที่แต่งขึ้น "{name} จาก {city} เพิ่งสร้างคอนเทนต์ …" + "กำลังใช้งานสด"
+//     (social proof ที่ไม่ใช่ข้อมูลจริง) ไฟล์ frontend/src/growth/LiveSocialProof.jsx
+//     ยังอยู่ เปิดกลับได้โดย mount ที่นี่
 export default function GrowthHooks() {
   return (
     <>
       <StreakToast />
-      <LiveSocialProof />
     </>
   );
 }
