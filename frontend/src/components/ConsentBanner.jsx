@@ -78,30 +78,27 @@ export default function ConsentBanner() {
   if (!show) return null
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-gray-200 shadow-2xl">
-      <div className="max-w-5xl mx-auto px-4 py-4">
+    // The built CSS has no Tailwind utilities, so position/size are set inline.
+    // Compact on mobile: one short line + small buttons, so the banner stays at the
+    // bottom edge and never covers the hero subtitle or the LINE add-friend CTA.
+    <div data-testid="consent-banner" role="region" aria-label="คุกกี้ / PDPA" style={bannerWrap}>
+      <div style={bannerInner}>
 
         {/* Compact view */}
         {!expanded && (
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-            <div className="flex-1">
-              <p className="text-sm text-gray-700">
-                🍪 เราใช้คุกกี้และประมวลผลข้อมูลตาม{' '}
-                <a href="/privacy" className="text-orange-500 hover:underline">นโยบายคุ้มครองข้อมูลส่วนบุคคล</a>{' '}
-                (PDPA) คุณสามารถเลือกยินยอมแต่ละวัตถุประสงค์ได้
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2 flex-shrink-0">
-              <button onClick={() => setExpanded(true)}
-                className="text-xs text-gray-500 border border-gray-300 rounded-lg px-3 py-2 hover:bg-gray-50 transition">
+          <div style={compactRow}>
+            <p style={compactText}>
+              🍪 คุกกี้และข้อมูลตาม{' '}
+              <a href="/privacy" style={{ color: '#a5b4fc', textDecoration: 'underline' }}>นโยบาย PDPA</a>
+            </p>
+            <div style={btnRow}>
+              <button onClick={() => setExpanded(true)} style={ghostBtn}>
                 ปรับแต่ง
               </button>
-              <button onClick={rejectOptional}
-                className="text-xs text-gray-600 border border-gray-300 rounded-lg px-3 py-2 hover:bg-gray-50 transition">
-                ยอมรับเฉพาะที่จำเป็น
+              <button onClick={rejectOptional} style={ghostBtn}>
+                จำเป็นเท่านั้น
               </button>
-              <button onClick={acceptAll}
-                className="text-xs bg-orange-500 text-white rounded-lg px-4 py-2 hover:bg-orange-600 transition font-medium">
+              <button onClick={acceptAll} style={primaryBtn}>
                 ยอมรับทั้งหมด
               </button>
             </div>
@@ -111,53 +108,49 @@ export default function ConsentBanner() {
         {/* Expanded view */}
         {expanded && (
           <div>
-            <div className="flex items-center justify-between mb-3">
-              <h3 className="font-bold text-gray-800 text-sm">ตั้งค่าความเป็นส่วนตัว</h3>
-              <button onClick={() => setExpanded(false)}
-                className="text-gray-400 hover:text-gray-600 text-lg leading-none">×</button>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+              <h3 style={{ fontWeight: 700, color: '#f8fafc', fontSize: 14, margin: 0 }}>ตั้งค่าความเป็นส่วนตัว</h3>
+              <button onClick={() => setExpanded(false)} aria-label="close"
+                style={{ background: 'none', border: 'none', color: '#94a3b8', fontSize: 18, lineHeight: 1, cursor: 'pointer' }}>×</button>
             </div>
 
-            <div className="space-y-2 mb-4">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginBottom: 10 }}>
               {/* บริการหลัก — required */}
-              <div className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                <input type="checkbox" checked disabled
-                  className="mt-0.5 w-4 h-4 accent-orange-500 cursor-not-allowed" />
+              <div style={purposeRow}>
+                <input type="checkbox" checked disabled style={{ marginTop: 2, cursor: 'not-allowed' }} />
                 <div>
-                  <p className="text-sm font-medium text-gray-700">บริการหลัก <span className="text-gray-400 text-xs">(จำเป็น)</span></p>
-                  <p className="text-xs text-gray-500">ประมวลผลบนฐาน "สัญญา" — ปิดไม่ได้</p>
+                  <p style={purposeTitle}>บริการหลัก <span style={{ color: '#64748b', fontSize: 12 }}>(จำเป็น)</span></p>
+                  <p style={purposeDesc}>ประมวลผลบนฐาน "สัญญา" — ปิดไม่ได้</p>
                 </div>
               </div>
 
               {PURPOSES.map(p => (
-                <label key={p.id} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg cursor-pointer hover:bg-gray-100 transition">
+                <label key={p.id} style={{ ...purposeRow, cursor: 'pointer' }}>
                   <input type="checkbox" checked={choices[p.id]}
                     onChange={() => toggleChoice(p.id)}
-                    className="mt-0.5 w-4 h-4 accent-orange-500" />
+                    style={{ marginTop: 2 }} />
                   <div>
-                    <p className="text-sm font-medium text-gray-700">{p.label}</p>
-                    <p className="text-xs text-gray-500">{p.desc}</p>
+                    <p style={purposeTitle}>{p.label}</p>
+                    <p style={purposeDesc}>{p.desc}</p>
                   </div>
                 </label>
               ))}
             </div>
 
-            <div className="text-xs text-gray-400 mb-3">
+            <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 10 }}>
               คุณสามารถเปลี่ยนการตั้งค่าได้ที่{' '}
-              <a href="/privacy" className="text-orange-500 hover:underline">ศูนย์ความเป็นส่วนตัว</a>{' '}
+              <a href="/privacy" style={{ color: '#a5b4fc', textDecoration: 'underline' }}>ศูนย์ความเป็นส่วนตัว</a>{' '}
               หรือติดต่อ privacy@openthai-ai.com
             </div>
 
-            <div className="flex gap-2 justify-end">
-              <button onClick={rejectOptional}
-                className="text-xs text-gray-600 border border-gray-300 rounded-lg px-3 py-2 hover:bg-gray-50 transition">
+            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+              <button onClick={rejectOptional} style={ghostBtn}>
                 เฉพาะที่จำเป็น
               </button>
-              <button onClick={acceptSelected}
-                className="text-xs bg-orange-500 text-white rounded-lg px-4 py-2 hover:bg-orange-600 transition font-medium">
+              <button onClick={acceptSelected} style={primaryBtn}>
                 บันทึกการตั้งค่า
               </button>
-              <button onClick={acceptAll}
-                className="text-xs bg-gray-800 text-white rounded-lg px-4 py-2 hover:bg-gray-700 transition font-medium">
+              <button onClick={acceptAll} style={ghostBtn}>
                 ยอมรับทั้งหมด
               </button>
             </div>
@@ -182,3 +175,19 @@ export function useConsent(purposeId) {
 export function clearConsent() {
   try { localStorage.removeItem(STORAGE_KEY) } catch { /* ignore */ }
 }
+
+// ── Inline styles (no Tailwind in the built CSS) ──────────────────────────────
+const bannerWrap = {
+  position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 9999,
+  background: 'rgba(8,8,18,0.97)', backdropFilter: 'blur(20px)',
+  borderTop: '1px solid rgba(255,255,255,0.1)', color: '#cbd5e1',
+}
+const bannerInner = { maxWidth: 1000, margin: '0 auto', padding: '8px 4%' }
+const compactRow = { display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }
+const compactText = { flex: '1 1 160px', margin: 0, fontSize: 12, lineHeight: 1.4, color: '#cbd5e1' }
+const btnRow = { display: 'flex', gap: 6, flexShrink: 0, flexWrap: 'wrap' }
+const ghostBtn = { background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', borderRadius: 50, padding: '6px 12px', color: '#cbd5e1', fontSize: 12, cursor: 'pointer' }
+const primaryBtn = { background: 'linear-gradient(135deg,#fe2c55,#6366f1)', border: 'none', borderRadius: 50, padding: '7px 14px', color: '#fff', fontSize: 12, fontWeight: 700, cursor: 'pointer' }
+const purposeRow = { display: 'flex', alignItems: 'flex-start', gap: 10, padding: '8px 10px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8 }
+const purposeTitle = { margin: 0, fontSize: 13, fontWeight: 600, color: '#e2e8f0' }
+const purposeDesc = { margin: 0, fontSize: 12, color: '#94a3b8' }
