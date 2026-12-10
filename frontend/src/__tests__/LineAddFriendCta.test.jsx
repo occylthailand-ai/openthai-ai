@@ -5,6 +5,8 @@ import { MemoryRouter } from 'react-router-dom';
 import LineAddFriendCta, { LINE_ADD_FRIEND_URL, trackLineCtaClick } from '../components/LineAddFriendCta';
 import LandingPage from '../pages/LandingPage';
 import PricingPage from '../pages/PricingPage';
+import App from '../App';
+import { LanguageProvider } from '../i18n';
 
 const HREF = 'https://line.me/R/ti/p/@117rouni';
 
@@ -130,6 +132,42 @@ describe('LINE add-friend CTA', () => {
     expect(document.title).not.toMatch(/TikTok/);
     const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
     expect(link).toHaveAttribute('href', HREF);
+  });
+
+  it('home page has no "฿1,000/วัน" earn claim and the nav says "พาร์ทเนอร์"', () => {
+    const { container } = render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+    expect(container.textContent).not.toContain('฿1,000/วัน');
+    const partner = [...container.querySelectorAll('button')].filter((b) => /พาร์ทเนอร์/.test(b.textContent));
+    expect(partner.length).toBeGreaterThanOrEqual(2); // nav "พาร์ทเนอร์" + hero "ร่วมเป็นพาร์ทเนอร์ทำแทน"
+    for (const b of partner) {
+      expect(b.textContent).not.toMatch(/฿|\/วัน|\/day|每天|\d/);
+    }
+    const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
+    expect(link).toHaveAttribute('href', HREF);
+  });
+
+  it('home footer tagline has no "TikTok" and no platform count', () => {
+    const { container } = render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+    const footer = container.querySelector('footer');
+    expect(footer).not.toBeNull();
+    expect(footer.textContent).not.toMatch(/TikTok/i);
+    expect(footer.textContent).not.toContain('241');
+    expect(footer.textContent).toContain('ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ');
+  });
+
+  it('renders exactly one cookie consent banner (the kept ConsentBanner)', async () => {
+    // Same guard as #140: Node 25+ built-in localStorage accessor can be undefined.
+    try { globalThis.localStorage?.removeItem('openthai_consent_v1.0.0'); } catch { /* storage unavailable */ }
+    try { globalThis.localStorage?.removeItem('openthai_consent_v1'); } catch { /* storage unavailable */ }
+    try { globalThis.localStorage?.removeItem('auth_token'); } catch { /* storage unavailable */ }
+    const { container } = render(<LanguageProvider><App /></LanguageProvider>);
+    await screen.findAllByText(/คุกกี้/, {}, { timeout: 4000 });
+    const banners = [...container.querySelectorAll('[data-testid="consent-banner"]')];
+    const cookieTexts = screen.queryAllByText(/เราใช้คุกกี้|คุกกี้และข้อมูลตาม/);
+    expect(banners.length).toBe(1);
+    expect(cookieTexts.length).toBe(1);
+    // PDPABanner's own copy must not render
+    expect(screen.queryByText(/ยอมรับทั้งหมด ✓/)).not.toBeInTheDocument();
   });
 
   it('falls back to fetch keepalive when sendBeacon is unavailable', () => {

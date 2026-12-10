@@ -109,7 +109,7 @@ export default function LandingPage() {
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 0 }}>
           <LanguageSwitcher />
-          <button onClick={() => navigate('/earn')} style={{ ...ghostBtn, color: '#6ee7b7', borderColor: 'rgba(16,185,129,0.4)' }}>💸 หารายได้</button>
+          <button onClick={() => navigate('/earn')} style={{ ...ghostBtn, color: '#6ee7b7', borderColor: 'rgba(16,185,129,0.4)' }}>พาร์ทเนอร์</button>
           <button onClick={() => navigate('/affiliate')} style={ghostBtn}>{t('nav.affiliate')}</button>
           <button onClick={() => navigate('/pricing')} style={ghostBtn}>{t('nav.pricing')}</button>
           <button onClick={() => navigate('/login')} style={ghostBtn}>{t('nav.login')}</button>
@@ -118,7 +118,7 @@ export default function LandingPage() {
       </nav>
 
       {/* ── HERO ────────────────────────────────────────────────────────── */}
-      <section style={{ textAlign: 'center', padding: 'clamp(60px,10vw,120px) 5% 80px', position: 'relative' }}>
+      <section style={{ textAlign: 'center', padding: 'clamp(28px,4vw,56px) 5% 80px', position: 'relative' }}>
         {/* glow blobs */}
         <div style={{ position: 'absolute', top: '10%', left: '10%', width: 400, height: 400, background: 'rgba(254,44,85,0.12)', borderRadius: '50%', filter: 'blur(80px)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', top: '20%', right: '10%', width: 350, height: 350, background: 'rgba(99,102,241,0.12)', borderRadius: '50%', filter: 'blur(80px)', pointerEvents: 'none' }} />
@@ -156,7 +156,7 @@ export default function LandingPage() {
             {t('hero.ctaPricing')}
           </button>
           <button onClick={() => navigate('/earn')} style={{ fontSize: 15, padding: '14px 28px', borderRadius: 50, fontWeight: 800, cursor: 'pointer', border: 'none', background: 'linear-gradient(135deg,#10b981,#059669)', color: '#fff' }}>
-            💸 เริ่มหารายได้ ฿1,000/วัน
+            ร่วมเป็นพาร์ทเนอร์ทำแทน
           </button>
         </div>
 

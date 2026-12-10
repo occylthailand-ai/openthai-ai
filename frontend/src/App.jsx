@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 // Shell components + หน้าแรกสุด — eager (ต้อง paint ทันที)
 import LoginPage from './pages/LoginPage';
 import LandingPage from './pages/LandingPage';
-import PDPABanner from './components/PDPABanner';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ToastProvider } from './components/ToastContext';
 import ScrollToTop from './components/ScrollToTop';
@@ -276,7 +275,9 @@ function App() {
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
           </Suspense>
-          <PDPABanner />
+          {/* PDPABanner unmounted: duplicate cookie banner. ConsentBanner (kept) stores the documented
+              consent key openthai_consent_v1.0.0 (docs/privacy-notice.md §9) and records it via /api/consent/consumer.
+              File frontend/src/components/PDPABanner.jsx kept so it can be restored. */}
           {/* Voice Commander Widget — ปรากฏทุกหน้าหลัง login */}
           {isAuthenticated && <VoiceCommander mode="widget" />}
         </Router>
