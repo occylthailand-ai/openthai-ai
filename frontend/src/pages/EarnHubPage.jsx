@@ -2,14 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { apiUrl } from '../apiBase';
 
-// ── ศูนย์สร้างรายได้ (Affiliate Earning Hub) ───────────────────────────────────
+// ── หน้าพาร์ทเนอร์ทำแทน (Partner / Affiliate Hub) ──────────────────────────────
 // หน้าเดียวจบ: คลิป TikTok → offer ฿1,000 → ปิดการขาย/สมัครพันธมิตร → เงินเข้าพร้อมเพย์
 // รองรับ ?ref=CODE — ส่งต่อไปยังลิงก์จ่าย + นับคลิกให้พันธมิตร
 // แชร์ลิงก์นี้ได้เลย: /earn?ref=CODE
 
 const TIKTOK_URL = 'https://vt.tiktok.com/ZSCB66nhQ/';
-const DAILY_GOAL = 1000;     // เป้า ฿1,000/วัน
-const PACKAGE_PRICE = 1000;  // แพ็กเกจ ฿1,000 = 1 ดีลถึงเป้า
+const PACKAGE_PRICE = 1000;  // แพ็กเกจ ฿1,000 (ราคาสินค้า)
 
 export default function EarnHubPage() {
   const navigate = useNavigate();
@@ -54,16 +53,16 @@ export default function EarnHubPage() {
     <div style={{ minHeight: '100vh', background: bg, color: '#fff', fontFamily: 'system-ui, sans-serif' }}>
       <div style={{ borderBottom: '1px solid rgba(255,255,255,0.1)', padding: '16px 24px', display: 'flex', alignItems: 'center', gap: '12px' }}>
         <button onClick={() => navigate('/')} style={{ background: 'rgba(255,255,255,0.1)', border: 'none', color: '#fff', padding: '8px 16px', borderRadius: '8px', cursor: 'pointer' }}>← หน้าหลัก</button>
-        <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>💸 ศูนย์สร้างรายได้</h1>
+        <h1 style={{ margin: 0, fontSize: '20px', fontWeight: 800 }}>🤝 พาร์ทเนอร์ทำแทน</h1>
       </div>
 
       <div style={{ maxWidth: '560px', margin: '0 auto', padding: '28px 20px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
 
-        {/* HERO — เป้า ฿1,000/วัน */}
+        {/* HERO — พาร์ทเนอร์ทำแทน */}
         <div style={{ ...card, textAlign: 'center', border: '1px solid rgba(16,185,129,0.3)', background: 'rgba(16,185,129,0.06)' }}>
           <div style={{ fontSize: '13px', color: '#a5b4fc', fontWeight: 700, letterSpacing: '1px' }}>THAMTHAEN · AFFILIATE</div>
-          <div style={{ fontSize: '34px', fontWeight: 900, margin: '8px 0 4px' }}>เป้า ฿{DAILY_GOAL.toLocaleString()}/วัน</div>
-          <div style={{ fontSize: '15px', color: '#d0d0e0' }}>ปิดได้แค่ <strong style={{ color: '#6ee7b7' }}>1 ดีล/วัน</strong> ก็ถึงเป้า — ขายแพ็กเกจคอนเทนต์ AI ฿1,000</div>
+          <div style={{ fontSize: '34px', fontWeight: 900, margin: '8px 0 4px' }}>ร่วมเป็นพาร์ทเนอร์ทำแทน</div>
+          <div style={{ fontSize: '15px', color: '#d0d0e0' }}>ช่วยแนะนำผู้ช่วยเลือกของขวัญใน LINE แล้วรับลิงก์พันธมิตร</div>
           {ref && <div style={{ marginTop: '12px', fontSize: '12px', color: '#6ee7b7', background: 'rgba(16,185,129,0.1)', border: '1px solid rgba(16,185,129,0.25)', borderRadius: '20px', padding: '6px 14px', display: 'inline-block' }}>🤝 ลิงก์พันธมิตร: {ref} (ค่าคอมเข้าคุณอัตโนมัติ)</div>}
         </div>
 
@@ -127,7 +126,7 @@ export default function EarnHubPage() {
 
         {/* SHARE THIS ENVIRONMENT */}
         <div style={card}>
-          <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px' }}>🔗 แชร์ศูนย์สร้างรายได้นี้</div>
+          <div style={{ fontSize: '14px', fontWeight: 700, marginBottom: '8px' }}>🔗 แชร์หน้าพาร์ทเนอร์นี้</div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
             <code style={{ flex: 1, minWidth: '200px', fontSize: '13px', color: '#cbd5e1', background: 'rgba(0,0,0,0.3)', padding: '10px 12px', borderRadius: '8px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{shareLink}</code>
             <button onClick={() => copy(shareLink, 'share')} style={{ padding: '10px 16px', borderRadius: '8px', border: '1px solid rgba(16,185,129,0.3)', background: copied === 'share' ? 'rgba(16,185,129,0.2)' : 'rgba(16,185,129,0.12)', color: '#6ee7b7', fontWeight: 700, cursor: 'pointer' }}>
@@ -150,7 +149,7 @@ export default function EarnHubPage() {
             </div>
           ))}
           <div style={{ fontSize: '12px', color: '#94a3b8', marginTop: '10px', lineHeight: 1.6, borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '10px' }}>
-            ⚠️ ตรงไปตรงมา: การจ่าย/เครดิตค่าคอมทำงานเองบน cloud ตลอด 24/7 — แต่ยอดขายจริงต้องมี <strong style={{ color: '#e5e7eb' }}>คนเห็นโพสต์แล้วกดจ่าย</strong> ระบบการันตี ฿1,000/วันให้ไม่ได้ ยิ่งแชร์เยอะยิ่งมีโอกาสถึงเป้า
+            ⚠️ ตรงไปตรงมา: การจ่าย/เครดิตค่าคอมทำงานเองบน cloud ตลอด 24/7 — แต่ยอดขายจริงต้องมี <strong style={{ color: '#e5e7eb' }}>คนเห็นโพสต์แล้วกดจ่าย</strong> ระบบไม่รับประกันรายได้
           </div>
         </div>
 
