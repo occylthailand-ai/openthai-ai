@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-10T00:26:08.207Z · branch `fix/home-partner-footer-single-consent` (1 commit(s) ahead of main)
+Generated: 2026-12-10T04:57:46.323Z · branch `fix/earn-partner-copy` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 403 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 404 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **16 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql, 012_web_cta_events.rollback.sql, 012_web_cta_events.sql
 
 ## Recent commits
-- be4b759 fix(web): neutral partner links, LINE footer tagline, single compact cookie banner (21 seconds ago)
-- ee800c6 fix(web): align home hero and tab title with the LINE gift assistant (#144) (4 hours ago)
-- 69ffdd2 feat(web): move home LINE add-friend CTA before the hero h1 (#143) (7 hours ago)
-- 8b063c4 fix(web): stop fabricated live social-proof toast on the home page (#142) (11 hours ago)
-- 2471c67 fix(web): stop exit-intent popup from covering the LINE add-friend CTA (#141) (15 hours ago)
-- abd1d3c test(web): keep the LINE CTA spin-wheel check green when localStorage is unavailable (#140) (19 hours ago)
-- 0aa77eb fix(web): stop welcome spin wheel from covering the LINE add-friend CTA (#139) (23 hours ago)
-- 3c10084 feat(line): 12.12 / ปีใหม่ keyword entry with budget quick-reply buttons (#137) (24 hours ago)
+- f4fc10c fix(web): replace income-goal copy on /earn partner page with neutral partner copy (27 seconds ago)
+- aecb88d fix(web): neutral partner links, LINE footer tagline, single compact cookie banner (#145) (5 hours ago)
+- ee800c6 fix(web): align home hero and tab title with the LINE gift assistant (#144) (8 hours ago)
+- 69ffdd2 feat(web): move home LINE add-friend CTA before the hero h1 (#143) (12 hours ago)
+- 8b063c4 fix(web): stop fabricated live social-proof toast on the home page (#142) (16 hours ago)
+- 2471c67 fix(web): stop exit-intent popup from covering the LINE add-friend CTA (#141) (20 hours ago)
+- abd1d3c test(web): keep the LINE CTA spin-wheel check green when localStorage is unavailable (#140) (24 hours ago)
+- 0aa77eb fix(web): stop welcome spin wheel from covering the LINE add-friend CTA (#139) (28 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 0,
-  "memory_mb": "20.0",
+  "system_logs": 3,
+  "uptime_sec": 500,
+  "memory_mb": "22.9",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
