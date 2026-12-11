@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-11T16:56:25.761Z · branch `test/storage-node26` (1 commit(s) ahead of main)
+Generated: 2026-12-11T21:00:03.913Z · branch `fix/hero-remove-typewriter` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 405 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 406 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **16 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql, 012_web_cta_events.rollback.sql, 012_web_cta_events.sql
 
 ## Recent commits
-- 4589263 test(frontend): provide in-memory localStorage/sessionStorage on Node 25+ (37 seconds ago)
+- 07c9a1d fix(web): remove old product-name typewriter line from homepage hero h1 (28 seconds ago)
+- 8c5907e test(frontend): provide in-memory localStorage/sessionStorage on Node 25+ (#147) (4 hours ago)
 - 2577600 fix(web): neutral partner copy on /earn (/income) — remove ฿1,000/วัน income goal (#146) (2 days ago)
 - aecb88d fix(web): neutral partner links, LINE footer tagline, single compact cookie banner (#145) (2 days ago)
 - ee800c6 fix(web): align home hero and tab title with the LINE gift assistant (#144) (2 days ago)
 - 69ffdd2 feat(web): move home LINE add-friend CTA before the hero h1 (#143) (2 days ago)
 - 8b063c4 fix(web): stop fabricated live social-proof toast on the home page (#142) (2 days ago)
-- 2471c67 fix(web): stop exit-intent popup from covering the LINE add-friend CTA (#141) (2 days ago)
-- abd1d3c test(web): keep the LINE CTA spin-wheel check green when localStorage is unavailable (#140) (3 days ago)
+- 2471c67 fix(web): stop exit-intent popup from covering the LINE add-friend CTA (#141) (3 days ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 0,
-  "memory_mb": "21.0",
+  "system_logs": 3,
+  "uptime_sec": 339,
+  "memory_mb": "21.2",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
