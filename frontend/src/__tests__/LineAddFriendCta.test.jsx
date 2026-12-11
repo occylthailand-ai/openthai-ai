@@ -134,6 +134,26 @@ describe('LINE add-friend CTA', () => {
     expect(link).toHaveAttribute('href', HREF);
   });
 
+  it('home hero h1 has no typewriter line with old product names after 3 s', () => {
+    vi.useFakeTimers();
+    try {
+      const { container } = render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
+      act(() => { vi.advanceTimersByTime(3000); });
+      const h1 = container.querySelector('h1');
+      expect(h1).not.toBeNull();
+      expect(h1.textContent).not.toContain('"');
+      for (const name of ['ผ้าไหมอุบล', 'น้ำพริกป้าแดง', 'เซรั่มข้าวหอม', 'กาแฟดอยช้าง', 'สบู่มะขาม']) {
+        expect(h1.textContent).not.toContain(name);
+      }
+      expect(h1.textContent).toContain('เลือกของขวัญให้คนสำคัญ');
+      expect(h1.textContent).toContain('ใน LINE');
+      const link = screen.getByRole('link', { name: /เพิ่มเพื่อน LINE แล้วพิมพ์ 1212/ });
+      expect(link).toHaveAttribute('href', HREF);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('home page has no "฿1,000/วัน" earn claim and the nav says "พาร์ทเนอร์"', () => {
     const { container } = render(<MemoryRouter initialEntries={['/']}><LandingPage /></MemoryRouter>);
     expect(container.textContent).not.toContain('฿1,000/วัน');
