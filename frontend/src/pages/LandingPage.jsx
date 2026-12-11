@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LogoEmblem } from '../components/Logo';
 import { apiUrl } from '../apiBase';
@@ -15,40 +15,10 @@ const PLAN_META = [
   { id: 'premier', price: '30', color: '#f59e0b' },
 ];
 
-// ── Typing animation hook ────────────────────────────────────────────────────
-function useTyping(words, speed = 80, pause = 2000) {
-  const [text, setText] = useState('');
-  const [wi, setWi] = useState(0);
-  const [del, setDel] = useState(false);
-  useEffect(() => {
-    const w = words[wi];
-    const t = del
-      ? setTimeout(() => { setText((p) => p.slice(0, -1)); if (text.length <= 1) { setDel(false); setWi((i) => (i + 1) % words.length); } }, 40)
-      : text === w
-        ? setTimeout(() => setDel(true), pause)
-        : setTimeout(() => setText(w.slice(0, text.length + 1)), speed);
-    return () => clearTimeout(t);
-  }, [text, del, wi]);
-  return text;
-}
-
-// ── Blinking cursor hook ──────────────────────────────────────────────────────
-function useBlink(interval = 530) {
-  const [on, setOn] = useState(true);
-  useEffect(() => {
-    const t = setInterval(() => setOn((v) => !v), interval);
-    return () => clearInterval(t);
-  }, [interval]);
-  return on;
-}
-
 // ─────────────────────────────────────────────────────────────────────────────
 export default function LandingPage() {
   const navigate = useNavigate();
-  const { t, lang } = useLang();
-  const typingWords = useMemo(() => t('typing'), [lang]); // eslint-disable-line react-hooks/exhaustive-deps
-  const typed = useTyping(typingWords);
-  const cursorOn = useBlink();
+  const { t } = useLang();
 
   // เนื้อหาที่แปลตามภาษา
   const stats = t('stats');
@@ -134,10 +104,6 @@ export default function LandingPage() {
 
         <h1 style={{ fontSize: 'clamp(36px,7vw,76px)', fontWeight: 900, lineHeight: 1.15, margin: '0 0 20px' }}>
           {t('hero.line1')}<br />
-          <span style={{ background: 'linear-gradient(90deg,#fe2c55,#ff5722,#f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
-            "{typed}<span style={{ opacity: cursorOn ? 1 : 0, transition: 'opacity 0.1s' }}>|</span>"
-          </span>
-          <br />
           <span style={{ background: 'linear-gradient(90deg,#6366f1,#06b6d4)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>
             {t('hero.line3')}
           </span>
