@@ -66,7 +66,7 @@ export default function PricingPage() {
                 ))}
               </ul>
               <button
-                onClick={(e) => { e.stopPropagation(); if (m.id === 'free') { navigate('/ai-generator'); } else { navigate(`/payment?plan=${m.id}`); } }}
+                onClick={(e) => { e.stopPropagation(); if (m.id === 'free') { window.location.href = 'https://line.me/R/ti/p/@117rouni'; } else { navigate(`/payment?plan=${m.id}`); } }}
                 style={{ width: '100%', padding: '13px', borderRadius: 50, fontWeight: 700, fontSize: 14, cursor: 'pointer', border: 'none', background: m.id === 'free' ? 'rgba(255,255,255,0.07)' : `linear-gradient(135deg,${m.color},#fe2c55)`, color: '#fff' }}>
                 {p.cta}
               </button>
