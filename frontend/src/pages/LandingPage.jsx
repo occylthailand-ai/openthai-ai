@@ -50,8 +50,14 @@ export default function LandingPage() {
   return (
     <div style={{ minHeight: '100vh', background: '#080812', color: '#f8fafc', fontFamily: "'Inter','Sarabun',sans-serif", overflowX: 'hidden' }}>
       <style>{`
+        /* มือถือ: nav ขึ้นบรรทัดใหม่ได้ ไม่ให้ตัวเลือกภาษาทับโลโก้ (12 ธ.ค.) */
+        .landing-nav { flex-wrap: wrap; row-gap: 10px; }
+        .landing-nav-actions { flex-wrap: wrap; }
+        @media (max-width: 640px) {
+          .landing-nav-actions { flex: 1 1 100%; justify-content: center !important; }
+          .landing-nav-ghost, .landing-nav-cta, .landing-nav-ver { display: none !important; }
+        }
         @media (max-width: 480px) {
-          .landing-nav-ghost { display: none !important; }
           .landing-demo-grid { grid-template-columns: 1fr !important; }
         }
       `}</style>
@@ -60,19 +66,19 @@ export default function LandingPage() {
       <GrowthHooks />
 
       {/* ── NAV ─────────────────────────────────────────────────────────── */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(8,8,18,0.85)', backdropFilter: 'blur(16px)', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '14px 5%', display: 'flex', alignItems: 'center', gap: 16 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
+      <nav style={{ position: 'sticky', top: 0, zIndex: 50, background: 'rgba(8,8,18,0.85)', backdropFilter: 'blur(16px)', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '14px 5%', display: 'flex', alignItems: 'center', gap: 16 }} className="landing-nav">
+        <div className="landing-nav-brand" style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 'max-content' }}>
           <LogoEmblem size={32} />
           <span style={{ fontWeight: 900, fontSize: 18, background: 'linear-gradient(90deg,#fe2c55,#6366f1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', whiteSpace: 'nowrap' }}>Thamthaen</span>
-          <span style={{ fontSize: 11, background: 'rgba(99,102,241,0.2)', border: '1px solid rgba(99,102,241,0.4)', borderRadius: 20, padding: '2px 8px', color: '#a5b4fc', whiteSpace: 'nowrap' }}>v10.0</span>
+          <span style={{ fontSize: 11, background: 'rgba(99,102,241,0.2)', border: '1px solid rgba(99,102,241,0.4)', borderRadius: 20, padding: '2px 8px', color: '#a5b4fc', whiteSpace: 'nowrap' }} className="landing-nav-ver">v10.0</span>
         </div>
-        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 0 }}>
+        <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 0 }} className="landing-nav-actions">
           <LanguageSwitcher />
           <button onClick={() => navigate('/earn')} style={{ ...ghostBtn, color: '#6ee7b7', borderColor: 'rgba(16,185,129,0.4)' }}>พาร์ทเนอร์</button>
-          <button onClick={() => navigate('/affiliate')} style={ghostBtn}>{t('nav.affiliate')}</button>
-          <button onClick={() => navigate('/pricing')} style={ghostBtn}>{t('nav.pricing')}</button>
-          <button onClick={() => navigate('/login')} style={ghostBtn}>{t('nav.login')}</button>
-          <a href={LINE_ADD_FRIEND_URL} target="_blank" rel="noopener noreferrer" style={{ ...ctaPrimary, textDecoration: 'none' }}>{t('nav.freeCta')}</a>
+          <button className="landing-nav-ghost" onClick={() => navigate('/affiliate')} style={ghostBtn}>{t('nav.affiliate')}</button>
+          <button className="landing-nav-ghost" onClick={() => navigate('/pricing')} style={ghostBtn}>{t('nav.pricing')}</button>
+          <button className="landing-nav-ghost" onClick={() => navigate('/login')} style={ghostBtn}>{t('nav.login')}</button>
+          <a href={LINE_ADD_FRIEND_URL} target="_blank" rel="noopener noreferrer" className="landing-nav-cta" style={{ ...ctaPrimary, textDecoration: 'none' }}>{t('nav.freeCta')}</a>
         </div>
       </nav>
 
