@@ -28,8 +28,8 @@ const translations = {
     'pp.aff.desc': 'สมัคร Affiliate ฟรี รับลิงก์ส่วนตัว แชร์ได้เลยทันที',
     'pp.aff.cta': '🤝 สมัคร Affiliate ฟรี →',
     'pp.plans': {
-      free: { name: 'Free', unit: '/วัน', desc: 'ทดลองใช้ ไม่ต้องสมัคร', cta: 'ใช้ฟรีเลย', features: [{ ok: true, t: '3 คอนเทนต์ต่อวัน' }, { ok: true, t: 'TikTok + Facebook' }, { ok: true, t: 'AI Critic พื้นฐาน' }, { ok: true, t: 'แฮชแท็ก 5 อัน' }, { ok: false, t: 'ไม่จำกัดจำนวน' }, { ok: false, t: 'ทุกแพลตฟอร์ม 241+' }, { ok: false, t: 'ประวัติคอนเทนต์' }] },
-      pro: { name: 'Pro', unit: '/เดือน', desc: 'สำหรับ Creator จริงจัง', cta: 'เริ่ม Pro ฿20/เดือน', features: [{ ok: true, t: 'ไม่จำกัดจำนวน' }, { ok: true, t: 'ทุกแพลตฟอร์ม 241+' }, { ok: true, t: 'AI Critic เต็มรูปแบบ' }, { ok: true, t: 'แฮชแท็ก 20+ อัน' }, { ok: true, t: 'ประวัติ 30 วัน' }, { ok: true, t: 'Priority Support' }, { ok: false, t: 'API Access' }] },
+      free: { name: 'Free', unit: '/วัน', desc: 'ทดลองใช้ ไม่ต้องสมัคร', cta: 'ใช้ฟรีเลย', features: [{ ok: true, t: 'ใช้ฟรี 3 ครั้งต่อวัน' }, { ok: true, t: 'ผู้ช่วยเลือกของขวัญใน LINE (@117rouni)' }, { ok: true, t: 'ไอเดียของขวัญพร้อมข้อความอวยพร' }] },
+      pro: { name: 'Pro', unit: '/เดือน', desc: 'แผนรายเดือน', cta: 'เริ่ม Pro ฿20/เดือน', features: [{ ok: true, t: 'ผู้ช่วยเลือกของขวัญใน LINE (@117rouni)' }, { ok: true, t: 'ไอเดียของขวัญพร้อมข้อความอวยพร' }] },
       premier: { name: 'Premier', unit: '/เดือน', desc: 'สำหรับทีมและธุรกิจ', cta: 'เริ่ม Premier ฿30/เดือน', features: [{ ok: true, t: 'ทุกอย่างใน Pro' }, { ok: true, t: 'ทีม 5 คน' }] },
     },
     'pp.faq': [
@@ -261,8 +261,8 @@ const translations = {
     'pp.aff.desc': 'Join the Affiliate program free, get your personal link, start sharing instantly',
     'pp.aff.cta': '🤝 Join Affiliate free →',
     'pp.plans': {
-      free: { name: 'Free', unit: '/day', desc: 'Free trial, no signup', cta: 'Use it free', features: [{ ok: true, t: '3 generations/day' }, { ok: true, t: 'TikTok + Facebook' }, { ok: true, t: 'Basic AI Critic' }, { ok: true, t: '5 hashtags' }, { ok: false, t: 'Unlimited generations' }, { ok: false, t: 'All 241+ platforms' }, { ok: false, t: 'Content history' }] },
-      pro: { name: 'Pro', unit: '/mo', desc: 'For serious creators', cta: 'Start Pro ฿20/mo', features: [{ ok: true, t: 'Unlimited generations' }, { ok: true, t: 'All 241+ platforms' }, { ok: true, t: 'Full AI Critic' }, { ok: true, t: '20+ hashtags' }, { ok: true, t: '30-day history' }, { ok: true, t: 'Priority Support' }, { ok: false, t: 'API Access' }] },
+      free: { name: 'Free', unit: '/day', desc: 'Free trial, no signup', cta: 'Use it free', features: [{ ok: true, t: 'Free 3 times per day' }, { ok: true, t: 'LINE gift assistant (@117rouni)' }, { ok: true, t: 'Gift ideas with a short greeting message' }] },
+      pro: { name: 'Pro', unit: '/mo', desc: 'Monthly plan', cta: 'Start Pro ฿20/mo', features: [{ ok: true, t: 'LINE gift assistant (@117rouni)' }, { ok: true, t: 'Gift ideas with a short greeting message' }] },
       premier: { name: 'Premier', unit: '/mo', desc: 'For teams & businesses', cta: 'Start Premier ฿30/mo', features: [{ ok: true, t: 'Everything in Pro' }, { ok: true, t: '5 team seats' }] },
     },
     'pp.faq': [
@@ -486,8 +486,8 @@ const translations = {
     'pp.aff.desc': '免费加入联盟计划，获取专属链接，立即开始分享',
     'pp.aff.cta': '🤝 免费加入联盟 →',
     'pp.plans': {
-      free: { name: 'Free', unit: '/天', desc: '免费试用，无需注册', cta: '免费使用', features: [{ ok: true, t: '每天 3 条内容' }, { ok: true, t: 'TikTok + Facebook' }, { ok: true, t: '基础 AI 评论家' }, { ok: true, t: '5 个标签' }, { ok: false, t: '无限次生成' }, { ok: false, t: '全部 241+ 平台' }, { ok: false, t: '内容记录' }] },
-      pro: { name: 'Pro', unit: '/月', desc: '为认真的创作者', cta: '开通 Pro ฿20/月', features: [{ ok: true, t: '无限次生成' }, { ok: true, t: '全部 241+ 平台' }, { ok: true, t: '完整 AI 评论家' }, { ok: true, t: '20+ 个标签' }, { ok: true, t: '30 天记录' }, { ok: true, t: '优先支持' }, { ok: false, t: 'API 接入' }] },
+      free: { name: 'Free', unit: '/天', desc: '免费试用，无需注册', cta: '免费使用', features: [{ ok: true, t: '每天免费 3 次' }, { ok: true, t: 'LINE 礼物助手 (@117rouni)' }, { ok: true, t: '礼物点子附简短祝福语' }] },
+      pro: { name: 'Pro', unit: '/月', desc: '月度套餐', cta: '开通 Pro ฿20/月', features: [{ ok: true, t: 'LINE 礼物助手 (@117rouni)' }, { ok: true, t: '礼物点子附简短祝福语' }] },
       premier: { name: 'Premier', unit: '/月', desc: '为团队与企业', cta: '开通 Premier ฿30/月', features: [{ ok: true, t: 'Pro 全部功能' }, { ok: true, t: '5 个团队席位' }] },
     },
     'pp.faq': [

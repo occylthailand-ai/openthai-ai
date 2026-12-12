@@ -9,8 +9,8 @@ const PLANS = [
     name: 'Free',
     price: 0,
     color: '#6b7280',
-    features: ['สร้างคอนเทนต์ 3 ชิ้น/วัน', 'AI Generator พื้นฐาน', 'TikTok + Facebook', 'Trending Hashtags 5 อัน'],
-    limits: '3 content/day',
+    features: ['ใช้ฟรี 3 ครั้งต่อวัน', 'ผู้ช่วยเลือกของขวัญใน LINE (@117rouni)', 'ไอเดียของขวัญพร้อมข้อความอวยพร'],
+    limits: '3 ครั้ง/วัน',
   },
   {
     key: 'pro',
@@ -18,16 +18,16 @@ const PLANS = [
     price: 20,
     color: '#6366f1',
     popular: true,
-    features: ['สร้างคอนเทนต์ไม่จำกัด', 'AI Generator ทุกฟีเจอร์', 'ทุกแพลตฟอร์ม 241+', 'AI Critic เต็มรูปแบบ', 'แฮชแท็ก 20+ อัน', 'ประวัติคอนเทนต์ 30 วัน', 'Priority Support'],
-    limits: 'Unlimited',
+    features: ['ผู้ช่วยเลือกของขวัญใน LINE (@117rouni)', 'ไอเดียของขวัญพร้อมข้อความอวยพร'],
+    limits: 'รายเดือน',
   },
   {
     key: 'premier',
     name: 'Premier',
     price: 30,
     color: '#f59e0b',
-    features: ['ทุกอย่างใน Pro', 'ทีม 5 คน', 'API Access + SDK', 'White-label Solution', 'AI Video Generator', 'Dedicated Manager', 'SLA 99.9%'],
-    limits: 'Team + API',
+    features: ['ทุกอย่างใน Pro', 'ทีม 5 คน'],
+    limits: 'ทีม',
   },
 ];
 
@@ -287,7 +287,7 @@ const PaymentPage = () => {
               </div>
             )}
 
-            <p style={{ textAlign: 'center', color: '#a0a0b0', marginBottom: '32px' }}>เลือกแผนที่เหมาะกับธุรกิจของคุณ — ยกเลิกได้ทุกเมื่อ</p>
+            <p style={{ textAlign: 'center', color: '#a0a0b0', marginBottom: '32px' }}>เลือกแผนที่เหมาะกับคุณ — ยกเลิกได้ทุกเมื่อ</p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '32px' }}>
               {PLANS.map(p => (
