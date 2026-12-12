@@ -20,13 +20,13 @@ earlier content/commerce tools listed below.
 
 ## ✨ สิ่งที่ทำงานจริง (ไม่ใช่แผน)
 
-- 🧠 **35 AI Skills** — สร้างคอนเทนต์ TikTok, วิเคราะห์เทรนด์, SEO, sentiment,
+- 🧠 **AI Skills** (จำนวนล่าสุดดูได้ที่ `/api/skills`) — สร้างคอนเทนต์ TikTok, วิเคราะห์เทรนด์, SEO, sentiment,
   live-selling script, sales conversion engine ฯลฯ ผ่าน Claude/Gemini API จริง
 - 🤝 **ระบบสมาชิก (โค้ดเดิม)** — ผู้บริโภค, คนกลาง/ตัวแทนจำหน่าย, สินค้า, Affiliate
   (สมัครจริงผ่าน `/portals/*`, เก็บข้อมูลจริงใน Supabase)
 - 🛒 **ระบบสั่งซื้อ + ข้อพิพาท** — ติดตามสถานะจัดส่ง, เปิดข้อพิพาทพร้อม AI ช่วยแนะนำ,
   ผู้ดูแลระบบตัดสินใจสุดท้าย
-- 💳 **ชำระเงินจริง** — Omise (PromptPay QR + บัตร) สกุลเงินบาทเท่านั้น
+- 💳 **ชำระเงิน** — เชื่อม Omise (PromptPay QR + บัตร) สกุลเงินบาทเท่านั้น · ตอนนี้ยังเป็นโหมดทดสอบ ยังไม่เปิดรับเงินจริง
 - 🔌 **Integration Hub** — เชื่อม LINE OA / Facebook Page (Graph API จริง) /
   Canva ได้ทันทีเมื่อใส่ API key จริง
 - 🏛️ **Council Room** (`/council`) — ห้องคุยกับ Claude + Gemini + Grok พร้อมกัน

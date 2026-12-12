@@ -223,7 +223,7 @@ function App() {
             <Route path="/content-studio" element={<ContentStudioPage />} />
             <Route path="/captions" element={<ContentStudioPage />} />
             <Route path="/council" element={<CouncilPage />} />
-            <Route path="/openthaiai" element={<CouncilPage />} />
+            <Route path="/openthaiai" element={<Navigate to="/" replace />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
             <Route path="/router" element={<RouterStatusPage />} />
             {/* Corporate System (บริษัทมหาชน/IPO/บริษัทในเครือ) — ซ่อนไว้: ข้อมูลเป็น mock ที่ยืนยันไม่ได้ redirect ไป /dashboard ไฟล์หน้ายังอยู่ */}
@@ -240,7 +240,7 @@ function App() {
             <Route path="/progress" element={<ProgressDashboard />} />
             {/* Portal Hub & Individual Portals */}
             <Route path="/portals" element={<PortalHubPage />} />
-            <Route path="/portals/producer" element={<ProducerPortalPage />} />
+            <Route path="/portals/producer" element={<Navigate to="/" replace />} />
             <Route path="/portals/affiliate" element={<AffiliatePortalPage />} />
             <Route path="/portals/creator" element={<CreatorPortalPage />} />
             <Route path="/portals/consumer" element={<ConsumerPortalPage />} />
@@ -258,10 +258,10 @@ function App() {
             <Route path="/intermediary" element={<IntermediaryPortalPage />} />
             {/* Professional Portal — Public (กลุ่ม 6: วิชาชีพ) */}
             <Route path="/professional" element={<ProfessionalPortalPage />} />
-            {/* Producer Onboarding — Public */}
-            <Route path="/producer" element={<ProducerOnboardingPage />} />
+            {/* Producer Onboarding / Admin — ปิดไว้ redirect ไปหน้าแรก (ประธาน 12 ธ.ค. item 15) ไฟล์เพจยังอยู่ */}
+            <Route path="/producer" element={<Navigate to="/" replace />} />
             {/* Producer Admin — Login required */}
-            <Route path="/producer/admin" element={isAuthenticated ? <ProducerAdminPage /> : <Navigate to="/login" />} />
+            <Route path="/producer/admin" element={<Navigate to="/" replace />} />
             {/* Error Hunter — Login required */}
             <Route path="/error-hunter" element={isAuthenticated ? <ErrorHunterPage /> : <Navigate to="/login" />} />
             <Route path="/workflow" element={isAuthenticated ? <WorkflowMonitorPage /> : <Navigate to="/login" />} />

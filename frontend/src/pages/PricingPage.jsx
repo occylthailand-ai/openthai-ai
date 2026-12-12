@@ -8,7 +8,7 @@ import LineAddFriendCta from '../components/LineAddFriendCta';
 const PP_META = [
   { id: 'free', thb: 0, usd: 0, color: '#10b981' },
   { id: 'pro', thb: 20, usd: 1, color: '#6366f1', hot: true },
-  { id: 'premier', thb: 30, usd: 1, color: '#f59e0b' },
+  { id: 'premier', thb: 30, usd: 0, color: '#f59e0b' }, // usd 0 = ไม่แสดง (≈ $1 ไม่ตรงกับ ฿30) — ราคา THB ไม่เปลี่ยน
 ];
 
 export default function PricingPage() {

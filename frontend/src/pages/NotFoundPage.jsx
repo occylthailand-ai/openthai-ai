@@ -18,9 +18,9 @@ export default function NotFoundPage() {
           <button onClick={() => navigate('/')} style={{ background: 'linear-gradient(135deg,#fe2c55,#6366f1)', color: '#fff', border: 'none', borderRadius: 50, padding: '13px 28px', fontSize: 15, fontWeight: 700, cursor: 'pointer' }}>
             🏠 กลับหน้าหลัก
           </button>
-          <button onClick={() => navigate('/ai-generator')} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 50, padding: '12px 24px', fontSize: 14, color: '#94a3b8', cursor: 'pointer' }}>
-            ⚡ ลอง AI Generator
-          </button>
+          <a href="https://line.me/R/ti/p/@117rouni" target="_blank" rel="noopener noreferrer" style={{ background: 'rgba(6,199,85,0.12)', border: '1px solid rgba(6,199,85,0.4)', borderRadius: 50, padding: '12px 24px', fontSize: 14, color: '#6ee7b7', cursor: 'pointer', textDecoration: 'none', display: 'inline-block' }}>
+            💬 เลือกของขวัญใน LINE
+          </a>
         </div>
       </div>
     </div>

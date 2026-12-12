@@ -681,8 +681,8 @@ async function sendAffiliateWelcome(to, name, refCode, refLink) {
               </td>
               <td style="width:8px;"></td>
               <td style="padding:10px;background:rgba(245,158,11,0.1);border-radius:8px;text-align:center;">
-                <div style="font-size:20px;font-weight:900;color:#f59e0b;">40%</div>
-                <div style="font-size:11px;color:#64748b;">สูงสุด Elite</div>
+                <div style="font-size:20px;font-weight:900;color:#f59e0b;">30%</div>
+                <div style="font-size:11px;color:#64748b;">สูงสุด (ตามยอดขายสะสม)</div>
               </td>
             </tr>
           </table>
@@ -6710,9 +6710,9 @@ function grantEntitlement(email, plan, { source = 'payment', subscription_id = n
 // เครดิตค่าคอมมิชชั่นให้ affiliate เมื่อมีการขายผ่าน ref link (รองรับทั้ง plan + quickpay)
 // เรียกได้จากทั้ง webhook และ status-poll — ป้องกันเครดิตซ้ำด้วย flag firstTime ฝั่งผู้เรียก
 // เลื่อน Tier อัตโนมัติตามจำนวนดีลสะสม — ยิ่งขายยิ่งได้ค่าคอมเพิ่ม
-// starter 20% (0-9) → pro 30% (10-49) → elite 40% (50+)
+// starter 20% (ยอดขายสะสม 0-9 ดีล) → pro 30% (ยอดขายสะสม 10 ดีลขึ้นไป)
+// เพดานค่าคอม 30% ตามที่เจ้าของกำหนด (12 ธ.ค. 2569) — ไม่มีขั้น elite/40% แล้ว
 const AFFILIATE_TIERS = [
-  { tier: 'elite',   min: 50, rate: 0.40 },
   { tier: 'pro',     min: 10, rate: 0.30 },
   { tier: 'starter', min: 0,  rate: 0.20 },
 ];

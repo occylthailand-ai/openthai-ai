@@ -5,15 +5,9 @@ import { apiUrl } from '../apiBase';
 import { useLang } from '../i18n';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import GrowthHooks from '../growth/GrowthHooks';
-import LineAddFriendCta from '../components/LineAddFriendCta';
+import LineAddFriendCta, { LINE_ADD_FRIEND_URL } from '../components/LineAddFriendCta';
 
 // ── Data ─────────────────────────────────────────────────────────────────────
-// ข้อมูลโครงสร้างที่ไม่ขึ้นกับภาษา (ราคา/สี/ลำดับ) — ข้อความแปลดึงจาก i18n ผ่าน t('plans')
-const PLAN_META = [
-  { id: 'free', price: '0', color: '#10b981' },
-  { id: 'pro', price: '20', color: '#6366f1', recommended: true },
-  { id: 'premier', price: '30', color: '#f59e0b' },
-];
 
 // ─────────────────────────────────────────────────────────────────────────────
 export default function LandingPage() {
@@ -25,19 +19,14 @@ export default function LandingPage() {
   const steps = t('steps');
   const features = t('features');
   const reviews = t('reviews');
-  const plans = t('plans');
-  const demoHashtags = t('demo.hashtags');
   // ข้อความหลายบรรทัด: คั่นด้วย "||"
   const lines = (key) => String(t(key)).split('||');
   const [email, setEmail] = useState('');
   const [joined, setJoined] = useState(false);
   const [joining, setJoining] = useState(false);
-  const [skills, setSkills] = useState(null); // live จาก /api/skills
 
   useEffect(() => { document.title = 'Thamthaen | ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ'; }, []);
-  useEffect(() => { fetch(apiUrl('/api/skills')).then(r => r.json()).then(d => { if (d.success) setSkills(d); }).catch(() => {}); }, []);
 
-  const handleFreeStart = () => navigate('/ai-generator');
 
   const handleJoin = async (e) => {
     e.preventDefault();
@@ -67,7 +56,7 @@ export default function LandingPage() {
         }
       `}</style>
 
-      {/* Growth hooks: spin wheel · exit-intent · streak · live social proof */}
+      {/* Growth hooks (ดู growth/GrowthHooks.jsx — ตอนนี้ไม่มีป๊อปอัปที่ทับ header/LINE CTA) */}
       <GrowthHooks />
 
       {/* ── NAV ─────────────────────────────────────────────────────────── */}
@@ -75,7 +64,7 @@ export default function LandingPage() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 1, minWidth: 0 }}>
           <LogoEmblem size={32} />
           <span style={{ fontWeight: 900, fontSize: 18, background: 'linear-gradient(90deg,#fe2c55,#6366f1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', whiteSpace: 'nowrap' }}>Thamthaen</span>
-          <span style={{ fontSize: 11, background: 'rgba(99,102,241,0.2)', border: '1px solid rgba(99,102,241,0.4)', borderRadius: 20, padding: '2px 8px', color: '#a5b4fc', whiteSpace: 'nowrap' }}>v10.0 · 18 Skills</span>
+          <span style={{ fontSize: 11, background: 'rgba(99,102,241,0.2)', border: '1px solid rgba(99,102,241,0.4)', borderRadius: 20, padding: '2px 8px', color: '#a5b4fc', whiteSpace: 'nowrap' }}>v10.0</span>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end', flexShrink: 0 }}>
           <LanguageSwitcher />
@@ -83,7 +72,7 @@ export default function LandingPage() {
           <button onClick={() => navigate('/affiliate')} style={ghostBtn}>{t('nav.affiliate')}</button>
           <button onClick={() => navigate('/pricing')} style={ghostBtn}>{t('nav.pricing')}</button>
           <button onClick={() => navigate('/login')} style={ghostBtn}>{t('nav.login')}</button>
-          <button onClick={handleFreeStart} style={ctaPrimary}>{t('nav.freeCta')}</button>
+          <a href={LINE_ADD_FRIEND_URL} target="_blank" rel="noopener noreferrer" style={{ ...ctaPrimary, textDecoration: 'none' }}>{t('nav.freeCta')}</a>
         </div>
       </nav>
 
@@ -115,9 +104,9 @@ export default function LandingPage() {
         </p>
 
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 48 }}>
-          <button onClick={handleFreeStart} style={{ ...ctaPrimary, fontSize: 17, padding: '16px 36px' }}>
+          <a href={LINE_ADD_FRIEND_URL} target="_blank" rel="noopener noreferrer" data-testid="hero-line-cta" style={{ ...ctaPrimary, fontSize: 17, padding: '16px 36px', textDecoration: 'none' }}>
             {t('hero.ctaFree')}
-          </button>
+          </a>
           <button onClick={() => navigate('/pricing')} style={{ ...ghostBtn, fontSize: 15, padding: '14px 28px', borderColor: 'rgba(255,255,255,0.15)' }}>
             {t('hero.ctaPricing')}
           </button>
@@ -149,29 +138,16 @@ export default function LandingPage() {
             <div style={{ width: 12, height: 12, borderRadius: '50%', background: '#10b981' }} />
             <span style={{ fontSize: 12, color: '#475569', marginLeft: 8 }}>{t('demo.title')}</span>
           </div>
-          <div style={{ padding: 24 }}>
-            <div className="landing-demo-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }}>
-              <div style={demoBox}>
-                <div style={demoLabel}>{t('demo.hook.label')}</div>
-                <div style={demoText}>{t('demo.hook.text')}</div>
-              </div>
-              <div style={demoBox}>
-                <div style={demoLabel}>{t('demo.score.label')}</div>
-                <div style={{ fontSize: 36, fontWeight: 900, color: '#10b981', textAlign: 'center', padding: '8px 0' }}>9.2 <span style={{ fontSize: 14, color: '#64748b' }}>/10</span></div>
-              </div>
+          <div style={{ padding: 24, display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ ...demoBox, alignSelf: 'flex-end', maxWidth: '85%', background: 'rgba(6,199,85,0.15)', border: '1px solid rgba(6,199,85,0.3)' }}>
+              <div style={demoLabel}>{t('demo.user.label')}</div>
+              <div style={demoText}>{t('demo.user.text')}</div>
             </div>
-            <div style={demoBox}>
-              <div style={demoLabel}>{t('demo.caption.label')}</div>
-              <div style={demoText}>{lines('demo.caption.text').map((ln, i) => <React.Fragment key={i}>{i > 0 && <br />}{ln}</React.Fragment>)}</div>
+            <div style={{ ...demoBox, alignSelf: 'flex-start', maxWidth: '85%' }}>
+              <div style={demoLabel}>{t('demo.bot.label')}</div>
+              <div style={demoText}>{lines('demo.bot.text').map((ln, i) => <React.Fragment key={i}>{i > 0 && <br />}{ln}</React.Fragment>)}</div>
             </div>
-            <div style={{ ...demoBox, marginTop: 12 }}>
-              <div style={demoLabel}>{t('demo.hashtags.label')}</div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                {demoHashtags.map((h) => (
-                  <span key={h} style={{ background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.3)', borderRadius: 20, padding: '3px 10px', fontSize: 12, color: '#a5b4fc' }}>{h}</span>
-                ))}
-              </div>
-            </div>
+            <div style={{ fontSize: 12, color: '#64748b' }}>{t('demo.note')}</div>
           </div>
         </div>
       </section>
@@ -210,29 +186,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── AI SKILLS SHOWCASE (live จาก /api/skills) ─────────────────────── */}
-      {skills && (
-        <section style={{ maxWidth: 1000, margin: '0 auto', padding: '0 5% 80px', textAlign: 'center' }}>
-          <SectionBadge>🧠 AI SKILLS</SectionBadge>
-          <SectionTitle>ทักษะ AI ครบจบในที่เดียว</SectionTitle>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: 32, flexWrap: 'wrap', margin: '28px 0 8px' }}>
-            <div><div style={{ fontSize: 44, fontWeight: 900, background: 'linear-gradient(135deg,#fe2c55,#6366f1)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>{skills.total}</div><div style={{ fontSize: 13, color: '#64748b' }}>ทักษะ AI</div></div>
-            <div><div style={{ fontSize: 44, fontWeight: 900, color: '#10b981' }}>{skills.active}</div><div style={{ fontSize: 13, color: '#64748b' }}>พร้อมใช้งาน</div></div>
-            <div><div style={{ fontSize: 44, fontWeight: 900, color: '#f59e0b' }}>{skills.categories?.length || 0}</div><div style={{ fontSize: 13, color: '#64748b' }}>หมวดหมู่</div></div>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', maxWidth: 760, margin: '24px auto 0' }}>
-            {skills.skills?.map((s) => (
-              <span key={s.id} style={{ fontSize: 12, background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 20, padding: '6px 12px', color: '#cbd5e1' }}>
-                <span style={{ color: '#6366f1', fontWeight: 700 }}>{s.id}</span> {s.name}
-              </span>
-            ))}
-          </div>
-          <button onClick={() => navigate('/skills-catalog')} style={{ marginTop: 28, padding: '12px 28px', borderRadius: 50, fontWeight: 700, fontSize: 14, cursor: 'pointer', border: 'none', background: 'linear-gradient(135deg,#6366f1,#fe2c55)', color: '#fff' }}>
-            ดูทักษะทั้งหมด →
-          </button>
-        </section>
-      )}
-
       {/* ── REVIEWS (ซ่อนไว้จนกว่าจะมีรีวิวจริงที่ยืนยันได้) ─────────────── */}
       {Array.isArray(reviews) && reviews.length > 0 && (
       <section style={{ maxWidth: 960, margin: '0 auto', padding: '0 5% 80px', textAlign: 'center' }}>
@@ -250,36 +203,6 @@ export default function LandingPage() {
         </div>
       </section>
       )}
-
-      {/* ── PRICING PREVIEW ──────────────────────────────────────────────── */}
-      <section style={{ maxWidth: 960, margin: '0 auto', padding: '0 5% 80px', textAlign: 'center' }}>
-        <SectionBadge>{t('pricing.badge')}</SectionBadge>
-        <SectionTitle>{t('pricing.title')}</SectionTitle>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 20, marginTop: 32 }}>
-          {PLAN_META.map((m) => {
-            const p = plans[m.id];
-            return (
-            <div key={m.id} style={{ ...glassCard, border: `1.5px solid ${m.recommended ? m.color + '55' : 'rgba(255,255,255,0.08)'}`, background: m.recommended ? `${m.color}0d` : undefined, position: 'relative', textAlign: 'left' }}>
-              {m.recommended && <div style={{ position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)', background: `linear-gradient(90deg,${m.color},#fe2c55)`, borderRadius: 20, padding: '4px 16px', fontSize: 12, fontWeight: 700, whiteSpace: 'nowrap' }}>{t('pricing.recommended')}</div>}
-              <div style={{ fontWeight: 900, fontSize: 18, marginBottom: 4, color: m.color }}>{p.name}</div>
-              <div style={{ fontSize: 13, color: '#64748b', marginBottom: 12 }}>{p.desc}</div>
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 20 }}>
-                <span style={{ fontSize: 40, fontWeight: 900 }}>฿{m.price}</span>
-                <span style={{ fontSize: 13, color: '#64748b' }}>{p.unit}</span>
-              </div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {p.features.map((f) => <li key={f} style={{ fontSize: 13, color: '#cbd5e1', display: 'flex', gap: 8 }}><span style={{ color: m.color }}>✓</span>{f}</li>)}
-              </ul>
-              <button
-                onClick={() => m.id === 'free' ? navigate('/ai-generator') : navigate('/pricing')}
-                style={{ width: '100%', padding: '12px', borderRadius: 50, fontWeight: 700, fontSize: 14, cursor: 'pointer', border: 'none', background: m.id === 'free' ? 'rgba(255,255,255,0.06)' : m.id === 'pro' ? 'linear-gradient(135deg,#6366f1,#fe2c55)' : `linear-gradient(135deg,${m.color},#ff5722)`, color: '#fff' }}>
-                {p.cta}
-              </button>
-            </div>
-            );
-          })}
-        </div>
-      </section>
 
       {/* ── EMAIL CAPTURE ─────────────────────────────────────────────────── */}
       <section style={{ maxWidth: 560, margin: '0 auto', padding: '0 5% 80px', textAlign: 'center' }}>
