@@ -44,7 +44,7 @@ describe('homepage copy is truthful (ประธาน 12 ธ.ค.)', () => {
     expect(text).toContain('฿20');
     expect(text).toContain('฿30');
     for (const banned of ['SLA 99.9%', 'White-label', 'Dedicated Manager', '40%']) expect(text, banned).not.toContain(banned);
-    expect(text.match(/≈ \$1 USD/g) || []).toHaveLength(1); // เหลือเฉพาะ Pro (ไม่เปลี่ยนราคา)
+    expect(text).not.toContain('USD');
   });
 
   it('404 page points to LINE instead of the AI Generator', () => {
