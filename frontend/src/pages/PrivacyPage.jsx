@@ -34,7 +34,7 @@ export default function PrivacyPage() {
             นโยบายความเป็นส่วนตัว
           </h1>
           <p style={{ color: '#64748b', fontSize: 13 }}>
-            มีผลบังคับใช้ตั้งแต่ <strong style={{ color: '#94a3b8' }}>1 มกราคม 2568</strong> · ปรับปรุงล่าสุด <strong style={{ color: '#94a3b8' }}>3 พฤษภาคม 2569</strong>
+            มีผลบังคับใช้ตั้งแต่ <strong style={{ color: '#94a3b8' }}>1 มกราคม 2568</strong> · ปรับปรุงล่าสุด <strong style={{ color: '#94a3b8' }}>12 ธันวาคม 2569</strong>
           </p>
         </div>
 
@@ -47,7 +47,7 @@ export default function PrivacyPage() {
           <p><strong style={{ color: '#f8fafc' }}>ข้อมูลที่คุณให้โดยตรง:</strong></p>
           <ul style={{ paddingLeft: 20, margin: '8px 0 16px' }}>
             <li>ชื่อ อีเมล เบอร์โทรศัพท์ (เมื่อสมัคร Affiliate หรือชำระเงิน)</li>
-            <li>ข้อมูลสินค้าและคอนเทนต์ที่คุณป้อนในระบบ AI Generator</li>
+            <li>ข้อความที่คุณส่งให้ผู้ช่วยเลือกของขวัญใน LINE (@117rouni) เช่น ผู้รับของขวัญ งบ และโอกาส</li>
             <li>ข้อมูลการชำระเงิน (ประมวลผลผ่านผู้ให้บริการที่เชื่อถือได้ — เราไม่จัดเก็บข้อมูลบัตรเครดิต)</li>
           </ul>
           <p><strong style={{ color: '#f8fafc' }}>ข้อมูลที่เก็บโดยอัตโนมัติ (เมื่อได้รับความยินยอม):</strong></p>
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
 
         <Section title="2. วัตถุประสงค์ในการใช้ข้อมูล">
           <ul style={{ paddingLeft: 20, margin: 0 }}>
-            <li style={{ marginBottom: 8 }}>🤖 ให้บริการ AI Content Generator และ Affiliate Dashboard</li>
+            <li style={{ marginBottom: 8 }}>🤖 ให้บริการผู้ช่วยเลือกของขวัญใน LINE (@117rouni) และ Affiliate Dashboard</li>
             <li style={{ marginBottom: 8 }}>📧 ส่งอีเมลต้อนรับ อัปเดตระบบ และข้อมูลการชำระเงิน</li>
             <li style={{ marginBottom: 8 }}>📊 วิเคราะห์การใช้งานเพื่อปรับปรุงบริการ (เมื่อได้รับความยินยอม)</li>
             <li style={{ marginBottom: 8 }}>🔒 ตรวจสอบและป้องกันการฉ้อโกง</li>
@@ -82,7 +82,7 @@ export default function PrivacyPage() {
           <ul style={{ paddingLeft: 20, margin: '8px 0 0' }}>
             <li style={{ marginBottom: 6 }}><strong style={{ color: '#f8fafc' }}>Google Analytics</strong> — สถิติการใช้งาน (เมื่อได้รับความยินยอม)</li>
             <li style={{ marginBottom: 6 }}><strong style={{ color: '#f8fafc' }}>Vercel</strong> — Hosting และ CDN</li>
-            <li style={{ marginBottom: 6 }}><strong style={{ color: '#f8fafc' }}>Google Gemini AI</strong> — ประมวลผลคำสั่ง AI (ข้อมูลสินค้าที่คุณป้อน)</li>
+            <li style={{ marginBottom: 6 }}><strong style={{ color: '#f8fafc' }}>Google Gemini AI</strong> — ประมวลผลคำสั่ง AI (ข้อความที่คุณส่งให้ผู้ช่วยเลือกของขวัญ)</li>
             <li><strong style={{ color: '#f8fafc' }}>หน่วยงานรัฐ</strong> — เมื่อมีคำสั่งทางกฎหมาย</li>
           </ul>
         </Section>
