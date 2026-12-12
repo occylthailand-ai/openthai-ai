@@ -87,9 +87,6 @@ export default function AffiliateDashboard() {
   };
 
   const refLink = `https://www.openthai-ai.com/?ref=${data?.ref_code || ''}`;
-  // ลิงก์ปิดการขายตรง — จ่ายผ่านลิงก์นี้ = ได้ค่าคอมทันที (QuickPay ฿1,000)
-  const payLink = `https://www.openthai-ai.com/pay?ref=${data?.ref_code || ''}&amount=1000&label=${encodeURIComponent('แพ็กเกจคอนเทนต์ AI 30 ชิ้น')}`;
-  const tiktokDemo = 'https://vt.tiktok.com/ZSCB66nhQ/';
   const tierColor = TIER_COLOR[data?.tier] || '#6366f1';
   const maxBar = Math.max(...(data?.monthly?.map((m) => m.earned) || [1]));
 
@@ -178,31 +175,19 @@ export default function AffiliateDashboard() {
           </a>
         </div>
 
-        {/* QUICKPAY MONEY LINK — จ่ายผ่านลิงก์นี้ = ได้ค่าคอมทันที */}
-        <div style={{ ...glass, border: '1.5px solid rgba(16,185,129,0.4)', background: 'rgba(16,185,129,0.06)', marginBottom: 28 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <span style={{ fontSize: 20 }}>💰</span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 12, color: '#6ee7b7', marginBottom: 2, fontWeight: 700 }}>ลิงก์ปิดการขาย ฿1,000 — จ่ายผ่านลิงก์นี้คุณได้ค่าคอม {Math.round((data?.commission_rate || 0.2) * 100)}% (฿{Math.round(1000 * (data?.commission_rate || 0.2))}/ดีล)</div>
-              <div style={{ fontSize: 13, color: '#cbd5e1', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{payLink}</div>
-            </div>
-            <button onClick={() => copy(payLink, 'paylink')} style={{ ...smallBtn, background: copied === 'paylink' ? 'rgba(16,185,129,0.2)' : 'rgba(16,185,129,0.15)', border: '1px solid rgba(16,185,129,0.3)', color: '#6ee7b7' }}>
-              {copied === 'paylink' ? '✅ คัดลอกแล้ว' : '📋 คัดลอกลิงก์เงิน'}
-            </button>
-            <a href={tiktokDemo} target="_blank" rel="noreferrer" style={{ ...smallBtn, textDecoration: 'none', background: 'rgba(254,44,85,0.15)', border: '1px solid rgba(254,44,85,0.35)', color: '#fda4af' }}>
-              🎬 คลิปขาย TikTok ↗
-            </a>
-          </div>
-          <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 10, lineHeight: 1.6 }}>
-            วิธีทำเงิน 24/7: แชร์ <strong style={{ color: '#fda4af' }}>คลิป TikTok</strong> + วาง <strong style={{ color: '#6ee7b7' }}>ลิงก์เงิน</strong> นี้ใน bio/คอมเมนต์ → ลูกค้าสแกนจ่ายพร้อมเพย์ → ระบบเครดิตค่าคอมเข้าบัญชีคุณอัตโนมัติ
+        {/* ลิงก์แนะนำแยกตามช่องทาง (UTM) */}
+        <div style={{ ...glass, marginBottom: 28 }}>
+          <div style={{ fontSize: 14, fontWeight: 700 }}>🔗 ลิงก์แนะนำของคุณ</div>
+          <div style={{ fontSize: 12, color: '#94a3b8', marginTop: 6, lineHeight: 1.6 }}>
+            แชร์ลิงก์ให้คนที่กำลังหาของขวัญ ค่าคอมคิดจากยอดที่ลูกค้าชำระผ่านลิงก์ของคุณ ระดับค่าคอมคิดจากยอดขายสะสม (เริ่มต้น 20% สูงสุด 30%) · จ่ายทุกวันจันทร์ ขั้นต่ำ ฿100
           </div>
 
-          {/* ลิงก์ติดตามต่อแพลตฟอร์ม (UTM) — รู้ว่าเงินมาจากช่องไหน */}
+          {/* ลิงก์ติดตามต่อแพลตฟอร์ม (UTM) — รู้ว่าคลิกมาจากช่องไหน */}
           <div style={{ marginTop: 14, paddingTop: 14, borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-            <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 8 }}>🔗 ลิงก์ติดตามต่อแพลตฟอร์ม (รู้ว่าเงินมาจากช่องไหน) — กดเพื่อคัดลอก:</div>
+            <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 8 }}>🔗 ลิงก์ติดตามต่อแพลตฟอร์ม (รู้ว่าคลิกมาจากช่องไหน) — กดเพื่อคัดลอก:</div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {[['tiktok', '🎵 TikTok'], ['facebook', '📘 Facebook'], ['instagram', '📸 Instagram'], ['line', '💚 LINE']].map(([src, label]) => {
-                const tracked = `${payLink}&utm_source=${src}&source=${src}`;
+                const tracked = `${refLink}&utm_source=${src}&source=${src}`;
                 return (
                   <button key={src} onClick={() => copy(tracked, `utm_${src}`)} style={{ ...smallBtn, fontSize: 12, background: copied === `utm_${src}` ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', color: copied === `utm_${src}` ? '#6ee7b7' : '#cbd5e1' }}>
                     {copied === `utm_${src}` ? '✅ คัดลอก' : label}
@@ -318,7 +303,6 @@ export default function AffiliateDashboard() {
               )}
               {[
                 { label: 'Starter → Pro', current: data.total_sales, target: 10, color: '#10b981' },
-                { label: 'Pro → Elite', current: Math.max(0, data.total_sales - 10), target: 40, color: '#6366f1' },
               ].map((g) => (
                 <div key={g.label} style={{ marginBottom: 14 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#94a3b8', marginBottom: 6 }}>
@@ -426,7 +410,7 @@ export default function AffiliateDashboard() {
               )}
 
               <div style={{ fontSize: 13, color: '#64748b', lineHeight: 1.8, marginTop: 14 }}>
-                💳 ขั้นต่ำ ฿100 · ⏱ ยอดขาย confirm ภายใน 3 วัน · แอดมินอนุมัติแล้วโอนเข้าพร้อมเพย์
+                💳 จ่ายทุกวันจันทร์ · ยอดถอนขั้นต่ำ ฿100 · กดขอถอนแล้วแอดมินตรวจยืนยันก่อนโอนเข้าพร้อมเพย์ · ระดับค่าคอมคิดจากยอดขายสะสม สูงสุด 30%
               </div>
             </div>
           </div>

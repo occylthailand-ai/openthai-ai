@@ -30,9 +30,23 @@ describe.each(['/earn', '/income'])('EarnHubPage partner copy (%s)', (path) => {
     expect(headings.some(h => h.textContent.includes('พาร์ทเนอร์'))).toBe(true);
   });
 
-  it('keeps the purchase link pointing at /pay?amount=1000', async () => {
+  it('promotes the LINE gift assistant instead of the old ฿1,000 package', async () => {
     render(<MemoryRouter initialEntries={[path]}><EarnHubPage /></MemoryRouter>);
-    const buy = await screen.findByRole('link', { name: /สั่งซื้อ — จ่ายพร้อมเพย์ ฿1,000/ });
-    expect(buy.getAttribute('href')).toMatch(/^\/pay\?amount=1000/);
+    const line = await screen.findByRole('link', { name: /เพิ่มเพื่อน LINE @117rouni/ });
+    expect(line.getAttribute('href')).toBe('https://line.me/R/ti/p/@117rouni');
+    const text = document.body.textContent;
+    for (const banned of ['฿1,000', 'คอนเทนต์ AI 30 ชิ้น', 'TikTok', '24/7', '50+', 'Council', 'Router', '40%', 'ทันที']) {
+      expect(text).not.toContain(banned);
+    }
+    expect(screen.queryByRole('link', { name: /สั่งซื้อ/ })).toBeNull();
+  });
+
+  it('states the commission and payout rules the owner set', async () => {
+    render(<MemoryRouter initialEntries={[path]}><EarnHubPage /></MemoryRouter>);
+    await screen.findByRole('heading', { level: 1 });
+    const text = document.body.textContent;
+    expect(text).toContain('เริ่มต้น 20% สูงสุด 30% ตามยอดขายสะสม');
+    expect(text).toContain('ทุกวันจันทร์');
+    expect(text).toContain('฿100');
   });
 });

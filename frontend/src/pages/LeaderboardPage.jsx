@@ -94,7 +94,7 @@ export default function LeaderboardPage() {
         {/* CTA */}
         <div style={{ ...card, textAlign: 'center', border: '1px solid rgba(16,185,129,0.3)', background: 'rgba(16,185,129,0.06)' }}>
           <div style={{ fontWeight: 800, marginBottom: '6px' }}>อยากขึ้นบอร์ดนี้?</div>
-          <div style={{ fontSize: '13px', color: '#cbd5e1', marginBottom: '14px' }}>สมัครพันธมิตร รับค่าคอม 20–40% · ยิ่งขายยิ่งเลื่อนขั้น Tier</div>
+          <div style={{ fontSize: '13px', color: '#cbd5e1', marginBottom: '14px' }}>สมัครพันธมิตร ค่าคอมเริ่มต้น 20% สูงสุด 30% ตามยอดขายสะสม</div>
           <button onClick={() => navigate('/affiliate')} style={{ padding: '12px 28px', borderRadius: '10px', border: 'none', background: 'linear-gradient(135deg,#10b981,#059669)', color: '#fff', fontWeight: 800, cursor: 'pointer' }}>เริ่มเลย →</button>
         </div>
       </div>

@@ -9,8 +9,7 @@ import { AF } from '../i18n/affiliate';
 // ── Tier structural meta (ราคา/สี ไม่ขึ้นกับภาษา — ชื่อ/perks ดึงจาก AF) ─────────
 const TIER_META = [
   { id: 'starter', commission: '20%', minSales: '0', maxSales: '9', color: '#10b981', bg: 'rgba(16,185,129,0.12)', border: 'rgba(16,185,129,0.35)' },
-  { id: 'pro', commission: '30%', minSales: '10', maxSales: '49', color: '#6366f1', bg: 'rgba(99,102,241,0.12)', border: 'rgba(99,102,241,0.4)', recommended: true },
-  { id: 'elite', commission: '40%', minSales: '50', maxSales: '∞', color: '#f59e0b', bg: 'rgba(245,158,11,0.12)', border: 'rgba(245,158,11,0.4)' },
+  { id: 'pro', commission: '30%', minSales: '10', maxSales: null, color: '#6366f1', bg: 'rgba(99,102,241,0.12)', border: 'rgba(99,102,241,0.4)', recommended: true },
 ];
 const PLATFORMS = ['TikTok', 'Instagram', 'Facebook', 'YouTube', 'Twitter/X', 'LINE', 'Discord', 'Other'];
 
@@ -46,7 +45,9 @@ export default function AffiliatePage() {
   const [activeTier, setActiveTier] = useState('pro');
   const [calc, setCalc] = useState({ sales: 10, price: 299 });
 
-  const commission = calc.sales * calc.price * 0.3;
+  // เรตตามยอดขายสะสม: 20% ก่อนครบ 10 ดีล, 30% (เพดาน) ตั้งแต่ดีลที่ 10 — ตรงกับ AFFILIATE_TIERS ใน backend
+  const calcRate = calc.sales >= 10 ? 0.3 : 0.2;
+  const commission = Math.round(calc.sales * calc.price * calcRate);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -121,7 +122,7 @@ export default function AffiliatePage() {
               {m.recommended && <div style={recommendedBadge}>{T.tiers.recommended}</div>}
               <div style={{ fontSize: 22, fontWeight: 800, marginBottom: 4, color: m.color }}>{td.name}</div>
               <div style={{ fontSize: 44, fontWeight: 900, color: m.color, lineHeight: 1.1 }}>{m.commission}</div>
-              <div style={{ fontSize: 13, color: '#94a3b8', marginBottom: 14 }}>{T.tiers.sales.replace('{min}', m.minSales).replace('{max}', m.maxSales)}</div>
+              <div style={{ fontSize: 13, color: '#94a3b8', marginBottom: 14 }}>{(m.maxSales ? T.tiers.sales.replace('{max}', m.maxSales) : T.tiers.salesFrom).replace('{min}', m.minSales)}</div>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
                 {td.perks.map((p) => (
                   <li key={p} style={{ fontSize: 13, color: '#cbd5e1', display: 'flex', gap: 6 }}><span style={{ color: m.color }}>✓</span> {p}</li>
@@ -131,6 +132,7 @@ export default function AffiliatePage() {
             );
           })}
         </div>
+        <p style={{ textAlign: 'center', fontSize: 13, color: '#94a3b8', marginTop: 16 }}>{T.tiers.basis}</p>
       </section>
 
       <section style={{ maxWidth: 640, margin: '0 auto', padding: '0 24px 60px' }}>
@@ -151,7 +153,8 @@ export default function AffiliatePage() {
           <div style={{ textAlign: 'center', padding: '20px 0', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
             <div style={{ fontSize: 13, color: '#94a3b8', marginBottom: 4 }}>{T.calc.result}</div>
             <div style={{ fontSize: 52, fontWeight: 900, color: '#10b981' }}>฿{commission.toLocaleString()}</div>
-            <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>{calc.sales} {T.calc.orders} × ฿{calc.price} × 30% = ฿{commission.toLocaleString()}</div>
+            <div style={{ fontSize: 13, color: '#64748b', marginTop: 4 }}>{calc.sales} {T.calc.orders} × ฿{calc.price} × {Math.round(calcRate * 100)}% = ฿{commission.toLocaleString()}</div>
+            <div style={{ fontSize: 12, color: '#64748b', marginTop: 6 }}>{T.calc.note}</div>
           </div>
         </div>
       </section>
@@ -164,7 +167,7 @@ export default function AffiliatePage() {
               <div style={{ fontSize: 32, marginBottom: 8 }}>{kit.icon}</div>
               <div style={{ fontWeight: 700, marginBottom: 4 }}>{kit.title}</div>
               <div style={{ fontSize: 13, color: '#94a3b8', marginBottom: 12 }}>{kit.desc}</div>
-              <button style={smallBtn}>{kit.action} →</button>
+              <button type="button" disabled aria-disabled="true" style={{ ...smallBtn, opacity: 0.55, cursor: 'not-allowed' }}>{kit.action}</button>
             </div>
           ))}
         </div>
@@ -226,7 +229,7 @@ export default function AffiliatePage() {
                 </div>
               ))}
             </div>
-            <p style={{ fontSize: 13, color: '#64748b' }}>{T.ok.team} <strong style={{ color: '#94a3b8' }}>{form.email}</strong></p>
+            <p style={{ fontSize: 13, color: '#64748b' }}>{T.ok.team}</p>
           </div>
         )}
       </section>
