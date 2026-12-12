@@ -242,7 +242,7 @@ const translations = {
     'mk.track.st.cancelled': 'ยกเลิก',
 
     'footer.copyright': '© 2026 ทำแทน — สงวนลิขสิทธิ์',
-    'footer.made': '🇹🇭 Made in Thailand · Powered by Gemini AI',
+    'footer.made': '🇹🇭 Made in Thailand',
   },
 
   en: {
@@ -467,7 +467,7 @@ const translations = {
     'mk.track.st.cancelled': 'Cancelled',
 
     'footer.copyright': '© 2026 Thamthaen — All rights reserved',
-    'footer.made': '🇹🇭 Made in Thailand · Powered by Gemini AI',
+    'footer.made': '🇹🇭 Made in Thailand',
   },
 
   zh: {
@@ -692,7 +692,7 @@ const translations = {
     'mk.track.st.cancelled': '已取消',
 
     'footer.copyright': '© 2026 Thamthaen — 版权所有',
-    'footer.made': '🇹🇭 泰国制造 · 由 Gemini AI 驱动',
+    'footer.made': '🇹🇭 泰国制造',
   },
 };
 
