@@ -35,7 +35,7 @@ export default function TermsPage() {
             ข้อกำหนดการใช้งาน
           </h1>
           <p style={{ color: '#64748b', fontSize: 13 }}>
-            มีผลบังคับใช้ตั้งแต่ <strong style={{ color: '#94a3b8' }}>1 มกราคม 2568</strong> · ปรับปรุงล่าสุด <strong style={{ color: '#94a3b8' }}>3 พฤษภาคม 2569</strong>
+            มีผลบังคับใช้ตั้งแต่ <strong style={{ color: '#94a3b8' }}>1 มกราคม 2568</strong> · ปรับปรุงล่าสุด <strong style={{ color: '#94a3b8' }}>12 ธันวาคม 2569</strong>
           </p>
         </div>
 
@@ -49,11 +49,11 @@ export default function TermsPage() {
         </Section>
 
         <Section num="2" title="คำอธิบายบริการ">
-          <p>ทำแทน เป็นแพลตฟอร์ม AI สร้างคอนเทนต์สำหรับ Social Media โดยเฉพาะ TikTok ประกอบด้วย:</p>
+          <p>ทำแทน เป็นผู้ช่วยใน LINE (@117rouni) ที่ช่วยเลือกของขวัญให้คนสำคัญ โดยบอกว่าให้ใคร งบเท่าไร โอกาสอะไร แล้วรับไอเดียของขวัญพร้อมข้อความอวยพร ประกอบด้วย:</p>
           <ul style={{ paddingLeft: 20, margin: '8px 0 0' }}>
-            <li style={{ marginBottom: 6 }}>AI Content Generator — สร้างสคริปต์ แคปชั่น แฮชแท็ก</li>
+            <li style={{ marginBottom: 6 }}>ผู้ช่วยเลือกของขวัญใน LINE — เสนอไอเดียของขวัญตามงบ พร้อมข้อความอวยพร</li>
             <li style={{ marginBottom: 6 }}>Affiliate Program — โปรแกรมพันธมิตรกับค่าคอมมิชชัน</li>
-            <li>แพ็กเกจสมาชิก Free / Pro / Business</li>
+            <li>แพ็กเกจสมาชิก Free / Pro / Premier</li>
           </ul>
         </Section>
 
@@ -89,8 +89,8 @@ export default function TermsPage() {
         <Section num="5" title="แผนสมาชิกและการชำระเงิน">
           <ul style={{ paddingLeft: 20, margin: 0 }}>
             <li style={{ marginBottom: 8 }}><strong style={{ color: '#f8fafc' }}>Free:</strong> ใช้ฟรี 3 ครั้ง/วัน ไม่มีวันหมดอายุ</li>
-            <li style={{ marginBottom: 8 }}><strong style={{ color: '#f8fafc' }}>Pro (149 บาท/เดือน):</strong> ไม่จำกัดการสร้าง + คุณสมบัติเพิ่มเติม</li>
-            <li style={{ marginBottom: 8 }}><strong style={{ color: '#f8fafc' }}>Business (299 บาท/เดือน):</strong> Pro + API access + Priority support</li>
+            <li style={{ marginBottom: 8 }}><strong style={{ color: '#f8fafc' }}>Pro (20 บาท/เดือน):</strong> คุณสมบัติตามที่แสดงในหน้า <a href="/pricing" style={{ color: '#6366f1' }}>ราคา</a></li>
+            <li style={{ marginBottom: 8 }}><strong style={{ color: '#f8fafc' }}>Premier (30 บาท/เดือน):</strong> คุณสมบัติตามที่แสดงในหน้า <a href="/pricing" style={{ color: '#6366f1' }}>ราคา</a></li>
             <li style={{ marginBottom: 8 }}>ชำระผ่าน PromptPay — ไม่มีการคืนเงินหลังจากใช้งานแล้ว</li>
             <li>ราคาอาจเปลี่ยนแปลงได้โดยแจ้งล่วงหน้า 30 วัน</li>
           </ul>

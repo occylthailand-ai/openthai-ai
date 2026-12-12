@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-12T08:45:15.845Z · branch `fix/nav-lang-overlap-usd-1212` (1 commit(s) ahead of main)
+Generated: 2026-12-12T09:02:14.288Z · branch `fix/terms-line-gift-copy` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 410 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 411 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **16 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql, 012_web_cta_events.rollback.sql, 012_web_cta_events.sql
 
 ## Recent commits
-- d1e86c5 fix(ui): stop mobile language switcher overlapping homepage logo; hide ≈ cd /workspace/website-fix-1212 && git add -A && git status --short && git commit -qm "fix(ui): stop mobile language switcher overlapping homepage logo; hide ≈ $1 USD on Pro plan" && git push -u origin fix/nav-lang-overlap-usd-1212 2>&1 | tail -1 && gh pr create --base main --head fix/nav-lang-overlap-usd-1212 --title "fix(ui): mobile nav overlap + remove ≈ $1 USD on Pro (follow-up 12 Dec)" --body "1. Homepage nav on mobile (≤640px): actions move to their own row under the logo, so the language switcher no longer overlaps "Thamthaen". Affiliate/pricing/login/nav LINE CTA/v10.0 badge hidden on mobile (hero keeps the LINE CTA). Desktop 1280 unchanged. 2. /pricing: Pro ฿20 no longer shows "≈ $1 USD" (usd display flag only). No price numbers or plan features changed. (28 seconds ago)
-- 3429c30 fix(website): truthful copy — 30% cap, Monday ฿100 payout, LINE CTAs (Chairman order 12 Dec) (#151) (7 minutes ago)
+- d8760e6 fix(web): terms of service — LINE gift assistant copy, Pro ฿20 / Premier ฿30 (was TikTok generator, 149/299) (28 seconds ago)
+- b1554f9 fix(ui): mobile nav overlap + remove USD estimate on Pro (follow-up 12 Dec) (#152) (15 minutes ago)
+- 3429c30 fix(website): truthful copy — 30% cap, Monday ฿100 payout, LINE CTAs (Chairman order 12 Dec) (#151) (24 minutes ago)
 - 32a1a55 fix(web): affiliate dashboard share copy — LINE gift assistant (#150) (8 hours ago)
-- cdc6f6f fix(web): /affiliate share templates — LINE gift assistant copy (th/en/zh) (#149) (8 hours ago)
+- cdc6f6f fix(web): /affiliate share templates — LINE gift assistant copy (th/en/zh) (#149) (9 hours ago)
 - 2831a3a fix(web): remove old product-name typewriter line from homepage hero h1 (#148) (12 hours ago)
 - 8c5907e test(frontend): provide in-memory localStorage/sessionStorage on Node 25+ (#147) (16 hours ago)
 - 2577600 fix(web): neutral partner copy on /earn (/income) — remove ฿1,000/วัน income goal (#146) (2 days ago)
-- aecb88d fix(web): neutral partner links, LINE footer tagline, single compact cookie banner (#145) (2 days ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 0,
-  "memory_mb": "20.2",
+  "system_logs": 3,
+  "uptime_sec": 497,
+  "memory_mb": "21.6",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
