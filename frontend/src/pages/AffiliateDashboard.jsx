@@ -170,7 +170,7 @@ export default function AffiliateDashboard() {
           <button onClick={() => copy(refLink, 'link')} style={{ ...smallBtn, background: copied === 'link' ? 'rgba(16,185,129,0.2)' : undefined, color: copied === 'link' ? '#6ee7b7' : undefined }}>
             {copied === 'link' ? '✅ คัดลอกแล้ว' : '📋 คัดลอก'}
           </button>
-          <a href={`https://line.me/R/msg/text/?${encodeURIComponent(`ลองใช้ ทำแทน ฟรี! สร้างคอนเทนต์ TikTok ปังใน 10 วิ 👉 ${refLink}`)}`} target="_blank" rel="noreferrer" style={{ ...smallBtn, textDecoration: 'none', background: 'rgba(6,185,62,0.15)', border: '1px solid rgba(6,185,62,0.3)', color: '#4ade80' }}>
+          <a href={`https://line.me/R/msg/text/?${encodeURIComponent(`ลองใช้ ทำแทน ฟรี! ผู้ช่วยใน LINE ช่วยคิดและเลือกของขวัญตามงบ 👉 ${refLink}`)}`} target="_blank" rel="noreferrer" style={{ ...smallBtn, textDecoration: 'none', background: 'rgba(6,185,62,0.15)', border: '1px solid rgba(6,185,62,0.3)', color: '#4ade80' }}>
             LINE ↗
           </a>
           <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(refLink)}`} target="_blank" rel="noreferrer" style={{ ...smallBtn, textDecoration: 'none', background: 'rgba(59,130,246,0.15)', border: '1px solid rgba(59,130,246,0.3)', color: '#93c5fd' }}>
@@ -436,10 +436,10 @@ export default function AffiliateDashboard() {
         {activeTab === 'kit' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: 16 }}>
             {[
-              { icon: '📱', title: 'สคริปต์ TikTok 10 แบบ', text: `สร้างคอนเทนต์ TikTok ปัง ๆ ด้วย AI ไทยแท้ ใน 10 วินาที ⚡\nไม่ต้องคิดสคริปต์ ไม่ต้องเขียนแคปชั่น!\nทดลองฟรีที่ ${refLink}\n#ทำแทน #AIไทยแท้ #TikTokContent`, key: 'script' },
-              { icon: '📘', title: 'Facebook Caption', text: `🚀 AI ไทยแท้ ช่วยสร้างคอนเทนต์ครบเซ็ตใน 10 วินาที!\n✅ สคริปต์ ✅ แคปชั่น ✅ แฮชแท็ก\nทดลองใช้ฟรีที่ ${refLink}`, key: 'fb' },
-              { icon: '🐦', title: 'Twitter/X', text: `AI ไทยแท้ สร้างคอนเทนต์ TikTok ใน 10 วินาที 🤯\nใช้ฟรี ไม่ต้องสมัคร 👇\n${refLink}\n#AI #Thailand #Creator`, key: 'tw' },
-              { icon: '💬', title: 'LINE Message', text: `สวัสดีครับ 👋\nแนะนำ ทำแทน — สร้างคอนเทนต์ TikTok ปังด้วย AI ไทยแท้ ใน 10 วิ!\nลองฟรีได้เลยที่ 👉 ${refLink}`, key: 'line' },
+              { icon: '🎁', title: 'ข้อความแนะนำของขวัญ', text: `🎁 กำลังหาของขวัญให้คนสำคัญอยู่ไหม?\nทำแทน เป็นผู้ช่วยใน LINE ที่ช่วยเลือกของขวัญให้ตรงกับงบของผู้รับ\nลองได้ที่ ${refLink}\n#ทำแทน #ของขวัญ`, key: 'script' },
+              { icon: '📘', title: 'Facebook Caption', text: `🎁 ไม่รู้จะให้อะไรคนสำคัญดี?\nทำแทน ผู้ช่วยใน LINE ช่วยเลือกของขวัญภายในงบของผู้รับ\nลองได้ที่ ${refLink}`, key: 'fb' },
+              { icon: '🐦', title: 'Twitter/X', text: `หาของขวัญให้ตรงงบผู้รับ? ให้ทำแทน ผู้ช่วยใน LINE ช่วยเลือก 🎁\n${refLink}\n#ทำแทน #ของขวัญ`, key: 'tw' },
+              { icon: '💬', title: 'LINE Message', text: `สวัสดีครับ 👋\nแนะนำ ทำแทน — ผู้ช่วยใน LINE ที่ช่วยคิดและเลือกของขวัญตามงบ\nลองได้เลยที่ 👉 ${refLink}`, key: 'line' },
             ].map((k) => (
               <div key={k.key} style={glass}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
