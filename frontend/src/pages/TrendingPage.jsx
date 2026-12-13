@@ -54,9 +54,9 @@ export default function TrendingPage() {
         <div style={{ textAlign: 'center', marginBottom: 36 }}>
           <div style={{ fontSize: 52, marginBottom: 10 }}>🔥</div>
           <h1 style={{ fontSize: 'clamp(22px,4vw,32px)', fontWeight: 900, background: 'linear-gradient(90deg,#fe2c55,#f59e0b)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', margin: '0 0 8px' }}>
-            Trending TikTok Thailand
+            เทรนด์ของขวัญ
           </h1>
-          <p style={{ color: '#64748b', fontSize: 13 }}>คลิก hashtag เพื่อคัดลอก ใส่ในคอนเทนต์ได้เลย</p>
+          <p style={{ color: '#64748b', fontSize: 13 }}>คลิกแฮชแท็กเพื่อคัดลอก ใช้เป็นไอเดียของขวัญหรือข้อความอวยพรได้เลย</p>
         </div>
 
         {/* Tabs */}
@@ -148,19 +148,16 @@ export default function TrendingPage() {
                   </div>
                 ))}
                 <div style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: 12, padding: '14px 18px', fontSize: 13, color: '#fcd34d' }}>
-                  💡 ค้นหาเพลงใน TikTok Creator Tools → Trending Sounds เพื่อดูเพลงล่าสุด
+                  💡 บอกผู้ช่วยใน LINE (@117rouni) ว่าให้ใคร งบเท่าไร โอกาสอะไร แล้วรับไอเดียของขวัญพร้อมข้อความอวยพร
                 </div>
               </div>
             )}
 
             {/* CTA */}
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center', marginTop: 36, flexWrap: 'wrap' }}>
-              <button onClick={() => navigate('/ai-generator')} style={{ background: 'linear-gradient(135deg,#fe2c55,#6366f1)', color: '#fff', border: 'none', borderRadius: 50, padding: '13px 28px', fontSize: 14, fontWeight: 700, cursor: 'pointer' }}>
-                ⚡ สร้างคอนเทนต์จาก Trend นี้
-              </button>
-              <button onClick={() => navigate('/calendar')} style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 50, padding: '12px 24px', fontSize: 14, color: '#94a3b8', cursor: 'pointer' }}>
-                📅 วางแผนใน Calendar
-              </button>
+              <a href="https://line.me/R/ti/p/@117rouni" target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: 'linear-gradient(135deg,#fe2c55,#6366f1)', color: '#fff', border: 'none', borderRadius: 50, padding: '13px 28px', fontSize: 14, fontWeight: 700, cursor: 'pointer', textDecoration: 'none' }}>
+                ให้ผู้ช่วยใน LINE ช่วยเลือก
+              </a>
             </div>
           </>
         )}

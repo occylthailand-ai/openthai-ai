@@ -6,7 +6,7 @@ import { apiUrl } from '../apiBase';
 const SUBJECTS = [
   'สอบถามเกี่ยวกับบริการ',
   'ปัญหาการใช้งาน',
-  'แผน Pro / Business',
+  'แผน Pro / Premier',
   'Affiliate Program',
   'ข้อเสนอความร่วมมือ',
   'รายงาน Bug',
@@ -108,7 +108,6 @@ export default function ContactPage() {
               <div style={{ fontWeight: 700, color: '#34d399', marginBottom: 8, fontSize: 13 }}>⏰ เวลาตอบกลับ</div>
               <div style={{ fontSize: 12, color: '#64748b', lineHeight: 1.8 }}>
                 📧 Email: ภายใน 24 ชม.<br />
-                💼 Business: ภายิน 4 ชม.<br />
                 🆘 ปัญหาด่วน: ภายใน 1 ชม.
               </div>
             </div>
