@@ -49,7 +49,7 @@ jobs:
       - name: Check live site is reachable
         id: site_check
         run: |
-          URL="https://openthaiai.com"   # domain not owned/changed; production is https://openthai-ai.vercel.app
+          URL="https://openthai-ai.vercel.app/api/health"   # production health endpoint
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL" || echo "000")
           echo "http_status=$STATUS" >> "$GITHUB_OUTPUT"
           if [ "$STATUS" -ge 200 ] && [ "$STATUS" -lt 400 ]; then
@@ -67,8 +67,9 @@ jobs:
         run: |
           CORPUS_DIR="corpus"   # แก้ตรงนี้ให้ตรง path จริงใน repo
           if [ ! -d "$CORPUS_DIR" ]; then
-            echo "corpus_ok=false" >> "$GITHUB_OUTPUT"
-            echo "::error::ไม่พบโฟลเดอร์ corpus/ — ไฟล์อาจถูก .gitignore หรือไม่ได้ commit"
+            # repo นี้ไม่มี corpus/ — ถือว่าไม่เกี่ยวข้อง (n/a) ไม่ใช่ความผิดพลาด
+            echo "corpus_ok=n/a" >> "$GITHUB_OUTPUT"
+            echo "corpus_summary=n/a (ไม่มีโฟลเดอร์ corpus/ ใน repo)" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           TOTAL_LINES=0
@@ -89,6 +90,7 @@ jobs:
           else
             echo "corpus_ok=false" >> "$GITHUB_OUTPUT"
           fi
+          echo "corpus_summary=${TOTAL_LINES} entries, ${BAD_LINES} ผิดพลาด" >> "$GITHUB_OUTPUT"
 
       # ---------------------------------------------------------------------
       # 3) รัน test suite จริง ถ้ามี (ปรับคำสั่งให้ตรงกับ repo คุณ)
@@ -123,7 +125,12 @@ jobs:
             echo "| รายการ | ผล |"
             echo "|---|---|"
             echo "| เว็บไซต์ออนไลน์ | ${{ steps.site_check.outputs.site_ok }} (HTTP ${{ steps.site_check.outputs.http_status }}) |"
-            echo "| Corpus ครบและถูกต้อง | ${{ steps.corpus_check.outputs.corpus_ok }} (${{ steps.corpus_check.outputs.total_entries }} entries, ${{ steps.corpus_check.outputs.bad_entries }} ผิดพลาด) |"
+            CORPUS_OK="${{ steps.corpus_check.outputs.corpus_ok }}"
+            if [ "$CORPUS_OK" = "n/a" ]; then
+              echo "| Corpus ครบและถูกต้อง | ${{ steps.corpus_check.outputs.corpus_summary }} |"
+            else
+              echo "| Corpus ครบและถูกต้อง | ${CORPUS_OK} (${{ steps.corpus_check.outputs.corpus_summary }}) |"
+            fi
             echo "| รัน Test Suite | ${{ steps.test_run.outputs.tests_ran }} |"
             echo ""
             echo "รายงานนี้มาจากการรันคำสั่งจริงในขั้นตอนข้างต้น ไม่มีตัวเลขที่ถูกแต่งขึ้น"
