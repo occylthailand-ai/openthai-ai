@@ -1,12 +1,12 @@
 # Thamthaen — PROJECT STATUS (single source of truth)
 
-Generated: 2026-12-13T00:24:36.514Z · branch `fix/trending-contact-copy` (1 commit(s) ahead of main)
+Generated: 2026-12-13T17:01:11.603Z · branch `fix/daily-healthcheck-prod-url` (1 commit(s) ahead of main)
 
 > Paste this whole file at the start of a Claude / Gemini / Grok conversation about this project
 > so all three start from the same facts, pulled directly from the repo — not from memory.
 
 ## What this project actually is (read this before anything else)
-- Git history: 415 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
+- Git history: 416 commits, earliest 2026-04-02 — this is the entire real history, there is no earlier "locked" architecture beyond what's in this repo.
 - README.md tagline (may be stale — see "Known stale documentation" below): "ทำแทน — ผู้ช่วยใน LINE ที่คิด เลือก และจัดให้คุณ"
 - Verified real backend stack (from backend/package.json): @anthropic-ai/sdk, @google/generative-ai, bcryptjs, cors, dotenv, express, express-rate-limit, jsonwebtoken, node-cron, node-fetch, nodemailer
 - Payments: Omise (PromptPay + card), THB only. Database: Supabase Postgres only (no graph DB). Deploy: Vercel serverless, auto-deploy on push to `main` via Vercel's GitHub integration.
@@ -801,14 +801,14 @@ endpoints, missing route components, duplicate IDs) and fails CI
 - ℹ️ **16 numbered migration file(s) present** — 001_pgvector.sql, 001_users_auth.sql, 002_subscriptions_payments.sql, 003_ai_usage_log.sql, 004_affiliate_tracking.sql, 005_user_sync.sql, 006_order_disputes.sql, 007_portal_leads.sql, 008_pdpa_consents.sql, 008_vault_ledger.sql, 009_feedback_events_match_requests.sql, 010_security_advisor_fixes.sql, 011_line_gift_events.rollback.sql, 011_line_gift_events.sql, 012_web_cta_events.rollback.sql, 012_web_cta_events.sql
 
 ## Recent commits
-- d8520a1 fix(web): /trending gift framing + LINE CTA; /contact Pro / Premier, drop Business 4h line (22 seconds ago)
-- 7c3f886 fix(web): homepage footer — remove old AI Generator/store/catalog links, drop 'Powered by Gemini AI' (#156) (3 hours ago)
-- 385ffeb fix(web): plan cards on /pricing and /payment — LINE gift assistant copy; Free button opens LINE (#155) (7 hours ago)
-- 36301ef fix(web): /privacy — LINE gift assistant copy (was AI Generator) (#154) (11 hours ago)
-- be730d8 fix(web): /terms — LINE gift assistant copy, Pro ฿20 / Premier ฿30 (#153) (15 hours ago)
-- b1554f9 fix(ui): mobile nav overlap + remove USD estimate on Pro (follow-up 12 Dec) (#152) (16 hours ago)
-- 3429c30 fix(website): truthful copy — 30% cap, Monday ฿100 payout, LINE CTAs (Chairman order 12 Dec) (#151) (16 hours ago)
-- 32a1a55 fix(web): affiliate dashboard share copy — LINE gift assistant (#150) (23 hours ago)
+- c9a61d7 fix(ci): daily health check pings production /api/health; corpus n/a when absent (37 seconds ago)
+- 6e087ca fix(web): /trending gift framing + LINE CTA; /contact Pro / Premier, drop Business 4h line (#157) (17 hours ago)
+- 7c3f886 fix(web): homepage footer — remove old AI Generator/store/catalog links, drop 'Powered by Gemini AI' (#156) (20 hours ago)
+- 385ffeb fix(web): plan cards on /pricing and /payment — LINE gift assistant copy; Free button opens LINE (#155) (24 hours ago)
+- 36301ef fix(web): /privacy — LINE gift assistant copy (was AI Generator) (#154) (28 hours ago)
+- be730d8 fix(web): /terms — LINE gift assistant copy, Pro ฿20 / Premier ฿30 (#153) (32 hours ago)
+- b1554f9 fix(ui): mobile nav overlap + remove USD estimate on Pro (follow-up 12 Dec) (#152) (32 hours ago)
+- 3429c30 fix(website): truthful copy — 30% cap, Monday ฿100 payout, LINE CTAs (Chairman order 12 Dec) (#151) (32 hours ago)
 
 ## Production health (✅ reachable)
 ```json
@@ -831,9 +831,9 @@ endpoints, missing route components, duplicate IDs) and fails CI
   "elevenlabs": false,
   "watchdog": "idle",
   "last_watchdog": null,
-  "system_logs": 2,
-  "uptime_sec": 186,
-  "memory_mb": "21.5",
+  "system_logs": 3,
+  "uptime_sec": 486,
+  "memory_mb": "22.5",
   "services": {
     "news_rag": "✅ Active",
     "news_rag_refresh": "✅ Auto cache clear every 4h",
