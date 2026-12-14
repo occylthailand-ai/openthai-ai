@@ -63,6 +63,25 @@ function adminDenyMessage() {
   return 'Unauthorized';
 }
 
+// ─── Broadcast/send guard — ล็อก endpoint ที่ส่ง/บรอดแคสต์ LINE ได้ (ต้องมี ADMIN_KEY) ──
+// fail-closed: ถ้า ADMIN_KEY / CRON_SECRET ไม่ได้ตั้ง จะไม่มีทางผ่าน
+// cron paths รับ Authorization: Bearer <CRON_SECRET> ที่ Vercel Cron ส่งมาด้วย
+function checkCronBearer(req) {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) return false;
+  const m = /^Bearer\s+(.+)$/i.exec(String(req.headers['authorization'] || ''));
+  return !!m && m[1] === secret;
+}
+function broadcastGuard({ allowCron = false } = {}) {
+  return (req, res, next) => {
+    if (checkAdminKey(req.headers['x-admin-key'])) return next();
+    if (allowCron && checkCronBearer(req)) return next();
+    return res.status(401).json({ success: false, message: adminDenyMessage() });
+  };
+}
+const requireBroadcastAdmin = broadcastGuard();
+const requireBroadcastAdminOrCron = broadcastGuard({ allowCron: true });
+
 // Domain URL — ใช้แทน hardcoded domain ในอีเมล/ลิงก์ทุกที่
 const DOMAIN_URL = (process.env.DOMAIN_URL || process.env.FRONTEND_URL || 'https://www.openthai-ai.com').replace(/\/$/, '');
 const STORE_EMAIL = process.env.STORE_PRODUCER_EMAIL || 'store@openthai-ai.com';
@@ -5189,7 +5208,7 @@ app.get('/api/news-rag', async (req, res) => {
 // ═══════════════════════════════════════════════════════════════════════════════
 const lineLimiter = rateLimit({ windowMs: 60000, max: 10, message: { error: 'ส่ง LINE บ่อยเกินไป' } });
 
-app.post('/api/line/send', lineLimiter, async (req, res) => {
+app.post('/api/line/send', requireBroadcastAdmin, lineLimiter, async (req, res) => {
   const { to, message } = req.body || {};
   if (!to || !message) return res.status(400).json({ success: false, message: 'ต้องการ to และ message' });
   if (!process.env.LINE_CHANNEL_TOKEN) {
@@ -6529,7 +6548,7 @@ if (!IS_VERCEL) {
 }
 
 // ── Vercel Cron trigger: GET /api/autopost/process ────────────────────────────
-app.get('/api/autopost/process', async (req, res) => {
+app.get('/api/autopost/process', requireBroadcastAdminOrCron, async (req, res) => {
   const now = Date.now();
   const pending = autopostQueue.filter(i => i.status === 'queued' && new Date(i.schedule_at).getTime() <= now);
   let processed = 0;
@@ -7684,7 +7703,7 @@ function saveScheduler() {
   } catch (e) { console.error('[scheduler] save error:', e.message); }
 }
 
-app.post('/api/scheduler/create', generateLimiter, (req, res) => {
+app.post('/api/scheduler/create', requireBroadcastAdmin, generateLimiter, (req, res) => {
   const { platform, content, scheduled_at, audience, language = 'thai' } = req.body || {};
   if (!content?.trim() || !platform || !scheduled_at) return res.status(400).json({ error: 'content, platform, scheduled_at required' });
   const post = {
@@ -7730,8 +7749,8 @@ async function processScheduler(req, res) {
   if (due.length) { saveScheduler(); addLog('info', 'Scheduler', `process: broadcast ${result.broadcast.length} · ready ${result.ready.length} · failed ${result.failed.length}`); }
   res.json({ ok: true, processed: due.length, ...result, ran_at: new Date().toISOString() });
 }
-app.post('/api/scheduler/process', processScheduler);
-app.get('/api/scheduler/process', processScheduler);  // Vercel Cron ยิงด้วย GET
+app.post('/api/scheduler/process', requireBroadcastAdminOrCron, processScheduler);
+app.get('/api/scheduler/process', requireBroadcastAdminOrCron, processScheduler);  // Vercel Cron ยิงด้วย GET
 
 app.get('/api/scheduler/list', (req, res) => {
   const { platform, status } = req.query;
@@ -7741,7 +7760,7 @@ app.get('/api/scheduler/list', (req, res) => {
   res.json({ ok: true, posts, total: posts.length });
 });
 
-app.post('/api/scheduler/execute/:id', (req, res) => {
+app.post('/api/scheduler/execute/:id', requireBroadcastAdmin, (req, res) => {
   const post = schedulerStore.posts.find(p => p.id === req.params.id);
   if (!post) return res.status(404).json({ error: 'post not found' });
   post.status = 'published';
@@ -8025,6 +8044,8 @@ USP: ${usp || 'คุณภาพไทยระดับส่งออก'}
 // Adapters เรียก Platform API จริงเมื่อมี credentials (env var) — ดู backend/integrations.js
 // ══════════════════════════════════════════════════════════════════════════════
 const integrations = createIntegrations({ addLog, limiter: generateLimiter });
+// ล็อก publish (LINE broadcast/push ได้) ก่อนถึง router ของ integrations
+app.post('/api/integrations/:id/publish', requireBroadcastAdmin);
 app.use(integrations.router);
 
 // ── Export app สำหรับ Vercel Serverless (api/index.js import ไปใช้) ──────────
